@@ -1,0 +1,107 @@
+// ============================================================================
+// Track A: Microsoft Fabric Eventhouse (KQL Database) リアルタイム異常検知＆CS類似検索クエリ集
+// 対象テーブル:
+//   - bronze_iot_sensor_stream (Eventstream -> Eventhouse 1分周期センサー値 212万行)
+//   - silver_cs_inquiries_kql  (OneLake Shortcut -> CS問い合わせ 9,523件)
+// ============================================================================
+
+// ----------------------------------------------------------------------------
+// 1. 設備IoT マルチセンサー季節分解異常検知 (series_decompose_anomalies)
+//    ※ 固定閾値(RST-02: 245℃, CHL-01: 10.0℃)をすり抜けるスロードリフトを13〜21日前に捕捉
+//    ※ PKG-01 は朝の昇温ウォームアップ(60℃→140℃)を除外した定常稼働フィルタを適用
+// ----------------------------------------------------------------------------
+let start_dt = datetime(2026-05-01);
+let end_dt   = datetime(2026-10-31);
+bronze_iot_sensor_stream
+| where timestamp between (start_dt .. end_dt)
+| summarize arg_max(timestamp, *) by equipment_id, bin_ts = timestamp // 重複160件を排除
+| where status == "RUN"
+| extend
+    clean_temp = iff(temperature_c >= 0 and temperature_c < 450 and temperature_c != 999.9, temperature_c, real(null)),
+    clean_vib  = iff(vibration_mm_s >= 0 and vibration_mm_s < 100, vibration_mm_s, real(null)),
+    clean_pres = iff(pressure_kpa >= 0 and pressure_kpa < 4000, pressure_kpa, real(null))
+| extend
+    steady_temp = iff(equipment_id == "PKG-01" and clean_temp < 140.0, real(null), clean_temp)
+| extend metric_value = case(
+    equipment_id == "GRD-01", clean_vib,
+    equipment_id in ("RST-02", "PKG-01", "CHL-01"), steady_temp,
+    clean_temp
+)
+| where isnotnull(metric_value)
+| make-series daily_val = avg(metric_value) default=real(null) on timestamp from start_dt to end_dt step 1d by equipment_id
+| extend daily_val_filled = series_fill_linear(daily_val)
+| extend (anomalies, anomaly_score, baseline_pred) = series_decompose_anomalies(daily_val_filled, 2.5, -1, 'linefit')
+| mv-expand timestamp to typeof(datetime), daily_val to typeof(real), anomalies to typeof(int), anomaly_score to typeof(real), baseline_pred to typeof(real)
+| where anomalies != 0 and isnotnull(daily_val)
+| project
+    event_date = format_datetime(timestamp, 'yyyy-MM-dd'),
+    equipment_id,
+    observed_value = round(daily_val, 3),
+    expected_baseline = round(baseline_pred, 3),
+    anomaly_direction = iff(anomalies > 0, "UPPER_DRIFT", "LOWER_DRIFT"),
+    anomaly_z_score = round(anomaly_score, 2)
+| order by equipment_id asc, event_date asc
+
+
+// ----------------------------------------------------------------------------
+// 2. ベースライン窓 Zスコア > 2.5 による設備別「故障何日前」初回予兆発報クエリ
+//    実測結果: CHL-01(21日前: 9/07), GRD-01(15日前: 6/03), RST-02(13日前: 7/08), PKG-01(9日前: 9/15)
+// ----------------------------------------------------------------------------
+let baseline_stats =
+    bronze_iot_sensor_stream
+    | where status == "RUN" and temperature_c != 999.9
+    | extend dt = startofday(timestamp)
+    | where (equipment_id == "GRD-01" and dt between (datetime(2026-05-01) .. datetime(2026-05-31)))
+         or (equipment_id == "RST-02" and dt between (datetime(2026-05-01) .. datetime(2026-06-25)))
+         or (equipment_id == "PKG-01" and dt between (datetime(2026-08-01) .. datetime(2026-08-31)) and temperature_c >= 140.0)
+         or (equipment_id == "CHL-01" and dt between (datetime(2026-08-01) .. datetime(2026-08-31)))
+    | summarize daily_v = avg(iff(equipment_id == "GRD-01", vibration_mm_s, temperature_c)), n = count() by equipment_id, dt
+    | where n >= 50
+    | summarize base_mu = avg(daily_v), base_sd = stdev(daily_v) by equipment_id;
+bronze_iot_sensor_stream
+| where status == "RUN" and temperature_c != 999.9
+| where not(equipment_id == "PKG-01" and temperature_c < 140.0)
+| summarize daily_v = avg(iff(equipment_id == "GRD-01", vibration_mm_s, temperature_c)), run_min = count() by equipment_id, dt = startofday(timestamp)
+| where run_min >= 50
+| join kind=inner baseline_stats on equipment_id
+| extend z_score = iff(equipment_id == "PKG-01", (base_mu - daily_v) / base_sd, (daily_v - base_mu) / base_sd)
+| where z_score > 2.5
+| summarize first_alert_date = min(dt), first_alert_z = take_any(round(z_score, 2)), peak_z = round(max(z_score), 2) by equipment_id
+
+
+// ----------------------------------------------------------------------------
+// 3. PKG-01 チョコ停 (IDLE分数) × 定常シール温度低下の複合予兆クエリ
+// ----------------------------------------------------------------------------
+bronze_iot_sensor_stream
+| where equipment_id == "PKG-01" and timestamp between (datetime(2026-08-01) .. datetime(2026-09-25))
+| summarize
+    idle_minutes = countif(status == "IDLE"),
+    steady_seal_temp_c = avgif(temperature_c, status == "RUN" and temperature_c >= 140.0 and temperature_c < 300.0),
+    run_minutes = countif(status == "RUN")
+  by dt = startofday(timestamp)
+| where run_minutes > 100
+| order by dt asc
+
+
+// ----------------------------------------------------------------------------
+// 4. CS非構造テキスト リアルタイムロット抽出 ＆ 類似インシデント検索クエリ
+//    （特定の品質キーワード・ロット表記ゆれから製造ロットと設備異常を即時逆引き）
+// ----------------------------------------------------------------------------
+silver_cs_inquiries_kql
+| extend extracted_lot = extract(@"(?i)(L?[-_\s]*2[456]\d{4}[-_\s]*(?:R1|R2|D|O|P)(?:[-_\s]*\d{1,2})?)", 1, full_text_nfkc)
+| extend symptom_tag = case(
+    full_text_nfkc has_any ("焦げ", "苦い", "苦すぎ", "深煎りすぎ"), "ROAST_OVERHEAT_RST02",
+    full_text_nfkc has_any ("チャック", "開いて", "封が", "フックが外れる"), "PACKAGE_SEAL_PKG01",
+    full_text_nfkc has_any ("タイムアウト", "決済が完了しない", "決済エラー"), "APP_PAYMENT_ANDROID540",
+    full_text_nfkc has_any ("寒い", "冷房が効きすぎ"), "STORE_HVAC_OVERCOOL_S07",
+    full_text_nfkc has_any ("オフィスコーヒー", "記念品", "請求書払い", "法人割引"), "B2B_HOT_LEAD",
+    "OTHER"
+)
+| where symptom_tag != "OTHER" or isnotempty(extracted_lot)
+| summarize
+    inquiry_count = count(),
+    ai_rescued_unclassified = countif(isnull(category)),
+    distinct_lots = make_set_if(resolved_lot_no, isnotempty(resolved_lot_no), 10),
+    sample_subjects = make_set(subject, 5)
+  by symptom_tag, ym = format_datetime(todatetime(received_at), "yyyy-MM")
+| order by ym desc, inquiry_count desc

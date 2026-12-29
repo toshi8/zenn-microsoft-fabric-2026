@@ -1,0 +1,6394 @@
+{
+  "generated_at": "2026-12-28 15:37:37",
+  "pipeline_runtime_seconds": {
+    "total": 24.95,
+    "cs_nlp_and_regex": 16.03,
+    "iot_2m_and_ec": 5.81,
+    "app_json_energy_hr": 2.97
+  },
+  "headline_kpis": {
+    "total_inquiries_processed": 9523,
+    "unclassified_inquiries_rescued": 1271,
+    "classifier_holdout_accuracy_pct": 100.0,
+    "classifier_holdout_macro_f1_pct": 100.0,
+    "buried_lot_numbers_extracted": 112,
+    "iot_rows_processed": 2118080,
+    "app_events_deduplicated": 134227,
+    "total_triage_impact_jpy": 58928231,
+    "triage_tickets_count": 10
+  },
+  "pillar1_cs_intelligence": {
+    "total_inquiries": 9523,
+    "labeled_count": 8252,
+    "unlabeled_count": 1271,
+    "fullwidth_nfkc_normalized_docs": 2905,
+    "tfidf_vocab_size": 10234,
+    "models_comparison_80_20_holdout": {
+      "dual_ridge_tfidf_l2": {
+        "accuracy": 1.0,
+        "macro_f1": 1.0,
+        "weighted_f1": 1.0,
+        "test_samples": 1650,
+        "per_category": [
+          {
+            "category": "配送・お届け",
+            "support": 582,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "商品のお問い合わせ",
+            "support": 266,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "注文・決済",
+            "support": 178,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "定期便",
+            "support": 155,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "アプリ・会員",
+            "support": 126,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "ご意見・ご要望",
+            "support": 98,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "返品・交換",
+            "support": 87,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "商品品質",
+            "support": 73,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "その他",
+            "support": 31,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "店舗",
+            "support": 31,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "法人・大口",
+            "support": 23,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        ]
+      },
+      "nearest_centroid_cosine": {
+        "accuracy": 0.9812,
+        "macro_f1": 0.9722,
+        "weighted_f1": 0.9818,
+        "test_samples": 1650,
+        "per_category": [
+          {
+            "category": "配送・お届け",
+            "support": 582,
+            "precision": 1.0,
+            "recall": 0.9708,
+            "f1": 0.9852
+          },
+          {
+            "category": "商品のお問い合わせ",
+            "support": 266,
+            "precision": 0.9812,
+            "recall": 0.9812,
+            "f1": 0.9812
+          },
+          {
+            "category": "注文・決済",
+            "support": 178,
+            "precision": 1.0,
+            "recall": 0.9944,
+            "f1": 0.9972
+          },
+          {
+            "category": "定期便",
+            "support": 155,
+            "precision": 0.9873,
+            "recall": 1.0,
+            "f1": 0.9936
+          },
+          {
+            "category": "アプリ・会員",
+            "support": 126,
+            "precision": 0.9618,
+            "recall": 1.0,
+            "f1": 0.9805
+          },
+          {
+            "category": "ご意見・ご要望",
+            "support": 98,
+            "precision": 1.0,
+            "recall": 0.9388,
+            "f1": 0.9684
+          },
+          {
+            "category": "返品・交換",
+            "support": 87,
+            "precision": 0.9239,
+            "recall": 0.977,
+            "f1": 0.9497
+          },
+          {
+            "category": "商品品質",
+            "support": 73,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "その他",
+            "support": 31,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          {
+            "category": "店舗",
+            "support": 31,
+            "precision": 0.7209,
+            "recall": 1.0,
+            "f1": 0.8378
+          },
+          {
+            "category": "法人・大口",
+            "support": 23,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        ]
+      },
+      "subcategory_34class_holdout_accuracy": 0.9994
+    },
+    "unlabeled_1271_inferred_distribution": {
+      "配送・お届け": 394,
+      "商品のお問い合わせ": 182,
+      "その他": 145,
+      "注文・決済": 132,
+      "定期便": 110,
+      "アプリ・会員": 90,
+      "商品品質": 68,
+      "ご意見・ご要望": 58,
+      "返品・交換": 57,
+      "法人・大口": 23,
+      "店舗": 12
+    },
+    "unlabeled_1271_top_subcategories": {
+      "配送・お届け / 配送遅延": 335,
+      "その他 / 営業メール・スパム": 127,
+      "注文・決済 / キャンセル・変更": 69,
+      "定期便 / 解約": 69,
+      "返品・交換 / 返品・交換": 57,
+      "商品のお問い合わせ / カフェイン": 42,
+      "商品のお問い合わせ / 在庫・再入荷": 40,
+      "注文・決済 / クーポン・ポイント": 39,
+      "商品品質 / 味・香り": 38,
+      "商品のお問い合わせ / ギフト・のし": 37,
+      "商品のお問い合わせ / 保存方法・淹れ方": 36,
+      "ご意見・ご要望 / ご要望": 34,
+      "定期便 / スキップ・周期変更": 33,
+      "配送・お届け / お届け日時の変更": 28,
+      "商品のお問い合わせ / アレルギー・原材料": 27
+    },
+    "inferred_samples": [
+      {
+        "inquiry_id": "INQ20240101-004",
+        "received_at": "2024-01-01 22:35:16",
+        "channel": "Webフォーム",
+        "subject": "販売終了でしょうか",
+        "inferred_category": "商品のお問い合わせ",
+        "inferred_subcategory": "在庫・再入荷",
+        "confidence": 0.978,
+        "nearest_cosine_sim": 0.9058,
+        "nearest_labeled_id": "INQ20251019-004"
+      },
+      {
+        "inquiry_id": "INQ20240109-004",
+        "received_at": "2024-01-09 16:16:46",
+        "channel": "電話",
+        "subject": "香りが弱い",
+        "inferred_category": "商品品質",
+        "inferred_subcategory": "味・香り",
+        "confidence": 0.9636,
+        "nearest_cosine_sim": 0.7992,
+        "nearest_labeled_id": "INQ20251221-015"
+      },
+      {
+        "inquiry_id": "INQ20240111-004",
+        "received_at": "2024-01-11 13:15:29",
+        "channel": "メール",
+        "subject": "交換をお願いします",
+        "inferred_category": "返品・交換",
+        "inferred_subcategory": "返品・交換",
+        "confidence": 0.9802,
+        "nearest_cosine_sim": 0.7647,
+        "nearest_labeled_id": "INQ20240302-001"
+      },
+      {
+        "inquiry_id": "INQ20240115-005",
+        "received_at": "2024-01-15 20:42:20",
+        "channel": "メール",
+        "subject": "業務提携のご案内",
+        "inferred_category": "その他",
+        "inferred_subcategory": "営業メール・スパム",
+        "confidence": 0.9754,
+        "nearest_cosine_sim": 0.9487,
+        "nearest_labeled_id": "INQ20250302-001"
+      },
+      {
+        "inquiry_id": "INQ20240116-003",
+        "received_at": "2024-01-16 16:09:02",
+        "channel": "電話",
+        "subject": "注文した商品が届きません",
+        "inferred_category": "配送・お届け",
+        "inferred_subcategory": "配送遅延",
+        "confidence": 0.9787,
+        "nearest_cosine_sim": 0.769,
+        "nearest_labeled_id": "INQ20241018-001"
+      },
+      {
+        "inquiry_id": "INQ20240117-004",
+        "received_at": "2024-01-17 10:39:39",
+        "channel": "Webフォーム",
+        "subject": "お届け予定日を過ぎています",
+        "inferred_category": "配送・お届け",
+        "inferred_subcategory": "配送遅延",
+        "confidence": 0.9717,
+        "nearest_cosine_sim": 0.8628,
+        "nearest_labeled_id": "INQ20240116-002"
+      },
+      {
+        "inquiry_id": "INQ20240117-007",
+        "received_at": "2024-01-17 13:08:42",
+        "channel": "電話",
+        "subject": "発送はいつになりますか",
+        "inferred_category": "配送・お届け",
+        "inferred_subcategory": "配送遅延",
+        "confidence": 0.9729,
+        "nearest_cosine_sim": 0.9103,
+        "nearest_labeled_id": "INQ20251125-013"
+      },
+      {
+        "inquiry_id": "INQ20240118-003",
+        "received_at": "2024-01-18 10:03:52",
+        "channel": "電話",
+        "subject": "おすすめの淹れ方",
+        "inferred_category": "商品のお問い合わせ",
+        "inferred_subcategory": "保存方法・淹れ方",
+        "confidence": 0.9772,
+        "nearest_cosine_sim": 0.8028,
+        "nearest_labeled_id": "INQ20250811-006"
+      },
+      {
+        "inquiry_id": "INQ20240129-002",
+        "received_at": "2024-01-29 11:46:48",
+        "channel": "Webフォーム",
+        "subject": "ギフトの配送について",
+        "inferred_category": "商品のお問い合わせ",
+        "inferred_subcategory": "ギフト・のし",
+        "confidence": 0.9633,
+        "nearest_cosine_sim": 0.7894,
+        "nearest_labeled_id": "INQ20260806-011"
+      },
+      {
+        "inquiry_id": "INQ20240206-004",
+        "received_at": "2024-02-06 10:48:08",
+        "channel": "電話",
+        "subject": "とても美味しかったです",
+        "inferred_category": "ご意見・ご要望",
+        "inferred_subcategory": "お褒め",
+        "confidence": 0.9758,
+        "nearest_cosine_sim": 0.7598,
+        "nearest_labeled_id": "INQ20260828-005"
+      },
+      {
+        "inquiry_id": "INQ20240213-001",
+        "received_at": "2024-02-13 04:15:40",
+        "channel": "SNS",
+        "subject": "SNS 投稿",
+        "inferred_category": "返品・交換",
+        "inferred_subcategory": "返品・交換",
+        "confidence": 0.9585,
+        "nearest_cosine_sim": 0.9761,
+        "nearest_labeled_id": "INQ20250307-002"
+      },
+      {
+        "inquiry_id": "INQ20240216-001",
+        "received_at": "2024-02-16 07:30:25",
+        "channel": "メール",
+        "subject": "ログインできません",
+        "inferred_category": "アプリ・会員",
+        "inferred_subcategory": "ログイン・パスワード",
+        "confidence": 0.9724,
+        "nearest_cosine_sim": 0.932,
+        "nearest_labeled_id": "INQ20250819-008"
+      },
+      {
+        "inquiry_id": "INQ20240221-004",
+        "received_at": "2024-02-21 19:00:22",
+        "channel": "メール",
+        "subject": "退会したい",
+        "inferred_category": "アプリ・会員",
+        "inferred_subcategory": "退会",
+        "confidence": 0.9731,
+        "nearest_cosine_sim": 1.0,
+        "nearest_labeled_id": "INQ20260517-010"
+      },
+      {
+        "inquiry_id": "INQ20240223-006",
+        "received_at": "2024-02-23 16:34:37",
+        "channel": "メール",
+        "subject": "香りが弱い",
+        "inferred_category": "商品品質",
+        "inferred_subcategory": "味・香り",
+        "confidence": 0.9785,
+        "nearest_cosine_sim": 0.7589,
+        "nearest_labeled_id": "INQ20260111-005"
+      },
+      {
+        "inquiry_id": "INQ20240321-008",
+        "received_at": "2024-03-21 12:14:56",
+        "channel": "電話",
+        "subject": "香りが弱い",
+        "inferred_category": "商品品質",
+        "inferred_subcategory": "味・香り",
+        "confidence": 0.9625,
+        "nearest_cosine_sim": 0.7895,
+        "nearest_labeled_id": "INQ20260216-004"
+      },
+      {
+        "inquiry_id": "INQ20240403-005",
+        "received_at": "2024-04-03 20:24:08",
+        "channel": "メール",
+        "subject": "メールアドレスの変更",
+        "inferred_category": "アプリ・会員",
+        "inferred_subcategory": "会員情報変更",
+        "confidence": 0.9748,
+        "nearest_cosine_sim": 1.0,
+        "nearest_labeled_id": "INQ20240920-005"
+      },
+      {
+        "inquiry_id": "INQ20240421-005",
+        "received_at": "2024-04-21 15:53:46",
+        "channel": "電話",
+        "subject": "オフィスコーヒーサービスについて",
+        "inferred_category": "法人・大口",
+        "inferred_subcategory": "法人・大口",
+        "confidence": 0.9742,
+        "nearest_cosine_sim": 0.9545,
+        "nearest_labeled_id": "INQ20240309-005"
+      },
+      {
+        "inquiry_id": "INQ20240615-004",
+        "received_at": "2024-06-15 15:06:37",
+        "channel": "メール",
+        "subject": "オフィスコーヒーサービスについて",
+        "inferred_category": "法人・大口",
+        "inferred_subcategory": "法人・大口",
+        "confidence": 0.971,
+        "nearest_cosine_sim": 0.9372,
+        "nearest_labeled_id": "INQ20250610-005"
+      },
+      {
+        "inquiry_id": "INQ20240623-006",
+        "received_at": "2024-06-23 16:28:16",
+        "channel": "電話",
+        "subject": "法人での大量注文について",
+        "inferred_category": "法人・大口",
+        "inferred_subcategory": "法人・大口",
+        "confidence": 0.9767,
+        "nearest_cosine_sim": 0.8486,
+        "nearest_labeled_id": "INQ20250623-003"
+      }
+    ],
+    "entity_extraction": {
+      "lot_no_column_already_filled": 155,
+      "lot_regex_matched_in_body_total": 257,
+      "lot_newly_rescued_when_col_empty": 112,
+      "lot_total_linked_after_pipeline": 267,
+      "lot_master_match_breakdown": {
+        "exact_canonical": 212,
+        "prefix_product_disambiguated": 37,
+        "prefix_ambiguous_first": 8
+      },
+      "lot_master_match_rate_pct": 100.0,
+      "rst02_recall_lots_linked_in_cs": 102,
+      "lot_newly_extracted_examples": [
+        {
+          "inquiry_id": "INQ20240130-003",
+          "raw_mention": "L240124-R1-05",
+          "normalized_lot_id": "L240124-R1-05",
+          "match_type": "exact_canonical",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "酸味が強い"
+        },
+        {
+          "inquiry_id": "INQ20240405-004",
+          "raw_mention": "240313-O",
+          "normalized_lot_id": "L240313-O-03",
+          "match_type": "prefix_product_disambiguated",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "髪の毛のようなものが"
+        },
+        {
+          "inquiry_id": "INQ20240407-002",
+          "raw_mention": "l240311-d-03",
+          "normalized_lot_id": "L240311-D-03",
+          "match_type": "exact_canonical",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "香りが弱い"
+        },
+        {
+          "inquiry_id": "INQ20240513-001",
+          "raw_mention": "L240307-R2-03",
+          "normalized_lot_id": "L240307-R2-03",
+          "match_type": "exact_canonical",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "酸味が強い"
+        },
+        {
+          "inquiry_id": "INQ20240519-007",
+          "raw_mention": "L240419-R1-02",
+          "normalized_lot_id": "L240419-R1-02",
+          "match_type": "exact_canonical",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "袋のチャックが閉まらない"
+        },
+        {
+          "inquiry_id": "INQ20240520-012",
+          "raw_mention": "240409-R1",
+          "normalized_lot_id": "L240409-R1-02",
+          "match_type": "prefix_product_disambiguated",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "ドリップバッグのフックが外れる"
+        },
+        {
+          "inquiry_id": "INQ20240608-002",
+          "raw_mention": "L240514R204",
+          "normalized_lot_id": "L240514-R2-04",
+          "match_type": "exact_canonical",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "袋のチャックが閉まらない"
+        },
+        {
+          "inquiry_id": "INQ20240730-004",
+          "raw_mention": "L240612-R2-03",
+          "normalized_lot_id": "L240612-R2-03",
+          "match_type": "exact_canonical",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "香りが弱い"
+        },
+        {
+          "inquiry_id": "INQ20240807-002",
+          "raw_mention": "l240625-r1-02",
+          "normalized_lot_id": "L240625-R1-02",
+          "match_type": "exact_canonical",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "酸味が強い"
+        },
+        {
+          "inquiry_id": "INQ20240830-006",
+          "raw_mention": "240628-R1",
+          "normalized_lot_id": "L240628-R1-02",
+          "match_type": "prefix_product_disambiguated",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "酸味が強い"
+        },
+        {
+          "inquiry_id": "INQ20241021-010",
+          "raw_mention": "L240911-R1-02",
+          "normalized_lot_id": "L240911-R1-02",
+          "match_type": "exact_canonical",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "香りが弱い"
+        },
+        {
+          "inquiry_id": "INQ20241022-001",
+          "raw_mention": "241018-R2",
+          "normalized_lot_id": "L241018-R2-03",
+          "match_type": "prefix_product_disambiguated",
+          "in_master": true,
+          "hold_status": "出荷可",
+          "subject": "酸味が強い"
+        }
+      ],
+      "order_id_column_filled": 3952,
+      "order_id_regex_in_body": 1872,
+      "app_version_os_extracted_docs": 925,
+      "app_version_os_breakdown": {
+        "iOS 5.3.2": 506,
+        "Android 5.3.2": 82,
+        "iOS 5.3.0": 64,
+        "Android 5.3.0": 63,
+        "iOS 5.5.0": 62,
+        "Android 5.5.0": 49,
+        "Android 5.4.1": 46,
+        "iOS 5.4.1": 45,
+        "Android 5.4.0": 8
+      }
+    },
+    "b2b_hot_leads": {
+      "total_cs_b2b_inquiries": 137,
+      "linked_to_leads_csv_count": 103,
+      "unlinked_pre_crm_buried_count": 34,
+      "unlinked_rescued_from_unclassified": 7,
+      "unlinked_had_fullwidth_numbers": 1,
+      "unlinked_with_customer_id": 21,
+      "unlinked_gross_pipeline_jpy": 17564000,
+      "unlinked_expected_recovery_jpy": 5400720,
+      "crm_stalled_unconverted_cs_leads_count": 49,
+      "crm_stalled_gross_pipeline_jpy": 21145000,
+      "crm_stalled_expected_recovery_jpy": 4666124,
+      "historical_cs_won_deals_count": 6,
+      "historical_cs_won_avg_amount_jpy": 713533,
+      "all_b2b_orders_avg_amount_jpy": 760034,
+      "unlinked_leads_sample": [
+        {
+          "inquiry_id": "INQ20240104-001",
+          "received_at": "2024-01-04 08:18:58",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": false,
+          "channel": "メール",
+          "customer_id": null,
+          "member_rank": null,
+          "inquiry_subtype": "法人記念品・大口注文",
+          "scale_extracted": "30個",
+          "estimated_deal_jpy": 120000,
+          "expected_recovery_jpy": 54000,
+          "subject": "法人での大量注文について",
+          "excerpt": "法人での大量注文について 突然のご連絡失礼いたします。  会社の記念品としてドリップバッグ 5袋を30個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。"
+        },
+        {
+          "inquiry_id": "INQ20240112-004",
+          "received_at": "2024-01-12 10:44:27",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": false,
+          "channel": "Webフォーム",
+          "customer_id": "C006480",
+          "member_rank": "レギュラー",
+          "inquiry_subtype": "オフィスコーヒー導入相談",
+          "scale_extracted": "30名",
+          "estimated_deal_jpy": 818000,
+          "expected_recovery_jpy": 229040,
+          "subject": "オフィスコーヒーサービスについて",
+          "excerpt": "オフィスコーヒーサービスについて 【お問い合わせ種別】法人のお客様 【ご注文番号】 【お問い合わせ内容】 オフィスにコーヒーマシンを導入したいと考えています。社員30名ほどの会社ですが、料金プランを教えてください。"
+        },
+        {
+          "inquiry_id": "INQ20240201-004",
+          "received_at": "2024-02-01 21:07:02",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": false,
+          "channel": "メール",
+          "customer_id": "C010222",
+          "member_rank": "プラチナ",
+          "inquiry_subtype": "オフィスコーヒー導入相談",
+          "scale_extracted": "30名",
+          "estimated_deal_jpy": 818000,
+          "expected_recovery_jpy": 229040,
+          "subject": "オフィスコーヒーサービスについて",
+          "excerpt": "オフィスコーヒーサービスについて いつも利用させていただいております。  オフィスにコーヒーマシンを導入したいと考えています。社員30名ほどの会社ですが、料金プランを教えてください。  よろしくお願いします。  会員番号"
+        },
+        {
+          "inquiry_id": "INQ20240208-006",
+          "received_at": "2024-02-08 23:27:40",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": false,
+          "channel": "メール",
+          "customer_id": null,
+          "member_rank": null,
+          "inquiry_subtype": "法人記念品・大口注文",
+          "scale_extracted": "30個",
+          "estimated_deal_jpy": 120000,
+          "expected_recovery_jpy": 54000,
+          "subject": "法人での大量注文について",
+          "excerpt": "法人での大量注文について いつも美味しいコーヒーをありがとうございます。  会社の記念品として飲み比べのドリップバッグを30個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。  早めのご回答をお願いし"
+        },
+        {
+          "inquiry_id": "INQ20240212-002",
+          "received_at": "2024-02-12 12:33:07",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": false,
+          "channel": "Webフォーム",
+          "customer_id": "C011844",
+          "member_rank": "レギュラー",
+          "inquiry_subtype": "法人記念品・大口注文",
+          "scale_extracted": "30個",
+          "estimated_deal_jpy": 120000,
+          "expected_recovery_jpy": 54000,
+          "subject": "法人での大量注文について",
+          "excerpt": "法人での大量注文について 【お問い合わせ種別】法人のお客様 【ご注文番号】 【お問い合わせ内容】 会社の記念品としてドリップパック10個入りを30個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。"
+        },
+        {
+          "inquiry_id": "INQ20240218-004",
+          "received_at": "2024-02-18 12:24:45",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": false,
+          "channel": "メール",
+          "customer_id": null,
+          "member_rank": null,
+          "inquiry_subtype": "オフィスコーヒー導入相談",
+          "scale_extracted": "30名",
+          "estimated_deal_jpy": 818000,
+          "expected_recovery_jpy": 229040,
+          "subject": "オフィスコーヒーサービスについて",
+          "excerpt": "オフィスコーヒーサービスについて こんにちは。  オフィスにコーヒーマシンを導入したいと考えています。社員30名ほどの会社ですが、料金プランを教えてください。  ご対応よろしくお願いいたします。"
+        },
+        {
+          "inquiry_id": "INQ20240222-005",
+          "received_at": "2024-02-22 15:04:40",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": false,
+          "channel": "電話",
+          "customer_id": null,
+          "member_rank": null,
+          "inquiry_subtype": "法人記念品・大口注文",
+          "scale_extracted": "40個",
+          "estimated_deal_jpy": 140000,
+          "expected_recovery_jpy": 63000,
+          "subject": "法人での大量注文について",
+          "excerpt": "法人での大量注文について 【入電 15:04】 お客様より、記念品としてホワイトデーギフトを40個。法人割引・請求書払いの可否とのこと。 → 担当部署へ確認し、折り返し連絡。"
+        },
+        {
+          "inquiry_id": "INQ20240224-006",
+          "received_at": "2024-02-24 21:15:52",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": false,
+          "channel": "Webフォーム",
+          "customer_id": "C012781",
+          "member_rank": "レギュラー",
+          "inquiry_subtype": "法人記念品・大口注文",
+          "scale_extracted": "80個",
+          "estimated_deal_jpy": 280000,
+          "expected_recovery_jpy": 126000,
+          "subject": "法人での大量注文について",
+          "excerpt": "法人での大量注文について 【お問い合わせ種別】法人のお客様 【ご注文番号】 【お問い合わせ内容】 会社の記念品としてバウムクーヘンを80個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。"
+        },
+        {
+          "inquiry_id": "INQ20240227-002",
+          "received_at": "2024-02-27 13:02:20",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": false,
+          "channel": "電話",
+          "customer_id": null,
+          "member_rank": null,
+          "inquiry_subtype": "法人記念品・大口注文",
+          "scale_extracted": "50個",
+          "estimated_deal_jpy": 175000,
+          "expected_recovery_jpy": 78750,
+          "subject": "法人での大量注文について",
+          "excerpt": "法人での大量注文について 【入電 13:02】 お客様より、記念品としてドリップパックを50個。法人割引・請求書払いの可否とのこと。 → 回答済み。"
+        },
+        {
+          "inquiry_id": "INQ20240229-001",
+          "received_at": "2024-02-29 07:22:53",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": false,
+          "channel": "Webフォーム",
+          "customer_id": "C010767",
+          "member_rank": "レギュラー",
+          "inquiry_subtype": "法人記念品・大口注文",
+          "scale_extracted": "60個",
+          "estimated_deal_jpy": 210000,
+          "expected_recovery_jpy": 94500,
+          "subject": "法人での大量注文について",
+          "excerpt": "法人での大量注文について 【お問い合わせ種別】法人のお客様 【ご注文番号】 【お問い合わせ内容】 会社の記念品としてバームクーヘンを60個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。"
+        },
+        {
+          "inquiry_id": "INQ20240308-006",
+          "received_at": "2024-03-08 16:36:42",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": true,
+          "channel": "電話",
+          "customer_id": "C009624",
+          "member_rank": "ゴールド",
+          "inquiry_subtype": "オフィスコーヒー導入相談",
+          "scale_extracted": "30名",
+          "estimated_deal_jpy": 818000,
+          "expected_recovery_jpy": 229040,
+          "subject": "オフィスコーヒーサービスについて",
+          "excerpt": "オフィスコーヒーサービスについて 【入電 16:36】 お客様より、オフィスコーヒー導入の相談(社員30名)とのこと。 → 回答済み。"
+        },
+        {
+          "inquiry_id": "INQ20240308-007",
+          "received_at": "2024-03-08 19:17:36",
+          "original_category": "法人・大口",
+          "inferred_category": null,
+          "was_unclassified": false,
+          "had_fullwidth_digits": false,
+          "channel": "Webフォーム",
+          "customer_id": null,
+          "member_rank": null,
+          "inquiry_subtype": "法人記念品・大口注文",
+          "scale_extracted": "70個",
+          "estimated_deal_jpy": 245000,
+          "expected_recovery_jpy": 110250,
+          "subject": "法人での大量注文について",
+          "excerpt": "法人での大量注文について 【お問い合わせ種別】法人のお客様 【ご注文番号】 【お問い合わせ内容】 会社の記念品としてドリップバッグ(10袋)を70個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。"
+        }
+      ],
+      "stalled_crm_leads_sample": [
+        {
+          "lead_id": "LD2607-09148",
+          "inquiry_id": "INQ20260711-015",
+          "created_at": "2026-07-12 04:33:34",
+          "company_name": "有限会社東雲デザイン",
+          "employee_band": "50-99名",
+          "status": "育成中",
+          "lead_score": 94,
+          "was_unclassified_in_cs": false,
+          "inquiry_subtype": "法人記念品・大口注文",
+          "estimated_deal_jpy": 175000,
+          "expected_recovery_jpy": 65800
+        },
+        {
+          "lead_id": "LD2512-05769",
+          "inquiry_id": "INQ20251208-009",
+          "created_at": "2025-12-10 11:26:12",
+          "company_name": "ルピナスソフトウェア",
+          "employee_band": "1000名以上",
+          "status": "育成中",
+          "lead_score": 81,
+          "was_unclassified_in_cs": false,
+          "inquiry_subtype": "法人記念品・大口注文",
+          "estimated_deal_jpy": 245000,
+          "expected_recovery_jpy": 79380
+        },
+        {
+          "lead_id": "LD2512-05885",
+          "inquiry_id": "INQ20251220-016",
+          "created_at": "2025-12-21 11:43:15",
+          "company_name": "（株）椿精機",
+          "employee_band": "300-999名",
+          "status": "育成中",
+          "lead_score": 78,
+          "was_unclassified_in_cs": false,
+          "inquiry_subtype": "法人記念品・大口注文",
+          "estimated_deal_jpy": 245000,
+          "expected_recovery_jpy": 76440
+        },
+        {
+          "lead_id": "LD2610-10455",
+          "inquiry_id": "INQ20261021-002",
+          "created_at": "2026-10-21 08:07:32",
+          "company_name": "アカツキ保険サービス株式会社",
+          "employee_band": "10-49名",
+          "status": "対応中",
+          "lead_score": 78,
+          "was_unclassified_in_cs": false,
+          "inquiry_subtype": "オフィスコーヒー導入相談",
+          "estimated_deal_jpy": 818000,
+          "expected_recovery_jpy": 255216
+        },
+        {
+          "lead_id": "LD2412-00584",
+          "inquiry_id": "INQ20241218-004",
+          "created_at": "2024-12-19 20:54:04",
+          "company_name": "社会福祉法人菖蒲保育園",
+          "employee_band": "50-99名",
+          "status": "育成中",
+          "lead_score": 75,
+          "was_unclassified_in_cs": false,
+          "inquiry_subtype": "法人記念品・大口注文",
+          "estimated_deal_jpy": 120000,
+          "expected_recovery_jpy": 36000
+        },
+        {
+          "lead_id": "LD2512-05971",
+          "inquiry_id": "INQ20251228-003",
+          "created_at": "2025-12-30 01:49:51",
+          "company_name": "弁護士法人菖蒲法律事務所",
+          "employee_band": "10-49名",
+          "status": "育成中",
+          "lead_score": 74,
+          "was_unclassified_in_cs": false,
+          "inquiry_subtype": "法人記念品・大口注文",
+          "estimated_deal_jpy": 140000,
+          "expected_recovery_jpy": 41440
+        },
+        {
+          "lead_id": "LD2506-02992",
+          "inquiry_id": "INQ20250608-002",
+          "created_at": "2025-06-09 05:51:14",
+          "company_name": "税理士法人カスミ会計事務所",
+          "employee_band": "10-49名",
+          "status": "育成中",
+          "lead_score": 73,
+          "was_unclassified_in_cs": false,
+          "inquiry_subtype": "オフィスコーヒー導入相談",
+          "estimated_deal_jpy": 818000,
+          "expected_recovery_jpy": 238856
+        },
+        {
+          "lead_id": "LD2506-03009",
+          "inquiry_id": "INQ20250610-005",
+          "created_at": "2025-06-10 22:33:17",
+          "company_name": "花園出版 株式会社",
+          "employee_band": "10-49名",
+          "status": "育成中",
+          "lead_score": 71,
+          "was_unclassified_in_cs": false,
+          "inquiry_subtype": "オフィスコーヒー導入相談",
+          "estimated_deal_jpy": 818000,
+          "expected_recovery_jpy": 232312
+        },
+        {
+          "lead_id": "LD2610-10392",
+          "inquiry_id": "INQ20261015-005",
+          "created_at": "2026-10-15 16:10:20",
+          "company_name": "株式会社ツグミ電機",
+          "employee_band": "10-49名",
+          "status": "育成中",
+          "lead_score": 71,
+          "was_unclassified_in_cs": true,
+          "inquiry_subtype": "法人記念品・大口注文",
+          "estimated_deal_jpy": 140000,
+          "expected_recovery_jpy": 39760
+        },
+        {
+          "lead_id": "LD2502-01435",
+          "inquiry_id": "INQ20250227-004",
+          "created_at": "2025-02-27 23:33:14",
+          "company_name": "株式会社 ナギサ保険サービス",
+          "employee_band": "50-99名",
+          "status": "MQL",
+          "lead_score": 70,
+          "was_unclassified_in_cs": false,
+          "inquiry_subtype": "オフィスコーヒー導入相談",
+          "estimated_deal_jpy": 818000,
+          "expected_recovery_jpy": 229040
+        }
+      ]
+    }
+  },
+  "pillar2_iot_quality_logistics": {
+    "sensor_data_hygiene": {
+      "raw_rows": 2118080,
+      "duplicate_rows_removed": 160,
+      "clean_unique_rows": 2117920,
+      "status_breakdown": {
+        "STOP": 1262297,
+        "IDLE": 66652,
+        "RUN": 784285,
+        "MAINT": 1440,
+        "FAULT": 3246
+      },
+      "run_outlier_values_removed": 20,
+      "run_missing_cells_skipped": 80
+    },
+    "drift_detections": {
+      "GRD_01_vibration": {
+        "equipment_id": "GRD-01",
+        "equipment_name": "業務用グラインダー",
+        "metric": "軸受振動 vibration_mm_s (mm/s)",
+        "fault_date": "2026-06-18",
+        "baseline_period": "2026-05-01..2026-05-31",
+        "baseline_mean": 1.75,
+        "baseline_std": 0.0109,
+        "first_z25_date": "2026-06-03",
+        "first_z25_value": 1.848,
+        "first_z25_score": 9.01,
+        "lead_time_days_z25": 15,
+        "static_alarm_threshold": 4.5,
+        "static_alarm_first_date": "2026-06-12",
+        "lead_time_days_static_alarm": 6,
+        "peak_value_before_fault": 8.426,
+        "peak_z_score": 613.83,
+        "daily_series": [
+          {
+            "date": "2026-05-01",
+            "value": 1.773,
+            "z_score": 2.1
+          },
+          {
+            "date": "2026-05-07",
+            "value": 1.761,
+            "z_score": 1.08
+          },
+          {
+            "date": "2026-05-08",
+            "value": 1.751,
+            "z_score": 0.08
+          },
+          {
+            "date": "2026-05-11",
+            "value": 1.738,
+            "z_score": -1.1
+          },
+          {
+            "date": "2026-05-12",
+            "value": 1.748,
+            "z_score": -0.2
+          },
+          {
+            "date": "2026-05-13",
+            "value": 1.74,
+            "z_score": -0.91
+          },
+          {
+            "date": "2026-05-14",
+            "value": 1.74,
+            "z_score": -0.92
+          },
+          {
+            "date": "2026-05-15",
+            "value": 1.761,
+            "z_score": 1.02
+          },
+          {
+            "date": "2026-05-18",
+            "value": 1.745,
+            "z_score": -0.48
+          },
+          {
+            "date": "2026-05-19",
+            "value": 1.745,
+            "z_score": -0.4
+          },
+          {
+            "date": "2026-05-20",
+            "value": 1.761,
+            "z_score": 0.99
+          },
+          {
+            "date": "2026-05-21",
+            "value": 1.75,
+            "z_score": -0.01
+          },
+          {
+            "date": "2026-05-22",
+            "value": 1.743,
+            "z_score": -0.63
+          },
+          {
+            "date": "2026-05-25",
+            "value": 1.752,
+            "z_score": 0.18
+          },
+          {
+            "date": "2026-05-26",
+            "value": 1.753,
+            "z_score": 0.35
+          },
+          {
+            "date": "2026-05-27",
+            "value": 1.726,
+            "z_score": -2.18
+          },
+          {
+            "date": "2026-05-28",
+            "value": 1.759,
+            "z_score": 0.86
+          },
+          {
+            "date": "2026-05-29",
+            "value": 1.752,
+            "z_score": 0.17
+          },
+          {
+            "date": "2026-06-01",
+            "value": 1.756,
+            "z_score": 0.54
+          },
+          {
+            "date": "2026-06-02",
+            "value": 1.769,
+            "z_score": 1.79
+          },
+          {
+            "date": "2026-06-03",
+            "value": 1.848,
+            "z_score": 9.01
+          },
+          {
+            "date": "2026-06-04",
+            "value": 1.935,
+            "z_score": 17.03
+          },
+          {
+            "date": "2026-06-05",
+            "value": 2.059,
+            "z_score": 28.43
+          },
+          {
+            "date": "2026-06-08",
+            "value": 2.725,
+            "z_score": 89.64
+          },
+          {
+            "date": "2026-06-09",
+            "value": 3.068,
+            "z_score": 121.18
+          },
+          {
+            "date": "2026-06-10",
+            "value": 3.41,
+            "z_score": 152.68
+          },
+          {
+            "date": "2026-06-11",
+            "value": 3.947,
+            "z_score": 202.07
+          },
+          {
+            "date": "2026-06-12",
+            "value": 4.58,
+            "z_score": 260.23
+          },
+          {
+            "date": "2026-06-15",
+            "value": 6.322,
+            "z_score": 420.39
+          },
+          {
+            "date": "2026-06-16",
+            "value": 7.042,
+            "z_score": 486.57
+          },
+          {
+            "date": "2026-06-17",
+            "value": 7.765,
+            "z_score": 553.09
+          },
+          {
+            "date": "2026-06-18",
+            "value": 8.426,
+            "z_score": 613.83
+          },
+          {
+            "date": "2026-06-19",
+            "value": 1.549,
+            "z_score": -18.49
+          },
+          {
+            "date": "2026-06-20",
+            "value": 1.551,
+            "z_score": -18.28
+          },
+          {
+            "date": "2026-06-22",
+            "value": 1.55,
+            "z_score": -18.39
+          },
+          {
+            "date": "2026-06-23",
+            "value": 1.551,
+            "z_score": -18.25
+          },
+          {
+            "date": "2026-06-24",
+            "value": 1.561,
+            "z_score": -17.39
+          },
+          {
+            "date": "2026-06-25",
+            "value": 1.543,
+            "z_score": -19.0
+          },
+          {
+            "date": "2026-06-26",
+            "value": 1.547,
+            "z_score": -18.64
+          },
+          {
+            "date": "2026-06-29",
+            "value": 1.56,
+            "z_score": -17.48
+          },
+          {
+            "date": "2026-06-30",
+            "value": 1.547,
+            "z_score": -18.6
+          },
+          {
+            "date": "2026-07-01",
+            "value": 1.548,
+            "z_score": -18.53
+          },
+          {
+            "date": "2026-07-02",
+            "value": 1.548,
+            "z_score": -18.55
+          },
+          {
+            "date": "2026-07-03",
+            "value": 1.56,
+            "z_score": -17.41
+          },
+          {
+            "date": "2026-07-06",
+            "value": 1.557,
+            "z_score": -17.69
+          },
+          {
+            "date": "2026-07-07",
+            "value": 1.551,
+            "z_score": -18.29
+          },
+          {
+            "date": "2026-07-08",
+            "value": 1.557,
+            "z_score": -17.76
+          },
+          {
+            "date": "2026-07-09",
+            "value": 1.548,
+            "z_score": -18.56
+          },
+          {
+            "date": "2026-07-10",
+            "value": 1.544,
+            "z_score": -18.89
+          },
+          {
+            "date": "2026-07-13",
+            "value": 1.544,
+            "z_score": -18.94
+          },
+          {
+            "date": "2026-07-14",
+            "value": 1.536,
+            "z_score": -19.69
+          },
+          {
+            "date": "2026-07-15",
+            "value": 1.548,
+            "z_score": -18.59
+          },
+          {
+            "date": "2026-07-16",
+            "value": 1.549,
+            "z_score": -18.43
+          },
+          {
+            "date": "2026-07-17",
+            "value": 1.556,
+            "z_score": -17.86
+          },
+          {
+            "date": "2026-07-20",
+            "value": 1.54,
+            "z_score": -19.27
+          },
+          {
+            "date": "2026-07-21",
+            "value": 1.53,
+            "z_score": -20.16
+          },
+          {
+            "date": "2026-07-22",
+            "value": 1.544,
+            "z_score": -18.93
+          },
+          {
+            "date": "2026-07-23",
+            "value": 1.546,
+            "z_score": -18.76
+          },
+          {
+            "date": "2026-07-24",
+            "value": 1.544,
+            "z_score": -18.89
+          },
+          {
+            "date": "2026-07-27",
+            "value": 1.544,
+            "z_score": -18.93
+          },
+          {
+            "date": "2026-07-28",
+            "value": 1.55,
+            "z_score": -18.38
+          },
+          {
+            "date": "2026-07-29",
+            "value": 1.539,
+            "z_score": -19.38
+          },
+          {
+            "date": "2026-07-30",
+            "value": 1.551,
+            "z_score": -18.3
+          },
+          {
+            "date": "2026-07-31",
+            "value": 1.544,
+            "z_score": -18.91
+          },
+          {
+            "date": "2026-08-03",
+            "value": 1.543,
+            "z_score": -18.99
+          },
+          {
+            "date": "2026-08-04",
+            "value": 1.543,
+            "z_score": -18.99
+          },
+          {
+            "date": "2026-08-05",
+            "value": 1.554,
+            "z_score": -18.01
+          },
+          {
+            "date": "2026-08-06",
+            "value": 1.546,
+            "z_score": -18.78
+          },
+          {
+            "date": "2026-08-07",
+            "value": 1.54,
+            "z_score": -19.31
+          },
+          {
+            "date": "2026-08-10",
+            "value": 1.541,
+            "z_score": -19.16
+          },
+          {
+            "date": "2026-08-11",
+            "value": 1.551,
+            "z_score": -18.27
+          },
+          {
+            "date": "2026-08-12",
+            "value": 1.551,
+            "z_score": -18.29
+          },
+          {
+            "date": "2026-08-17",
+            "value": 1.538,
+            "z_score": -19.47
+          },
+          {
+            "date": "2026-08-18",
+            "value": 1.544,
+            "z_score": -18.9
+          },
+          {
+            "date": "2026-08-19",
+            "value": 1.561,
+            "z_score": -17.37
+          },
+          {
+            "date": "2026-08-20",
+            "value": 1.56,
+            "z_score": -17.45
+          },
+          {
+            "date": "2026-08-21",
+            "value": 1.545,
+            "z_score": -18.84
+          },
+          {
+            "date": "2026-08-24",
+            "value": 1.548,
+            "z_score": -18.51
+          },
+          {
+            "date": "2026-08-25",
+            "value": 1.548,
+            "z_score": -18.52
+          },
+          {
+            "date": "2026-08-26",
+            "value": 1.552,
+            "z_score": -18.2
+          },
+          {
+            "date": "2026-08-27",
+            "value": 1.541,
+            "z_score": -19.22
+          },
+          {
+            "date": "2026-08-28",
+            "value": 1.546,
+            "z_score": -18.69
+          },
+          {
+            "date": "2026-08-31",
+            "value": 1.57,
+            "z_score": -16.49
+          },
+          {
+            "date": "2026-09-01",
+            "value": 1.554,
+            "z_score": -18.03
+          },
+          {
+            "date": "2026-09-02",
+            "value": 1.554,
+            "z_score": -17.96
+          },
+          {
+            "date": "2026-09-03",
+            "value": 1.563,
+            "z_score": -17.13
+          },
+          {
+            "date": "2026-09-04",
+            "value": 1.543,
+            "z_score": -19.0
+          },
+          {
+            "date": "2026-09-07",
+            "value": 1.548,
+            "z_score": -18.53
+          },
+          {
+            "date": "2026-09-08",
+            "value": 1.551,
+            "z_score": -18.31
+          },
+          {
+            "date": "2026-09-09",
+            "value": 1.548,
+            "z_score": -18.5
+          },
+          {
+            "date": "2026-09-10",
+            "value": 1.545,
+            "z_score": -18.85
+          },
+          {
+            "date": "2026-09-11",
+            "value": 1.557,
+            "z_score": -17.76
+          },
+          {
+            "date": "2026-09-14",
+            "value": 1.543,
+            "z_score": -19.0
+          },
+          {
+            "date": "2026-09-15",
+            "value": 1.557,
+            "z_score": -17.77
+          },
+          {
+            "date": "2026-09-16",
+            "value": 1.544,
+            "z_score": -18.91
+          },
+          {
+            "date": "2026-09-17",
+            "value": 1.536,
+            "z_score": -19.66
+          },
+          {
+            "date": "2026-09-18",
+            "value": 1.561,
+            "z_score": -17.38
+          },
+          {
+            "date": "2026-09-24",
+            "value": 1.554,
+            "z_score": -18.01
+          },
+          {
+            "date": "2026-09-25",
+            "value": 1.548,
+            "z_score": -18.59
+          },
+          {
+            "date": "2026-09-28",
+            "value": 1.552,
+            "z_score": -18.14
+          },
+          {
+            "date": "2026-09-29",
+            "value": 1.561,
+            "z_score": -17.39
+          },
+          {
+            "date": "2026-09-30",
+            "value": 1.536,
+            "z_score": -19.67
+          },
+          {
+            "date": "2026-10-01",
+            "value": 1.556,
+            "z_score": -17.84
+          },
+          {
+            "date": "2026-10-02",
+            "value": 1.554,
+            "z_score": -17.98
+          },
+          {
+            "date": "2026-10-03",
+            "value": 1.548,
+            "z_score": -18.58
+          },
+          {
+            "date": "2026-10-05",
+            "value": 1.548,
+            "z_score": -18.56
+          },
+          {
+            "date": "2026-10-06",
+            "value": 1.552,
+            "z_score": -18.16
+          },
+          {
+            "date": "2026-10-07",
+            "value": 1.557,
+            "z_score": -17.72
+          },
+          {
+            "date": "2026-10-08",
+            "value": 1.528,
+            "z_score": -20.42
+          },
+          {
+            "date": "2026-10-09",
+            "value": 1.568,
+            "z_score": -16.74
+          },
+          {
+            "date": "2026-10-10",
+            "value": 1.561,
+            "z_score": -17.31
+          },
+          {
+            "date": "2026-10-12",
+            "value": 1.557,
+            "z_score": -17.75
+          },
+          {
+            "date": "2026-10-13",
+            "value": 1.56,
+            "z_score": -17.46
+          },
+          {
+            "date": "2026-10-14",
+            "value": 1.544,
+            "z_score": -18.9
+          },
+          {
+            "date": "2026-10-15",
+            "value": 1.548,
+            "z_score": -18.54
+          },
+          {
+            "date": "2026-10-16",
+            "value": 1.546,
+            "z_score": -18.76
+          },
+          {
+            "date": "2026-10-17",
+            "value": 1.54,
+            "z_score": -19.28
+          },
+          {
+            "date": "2026-10-19",
+            "value": 1.54,
+            "z_score": -19.24
+          },
+          {
+            "date": "2026-10-20",
+            "value": 1.551,
+            "z_score": -18.23
+          },
+          {
+            "date": "2026-10-21",
+            "value": 1.554,
+            "z_score": -18.03
+          },
+          {
+            "date": "2026-10-22",
+            "value": 1.544,
+            "z_score": -18.89
+          },
+          {
+            "date": "2026-10-23",
+            "value": 1.544,
+            "z_score": -18.89
+          },
+          {
+            "date": "2026-10-24",
+            "value": 1.555,
+            "z_score": -17.87
+          },
+          {
+            "date": "2026-10-26",
+            "value": 1.549,
+            "z_score": -18.41
+          },
+          {
+            "date": "2026-10-27",
+            "value": 1.567,
+            "z_score": -16.77
+          },
+          {
+            "date": "2026-10-28",
+            "value": 1.549,
+            "z_score": -18.42
+          },
+          {
+            "date": "2026-10-29",
+            "value": 1.549,
+            "z_score": -18.48
+          },
+          {
+            "date": "2026-10-30",
+            "value": 1.548,
+            "z_score": -18.59
+          },
+          {
+            "date": "2026-10-31",
+            "value": 1.553,
+            "z_score": -18.04
+          }
+        ]
+      },
+      "RST_02_exhaust_temp": {
+        "equipment_id": "RST-02",
+        "equipment_name": "焙煎機 2号機",
+        "metric": "排気温度 temperature_c (℃)",
+        "fault_date": "2026-07-21",
+        "baseline_period": "2026-05-01..2026-06-25",
+        "baseline_mean": 219.01,
+        "baseline_std": 0.0335,
+        "first_z25_date": "2026-07-08",
+        "first_z25_value": 223.151,
+        "first_z25_score": 123.56,
+        "lead_time_days_z25": 13,
+        "static_alarm_threshold": 245.0,
+        "static_alarm_first_date": null,
+        "lead_time_days_static_alarm": null,
+        "peak_value_before_fault": 231.058,
+        "peak_z_score": 359.46,
+        "daily_series": [
+          {
+            "date": "2026-05-01",
+            "value": 219.033,
+            "z_score": 0.7
+          },
+          {
+            "date": "2026-05-07",
+            "value": 218.995,
+            "z_score": -0.45
+          },
+          {
+            "date": "2026-05-08",
+            "value": 218.999,
+            "z_score": -0.33
+          },
+          {
+            "date": "2026-05-11",
+            "value": 218.991,
+            "z_score": -0.56
+          },
+          {
+            "date": "2026-05-12",
+            "value": 219.07,
+            "z_score": 1.79
+          },
+          {
+            "date": "2026-05-13",
+            "value": 218.937,
+            "z_score": -2.18
+          },
+          {
+            "date": "2026-05-14",
+            "value": 219.034,
+            "z_score": 0.73
+          },
+          {
+            "date": "2026-05-15",
+            "value": 218.962,
+            "z_score": -1.44
+          },
+          {
+            "date": "2026-05-18",
+            "value": 219.028,
+            "z_score": 0.54
+          },
+          {
+            "date": "2026-05-19",
+            "value": 219.018,
+            "z_score": 0.25
+          },
+          {
+            "date": "2026-05-20",
+            "value": 219.026,
+            "z_score": 0.49
+          },
+          {
+            "date": "2026-05-21",
+            "value": 219.0,
+            "z_score": -0.28
+          },
+          {
+            "date": "2026-05-22",
+            "value": 219.012,
+            "z_score": 0.07
+          },
+          {
+            "date": "2026-05-25",
+            "value": 218.963,
+            "z_score": -1.4
+          },
+          {
+            "date": "2026-05-26",
+            "value": 218.999,
+            "z_score": -0.33
+          },
+          {
+            "date": "2026-05-27",
+            "value": 218.994,
+            "z_score": -0.46
+          },
+          {
+            "date": "2026-05-28",
+            "value": 218.971,
+            "z_score": -1.14
+          },
+          {
+            "date": "2026-05-29",
+            "value": 218.986,
+            "z_score": -0.72
+          },
+          {
+            "date": "2026-06-01",
+            "value": 219.042,
+            "z_score": 0.97
+          },
+          {
+            "date": "2026-06-02",
+            "value": 218.978,
+            "z_score": -0.96
+          },
+          {
+            "date": "2026-06-03",
+            "value": 219.026,
+            "z_score": 0.49
+          },
+          {
+            "date": "2026-06-04",
+            "value": 218.982,
+            "z_score": -0.82
+          },
+          {
+            "date": "2026-06-05",
+            "value": 219.06,
+            "z_score": 1.49
+          },
+          {
+            "date": "2026-06-08",
+            "value": 218.95,
+            "z_score": -1.8
+          },
+          {
+            "date": "2026-06-09",
+            "value": 219.062,
+            "z_score": 1.56
+          },
+          {
+            "date": "2026-06-10",
+            "value": 219.021,
+            "z_score": 0.34
+          },
+          {
+            "date": "2026-06-11",
+            "value": 218.974,
+            "z_score": -1.08
+          },
+          {
+            "date": "2026-06-12",
+            "value": 219.016,
+            "z_score": 0.18
+          },
+          {
+            "date": "2026-06-15",
+            "value": 219.024,
+            "z_score": 0.42
+          },
+          {
+            "date": "2026-06-16",
+            "value": 218.974,
+            "z_score": -1.07
+          },
+          {
+            "date": "2026-06-17",
+            "value": 219.022,
+            "z_score": 0.37
+          },
+          {
+            "date": "2026-06-18",
+            "value": 219.012,
+            "z_score": 0.08
+          },
+          {
+            "date": "2026-06-19",
+            "value": 219.059,
+            "z_score": 1.47
+          },
+          {
+            "date": "2026-06-22",
+            "value": 219.071,
+            "z_score": 1.82
+          },
+          {
+            "date": "2026-06-23",
+            "value": 219.021,
+            "z_score": 0.33
+          },
+          {
+            "date": "2026-06-24",
+            "value": 219.019,
+            "z_score": 0.26
+          },
+          {
+            "date": "2026-06-25",
+            "value": 219.033,
+            "z_score": 0.69
+          },
+          {
+            "date": "2026-06-26",
+            "value": 219.002,
+            "z_score": -0.22
+          },
+          {
+            "date": "2026-06-29",
+            "value": 218.999,
+            "z_score": -0.34
+          },
+          {
+            "date": "2026-06-30",
+            "value": 218.986,
+            "z_score": -0.7
+          },
+          {
+            "date": "2026-07-01",
+            "value": 219.026,
+            "z_score": 0.49
+          },
+          {
+            "date": "2026-07-02",
+            "value": 219.003,
+            "z_score": -0.21
+          },
+          {
+            "date": "2026-07-03",
+            "value": 219.068,
+            "z_score": 1.73
+          },
+          {
+            "date": "2026-07-06",
+            "value": 219.017,
+            "z_score": 0.22
+          },
+          {
+            "date": "2026-07-07",
+            "value": 218.982,
+            "z_score": -0.84
+          },
+          {
+            "date": "2026-07-08",
+            "value": 223.151,
+            "z_score": 123.56
+          },
+          {
+            "date": "2026-07-09",
+            "value": 223.872,
+            "z_score": 145.06
+          },
+          {
+            "date": "2026-07-10",
+            "value": 224.499,
+            "z_score": 163.79
+          },
+          {
+            "date": "2026-07-13",
+            "value": 226.576,
+            "z_score": 225.75
+          },
+          {
+            "date": "2026-07-14",
+            "value": 227.12,
+            "z_score": 241.97
+          },
+          {
+            "date": "2026-07-15",
+            "value": 227.76,
+            "z_score": 261.07
+          },
+          {
+            "date": "2026-07-16",
+            "value": 228.451,
+            "z_score": 281.69
+          },
+          {
+            "date": "2026-07-17",
+            "value": 228.937,
+            "z_score": 296.2
+          },
+          {
+            "date": "2026-07-20",
+            "value": 231.058,
+            "z_score": 359.46
+          },
+          {
+            "date": "2026-07-21",
+            "value": 228.308,
+            "z_score": 277.41
+          },
+          {
+            "date": "2026-07-22",
+            "value": 219.013,
+            "z_score": 0.08
+          },
+          {
+            "date": "2026-07-23",
+            "value": 219.051,
+            "z_score": 1.23
+          },
+          {
+            "date": "2026-07-24",
+            "value": 219.02,
+            "z_score": 0.29
+          },
+          {
+            "date": "2026-07-27",
+            "value": 219.026,
+            "z_score": 0.48
+          },
+          {
+            "date": "2026-07-28",
+            "value": 219.047,
+            "z_score": 1.11
+          },
+          {
+            "date": "2026-07-29",
+            "value": 219.018,
+            "z_score": 0.24
+          },
+          {
+            "date": "2026-07-30",
+            "value": 219.002,
+            "z_score": -0.22
+          },
+          {
+            "date": "2026-07-31",
+            "value": 219.062,
+            "z_score": 1.56
+          },
+          {
+            "date": "2026-08-03",
+            "value": 218.972,
+            "z_score": -1.13
+          },
+          {
+            "date": "2026-08-04",
+            "value": 219.012,
+            "z_score": 0.05
+          },
+          {
+            "date": "2026-08-05",
+            "value": 219.008,
+            "z_score": -0.06
+          },
+          {
+            "date": "2026-08-06",
+            "value": 219.039,
+            "z_score": 0.86
+          },
+          {
+            "date": "2026-08-07",
+            "value": 219.001,
+            "z_score": -0.27
+          },
+          {
+            "date": "2026-08-10",
+            "value": 218.933,
+            "z_score": -2.28
+          },
+          {
+            "date": "2026-08-11",
+            "value": 219.01,
+            "z_score": -0.0
+          },
+          {
+            "date": "2026-08-12",
+            "value": 218.988,
+            "z_score": -0.65
+          },
+          {
+            "date": "2026-08-17",
+            "value": 219.022,
+            "z_score": 0.35
+          },
+          {
+            "date": "2026-08-18",
+            "value": 218.952,
+            "z_score": -1.74
+          },
+          {
+            "date": "2026-08-19",
+            "value": 219.05,
+            "z_score": 1.19
+          },
+          {
+            "date": "2026-08-20",
+            "value": 218.969,
+            "z_score": -1.21
+          },
+          {
+            "date": "2026-08-21",
+            "value": 218.983,
+            "z_score": -0.81
+          },
+          {
+            "date": "2026-08-24",
+            "value": 219.043,
+            "z_score": 0.98
+          },
+          {
+            "date": "2026-08-25",
+            "value": 219.006,
+            "z_score": -0.11
+          },
+          {
+            "date": "2026-08-26",
+            "value": 219.025,
+            "z_score": 0.45
+          },
+          {
+            "date": "2026-08-27",
+            "value": 218.997,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-08-28",
+            "value": 218.988,
+            "z_score": -0.64
+          },
+          {
+            "date": "2026-08-31",
+            "value": 219.028,
+            "z_score": 0.55
+          },
+          {
+            "date": "2026-09-01",
+            "value": 219.056,
+            "z_score": 1.38
+          },
+          {
+            "date": "2026-09-02",
+            "value": 218.987,
+            "z_score": -0.67
+          },
+          {
+            "date": "2026-09-03",
+            "value": 219.089,
+            "z_score": 2.36
+          },
+          {
+            "date": "2026-09-04",
+            "value": 218.949,
+            "z_score": -1.83
+          },
+          {
+            "date": "2026-09-07",
+            "value": 219.019,
+            "z_score": 0.26
+          },
+          {
+            "date": "2026-09-08",
+            "value": 219.009,
+            "z_score": -0.03
+          },
+          {
+            "date": "2026-09-09",
+            "value": 218.991,
+            "z_score": -0.57
+          },
+          {
+            "date": "2026-09-10",
+            "value": 219.007,
+            "z_score": -0.08
+          },
+          {
+            "date": "2026-09-11",
+            "value": 219.092,
+            "z_score": 2.45
+          },
+          {
+            "date": "2026-09-14",
+            "value": 218.986,
+            "z_score": -0.7
+          },
+          {
+            "date": "2026-09-15",
+            "value": 218.986,
+            "z_score": -0.7
+          },
+          {
+            "date": "2026-09-16",
+            "value": 219.045,
+            "z_score": 1.05
+          },
+          {
+            "date": "2026-09-17",
+            "value": 218.974,
+            "z_score": -1.08
+          },
+          {
+            "date": "2026-09-18",
+            "value": 219.073,
+            "z_score": 1.87
+          },
+          {
+            "date": "2026-09-24",
+            "value": 219.072,
+            "z_score": 1.86
+          },
+          {
+            "date": "2026-09-25",
+            "value": 218.995,
+            "z_score": -0.45
+          },
+          {
+            "date": "2026-09-28",
+            "value": 219.012,
+            "z_score": 0.07
+          },
+          {
+            "date": "2026-09-29",
+            "value": 219.07,
+            "z_score": 1.8
+          },
+          {
+            "date": "2026-09-30",
+            "value": 219.077,
+            "z_score": 2.01
+          },
+          {
+            "date": "2026-10-01",
+            "value": 219.009,
+            "z_score": -0.02
+          },
+          {
+            "date": "2026-10-02",
+            "value": 219.005,
+            "z_score": -0.13
+          },
+          {
+            "date": "2026-10-03",
+            "value": 219.106,
+            "z_score": 2.87
+          },
+          {
+            "date": "2026-10-05",
+            "value": 218.969,
+            "z_score": -1.23
+          },
+          {
+            "date": "2026-10-06",
+            "value": 219.047,
+            "z_score": 1.1
+          },
+          {
+            "date": "2026-10-07",
+            "value": 219.013,
+            "z_score": 0.11
+          },
+          {
+            "date": "2026-10-08",
+            "value": 218.982,
+            "z_score": -0.82
+          },
+          {
+            "date": "2026-10-09",
+            "value": 218.962,
+            "z_score": -1.44
+          },
+          {
+            "date": "2026-10-10",
+            "value": 219.119,
+            "z_score": 3.26
+          },
+          {
+            "date": "2026-10-12",
+            "value": 219.013,
+            "z_score": 0.08
+          },
+          {
+            "date": "2026-10-13",
+            "value": 219.032,
+            "z_score": 0.67
+          },
+          {
+            "date": "2026-10-14",
+            "value": 219.04,
+            "z_score": 0.89
+          },
+          {
+            "date": "2026-10-15",
+            "value": 219.009,
+            "z_score": -0.01
+          },
+          {
+            "date": "2026-10-16",
+            "value": 219.011,
+            "z_score": 0.03
+          },
+          {
+            "date": "2026-10-17",
+            "value": 219.092,
+            "z_score": 2.44
+          },
+          {
+            "date": "2026-10-19",
+            "value": 219.033,
+            "z_score": 0.7
+          },
+          {
+            "date": "2026-10-20",
+            "value": 218.959,
+            "z_score": -1.51
+          },
+          {
+            "date": "2026-10-21",
+            "value": 219.017,
+            "z_score": 0.2
+          },
+          {
+            "date": "2026-10-22",
+            "value": 219.02,
+            "z_score": 0.32
+          },
+          {
+            "date": "2026-10-23",
+            "value": 219.104,
+            "z_score": 2.8
+          },
+          {
+            "date": "2026-10-24",
+            "value": 219.168,
+            "z_score": 4.73
+          },
+          {
+            "date": "2026-10-26",
+            "value": 219.018,
+            "z_score": 0.26
+          },
+          {
+            "date": "2026-10-27",
+            "value": 219.009,
+            "z_score": -0.01
+          },
+          {
+            "date": "2026-10-28",
+            "value": 219.051,
+            "z_score": 1.22
+          },
+          {
+            "date": "2026-10-29",
+            "value": 218.997,
+            "z_score": -0.39
+          },
+          {
+            "date": "2026-10-30",
+            "value": 219.004,
+            "z_score": -0.17
+          },
+          {
+            "date": "2026-10-31",
+            "value": 219.079,
+            "z_score": 2.06
+          }
+        ]
+      },
+      "PKG_01_seal_temp_naive": {
+        "equipment_id": "PKG-01",
+        "equipment_name": "充填包装機（豆）",
+        "metric": "シール温度 全RUN単純平均 (℃)",
+        "fault_date": "2026-09-24",
+        "baseline_period": "2026-08-01..2026-09-05",
+        "baseline_mean": 164.378,
+        "baseline_std": 0.1423,
+        "first_z25_date": "2026-09-24",
+        "first_z25_value": 163.471,
+        "first_z25_score": 6.37,
+        "lead_time_days_z25": 0,
+        "static_alarm_threshold": 155.0,
+        "static_alarm_first_date": null,
+        "lead_time_days_static_alarm": null,
+        "peak_value_before_fault": 163.471,
+        "peak_z_score": 6.37,
+        "daily_series": [
+          {
+            "date": "2026-05-01",
+            "value": 164.357,
+            "z_score": 0.15
+          },
+          {
+            "date": "2026-05-07",
+            "value": 164.422,
+            "z_score": -0.31
+          },
+          {
+            "date": "2026-05-08",
+            "value": 164.423,
+            "z_score": -0.32
+          },
+          {
+            "date": "2026-05-11",
+            "value": 164.427,
+            "z_score": -0.35
+          },
+          {
+            "date": "2026-05-12",
+            "value": 164.426,
+            "z_score": -0.33
+          },
+          {
+            "date": "2026-05-13",
+            "value": 164.372,
+            "z_score": 0.05
+          },
+          {
+            "date": "2026-05-14",
+            "value": 164.355,
+            "z_score": 0.16
+          },
+          {
+            "date": "2026-05-15",
+            "value": 164.398,
+            "z_score": -0.14
+          },
+          {
+            "date": "2026-05-18",
+            "value": 164.4,
+            "z_score": -0.15
+          },
+          {
+            "date": "2026-05-19",
+            "value": 164.433,
+            "z_score": -0.38
+          },
+          {
+            "date": "2026-05-20",
+            "value": 164.489,
+            "z_score": -0.78
+          },
+          {
+            "date": "2026-05-21",
+            "value": 164.444,
+            "z_score": -0.46
+          },
+          {
+            "date": "2026-05-22",
+            "value": 164.368,
+            "z_score": 0.07
+          },
+          {
+            "date": "2026-05-25",
+            "value": 164.432,
+            "z_score": -0.38
+          },
+          {
+            "date": "2026-05-26",
+            "value": 164.433,
+            "z_score": -0.38
+          },
+          {
+            "date": "2026-05-27",
+            "value": 164.416,
+            "z_score": -0.26
+          },
+          {
+            "date": "2026-05-28",
+            "value": 164.399,
+            "z_score": -0.15
+          },
+          {
+            "date": "2026-05-29",
+            "value": 164.439,
+            "z_score": -0.43
+          },
+          {
+            "date": "2026-06-01",
+            "value": 164.424,
+            "z_score": -0.32
+          },
+          {
+            "date": "2026-06-02",
+            "value": 164.425,
+            "z_score": -0.33
+          },
+          {
+            "date": "2026-06-03",
+            "value": 164.37,
+            "z_score": 0.06
+          },
+          {
+            "date": "2026-06-04",
+            "value": 164.393,
+            "z_score": -0.11
+          },
+          {
+            "date": "2026-06-05",
+            "value": 164.425,
+            "z_score": -0.33
+          },
+          {
+            "date": "2026-06-08",
+            "value": 164.389,
+            "z_score": -0.07
+          },
+          {
+            "date": "2026-06-09",
+            "value": 164.445,
+            "z_score": -0.47
+          },
+          {
+            "date": "2026-06-10",
+            "value": 164.438,
+            "z_score": -0.42
+          },
+          {
+            "date": "2026-06-11",
+            "value": 164.409,
+            "z_score": -0.22
+          },
+          {
+            "date": "2026-06-12",
+            "value": 164.414,
+            "z_score": -0.25
+          },
+          {
+            "date": "2026-06-15",
+            "value": 164.43,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-06-16",
+            "value": 164.407,
+            "z_score": -0.21
+          },
+          {
+            "date": "2026-06-17",
+            "value": 164.395,
+            "z_score": -0.12
+          },
+          {
+            "date": "2026-06-18",
+            "value": 164.452,
+            "z_score": -0.52
+          },
+          {
+            "date": "2026-06-19",
+            "value": 164.416,
+            "z_score": -0.27
+          },
+          {
+            "date": "2026-06-22",
+            "value": 164.439,
+            "z_score": -0.43
+          },
+          {
+            "date": "2026-06-23",
+            "value": 164.455,
+            "z_score": -0.54
+          },
+          {
+            "date": "2026-06-24",
+            "value": 164.378,
+            "z_score": 0.0
+          },
+          {
+            "date": "2026-06-25",
+            "value": 164.406,
+            "z_score": -0.2
+          },
+          {
+            "date": "2026-06-26",
+            "value": 164.442,
+            "z_score": -0.45
+          },
+          {
+            "date": "2026-06-29",
+            "value": 164.4,
+            "z_score": -0.16
+          },
+          {
+            "date": "2026-06-30",
+            "value": 164.442,
+            "z_score": -0.45
+          },
+          {
+            "date": "2026-07-01",
+            "value": 164.371,
+            "z_score": 0.05
+          },
+          {
+            "date": "2026-07-02",
+            "value": 164.436,
+            "z_score": -0.41
+          },
+          {
+            "date": "2026-07-03",
+            "value": 164.422,
+            "z_score": -0.31
+          },
+          {
+            "date": "2026-07-06",
+            "value": 164.382,
+            "z_score": -0.02
+          },
+          {
+            "date": "2026-07-07",
+            "value": 164.401,
+            "z_score": -0.16
+          },
+          {
+            "date": "2026-07-08",
+            "value": 164.465,
+            "z_score": -0.61
+          },
+          {
+            "date": "2026-07-09",
+            "value": 164.332,
+            "z_score": 0.33
+          },
+          {
+            "date": "2026-07-10",
+            "value": 164.412,
+            "z_score": -0.24
+          },
+          {
+            "date": "2026-07-13",
+            "value": 164.416,
+            "z_score": -0.27
+          },
+          {
+            "date": "2026-07-14",
+            "value": 164.42,
+            "z_score": -0.29
+          },
+          {
+            "date": "2026-07-15",
+            "value": 164.414,
+            "z_score": -0.25
+          },
+          {
+            "date": "2026-07-16",
+            "value": 164.51,
+            "z_score": -0.93
+          },
+          {
+            "date": "2026-07-17",
+            "value": 164.435,
+            "z_score": -0.4
+          },
+          {
+            "date": "2026-07-20",
+            "value": 164.446,
+            "z_score": -0.48
+          },
+          {
+            "date": "2026-07-21",
+            "value": 164.42,
+            "z_score": -0.29
+          },
+          {
+            "date": "2026-07-22",
+            "value": 164.517,
+            "z_score": -0.97
+          },
+          {
+            "date": "2026-07-23",
+            "value": 164.462,
+            "z_score": -0.59
+          },
+          {
+            "date": "2026-07-24",
+            "value": 164.413,
+            "z_score": -0.24
+          },
+          {
+            "date": "2026-07-27",
+            "value": 164.431,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-07-28",
+            "value": 164.413,
+            "z_score": -0.24
+          },
+          {
+            "date": "2026-07-29",
+            "value": 164.422,
+            "z_score": -0.31
+          },
+          {
+            "date": "2026-07-30",
+            "value": 164.399,
+            "z_score": -0.15
+          },
+          {
+            "date": "2026-07-31",
+            "value": 164.492,
+            "z_score": -0.8
+          },
+          {
+            "date": "2026-08-03",
+            "value": 164.414,
+            "z_score": -0.25
+          },
+          {
+            "date": "2026-08-04",
+            "value": 164.425,
+            "z_score": -0.33
+          },
+          {
+            "date": "2026-08-05",
+            "value": 164.383,
+            "z_score": -0.03
+          },
+          {
+            "date": "2026-08-06",
+            "value": 164.461,
+            "z_score": -0.58
+          },
+          {
+            "date": "2026-08-07",
+            "value": 163.759,
+            "z_score": 4.35
+          },
+          {
+            "date": "2026-08-10",
+            "value": 164.393,
+            "z_score": -0.11
+          },
+          {
+            "date": "2026-08-11",
+            "value": 164.429,
+            "z_score": -0.36
+          },
+          {
+            "date": "2026-08-12",
+            "value": 164.396,
+            "z_score": -0.12
+          },
+          {
+            "date": "2026-08-17",
+            "value": 164.41,
+            "z_score": -0.22
+          },
+          {
+            "date": "2026-08-18",
+            "value": 164.434,
+            "z_score": -0.39
+          },
+          {
+            "date": "2026-08-19",
+            "value": 164.461,
+            "z_score": -0.59
+          },
+          {
+            "date": "2026-08-20",
+            "value": 164.404,
+            "z_score": -0.18
+          },
+          {
+            "date": "2026-08-21",
+            "value": 164.455,
+            "z_score": -0.54
+          },
+          {
+            "date": "2026-08-24",
+            "value": 164.4,
+            "z_score": -0.16
+          },
+          {
+            "date": "2026-08-25",
+            "value": 164.448,
+            "z_score": -0.49
+          },
+          {
+            "date": "2026-08-26",
+            "value": 164.431,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-08-27",
+            "value": 164.397,
+            "z_score": -0.13
+          },
+          {
+            "date": "2026-08-28",
+            "value": 164.431,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-08-31",
+            "value": 164.402,
+            "z_score": -0.17
+          },
+          {
+            "date": "2026-09-01",
+            "value": 164.241,
+            "z_score": 0.97
+          },
+          {
+            "date": "2026-09-02",
+            "value": 164.35,
+            "z_score": 0.2
+          },
+          {
+            "date": "2026-09-03",
+            "value": 164.391,
+            "z_score": -0.09
+          },
+          {
+            "date": "2026-09-04",
+            "value": 164.384,
+            "z_score": -0.04
+          },
+          {
+            "date": "2026-09-07",
+            "value": 164.187,
+            "z_score": 1.34
+          },
+          {
+            "date": "2026-09-08",
+            "value": 164.283,
+            "z_score": 0.67
+          },
+          {
+            "date": "2026-09-09",
+            "value": 164.293,
+            "z_score": 0.6
+          },
+          {
+            "date": "2026-09-10",
+            "value": 164.251,
+            "z_score": 0.89
+          },
+          {
+            "date": "2026-09-11",
+            "value": 164.271,
+            "z_score": 0.75
+          },
+          {
+            "date": "2026-09-14",
+            "value": 164.338,
+            "z_score": 0.28
+          },
+          {
+            "date": "2026-09-15",
+            "value": 164.223,
+            "z_score": 1.09
+          },
+          {
+            "date": "2026-09-16",
+            "value": 164.139,
+            "z_score": 1.68
+          },
+          {
+            "date": "2026-09-17",
+            "value": 164.234,
+            "z_score": 1.01
+          },
+          {
+            "date": "2026-09-18",
+            "value": 164.215,
+            "z_score": 1.15
+          },
+          {
+            "date": "2026-09-24",
+            "value": 163.471,
+            "z_score": 6.37
+          },
+          {
+            "date": "2026-09-25",
+            "value": 164.374,
+            "z_score": 0.03
+          },
+          {
+            "date": "2026-09-28",
+            "value": 164.426,
+            "z_score": -0.34
+          },
+          {
+            "date": "2026-09-29",
+            "value": 164.376,
+            "z_score": 0.02
+          },
+          {
+            "date": "2026-09-30",
+            "value": 164.399,
+            "z_score": -0.14
+          },
+          {
+            "date": "2026-10-01",
+            "value": 164.423,
+            "z_score": -0.32
+          },
+          {
+            "date": "2026-10-02",
+            "value": 164.383,
+            "z_score": -0.04
+          },
+          {
+            "date": "2026-10-03",
+            "value": 164.032,
+            "z_score": 2.43
+          },
+          {
+            "date": "2026-10-05",
+            "value": 164.396,
+            "z_score": -0.13
+          },
+          {
+            "date": "2026-10-06",
+            "value": 164.437,
+            "z_score": -0.41
+          },
+          {
+            "date": "2026-10-07",
+            "value": 164.437,
+            "z_score": -0.41
+          },
+          {
+            "date": "2026-10-08",
+            "value": 164.431,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-10-09",
+            "value": 164.435,
+            "z_score": -0.4
+          },
+          {
+            "date": "2026-10-10",
+            "value": 164.014,
+            "z_score": 2.56
+          },
+          {
+            "date": "2026-10-12",
+            "value": 164.4,
+            "z_score": -0.16
+          },
+          {
+            "date": "2026-10-13",
+            "value": 164.379,
+            "z_score": -0.01
+          },
+          {
+            "date": "2026-10-14",
+            "value": 164.415,
+            "z_score": -0.26
+          },
+          {
+            "date": "2026-10-15",
+            "value": 164.371,
+            "z_score": 0.05
+          },
+          {
+            "date": "2026-10-16",
+            "value": 164.362,
+            "z_score": 0.11
+          },
+          {
+            "date": "2026-10-17",
+            "value": 163.946,
+            "z_score": 3.04
+          },
+          {
+            "date": "2026-10-19",
+            "value": 164.362,
+            "z_score": 0.11
+          },
+          {
+            "date": "2026-10-20",
+            "value": 164.411,
+            "z_score": -0.23
+          },
+          {
+            "date": "2026-10-21",
+            "value": 164.38,
+            "z_score": -0.01
+          },
+          {
+            "date": "2026-10-22",
+            "value": 164.413,
+            "z_score": -0.25
+          },
+          {
+            "date": "2026-10-23",
+            "value": 164.413,
+            "z_score": -0.25
+          },
+          {
+            "date": "2026-10-24",
+            "value": 164.034,
+            "z_score": 2.42
+          },
+          {
+            "date": "2026-10-26",
+            "value": 164.447,
+            "z_score": -0.49
+          },
+          {
+            "date": "2026-10-27",
+            "value": 164.388,
+            "z_score": -0.07
+          },
+          {
+            "date": "2026-10-28",
+            "value": 164.378,
+            "z_score": 0.0
+          },
+          {
+            "date": "2026-10-29",
+            "value": 164.344,
+            "z_score": 0.24
+          },
+          {
+            "date": "2026-10-30",
+            "value": 164.375,
+            "z_score": 0.02
+          },
+          {
+            "date": "2026-10-31",
+            "value": 164.02,
+            "z_score": 2.52
+          }
+        ]
+      },
+      "PKG_01_seal_temp_steady_state": {
+        "equipment_id": "PKG-01",
+        "equipment_name": "充填包装機（豆）",
+        "metric": "シール温度 定常稼働(>=140℃)平均 (℃)",
+        "fault_date": "2026-09-24",
+        "baseline_period": "2026-08-01..2026-08-31",
+        "baseline_mean": 164.843,
+        "baseline_std": 0.0471,
+        "first_z25_date": "2026-09-15",
+        "first_z25_value": 164.68,
+        "first_z25_score": 3.47,
+        "lead_time_days_z25": 9,
+        "static_alarm_threshold": 155.0,
+        "static_alarm_first_date": null,
+        "lead_time_days_static_alarm": null,
+        "peak_value_before_fault": 164.512,
+        "peak_z_score": 7.03,
+        "daily_series": [
+          {
+            "date": "2026-05-01",
+            "value": 164.84,
+            "z_score": 0.06
+          },
+          {
+            "date": "2026-05-07",
+            "value": 164.902,
+            "z_score": -1.25
+          },
+          {
+            "date": "2026-05-08",
+            "value": 164.894,
+            "z_score": -1.08
+          },
+          {
+            "date": "2026-05-11",
+            "value": 164.908,
+            "z_score": -1.39
+          },
+          {
+            "date": "2026-05-12",
+            "value": 164.901,
+            "z_score": -1.24
+          },
+          {
+            "date": "2026-05-13",
+            "value": 164.805,
+            "z_score": 0.81
+          },
+          {
+            "date": "2026-05-14",
+            "value": 164.837,
+            "z_score": 0.13
+          },
+          {
+            "date": "2026-05-15",
+            "value": 164.89,
+            "z_score": -1.0
+          },
+          {
+            "date": "2026-05-18",
+            "value": 164.838,
+            "z_score": 0.1
+          },
+          {
+            "date": "2026-05-19",
+            "value": 164.901,
+            "z_score": -1.24
+          },
+          {
+            "date": "2026-05-20",
+            "value": 164.954,
+            "z_score": -2.36
+          },
+          {
+            "date": "2026-05-21",
+            "value": 164.929,
+            "z_score": -1.82
+          },
+          {
+            "date": "2026-05-22",
+            "value": 164.856,
+            "z_score": -0.27
+          },
+          {
+            "date": "2026-05-25",
+            "value": 164.903,
+            "z_score": -1.27
+          },
+          {
+            "date": "2026-05-26",
+            "value": 164.895,
+            "z_score": -1.1
+          },
+          {
+            "date": "2026-05-27",
+            "value": 164.845,
+            "z_score": -0.05
+          },
+          {
+            "date": "2026-05-28",
+            "value": 164.813,
+            "z_score": 0.63
+          },
+          {
+            "date": "2026-05-29",
+            "value": 164.864,
+            "z_score": -0.45
+          },
+          {
+            "date": "2026-06-01",
+            "value": 164.892,
+            "z_score": -1.03
+          },
+          {
+            "date": "2026-06-02",
+            "value": 164.855,
+            "z_score": -0.25
+          },
+          {
+            "date": "2026-06-03",
+            "value": 164.847,
+            "z_score": -0.09
+          },
+          {
+            "date": "2026-06-04",
+            "value": 164.869,
+            "z_score": -0.55
+          },
+          {
+            "date": "2026-06-05",
+            "value": 164.897,
+            "z_score": -1.15
+          },
+          {
+            "date": "2026-06-08",
+            "value": 164.856,
+            "z_score": -0.28
+          },
+          {
+            "date": "2026-06-09",
+            "value": 164.887,
+            "z_score": -0.93
+          },
+          {
+            "date": "2026-06-10",
+            "value": 164.904,
+            "z_score": -1.29
+          },
+          {
+            "date": "2026-06-11",
+            "value": 164.85,
+            "z_score": -0.14
+          },
+          {
+            "date": "2026-06-12",
+            "value": 164.847,
+            "z_score": -0.08
+          },
+          {
+            "date": "2026-06-15",
+            "value": 164.9,
+            "z_score": -1.21
+          },
+          {
+            "date": "2026-06-16",
+            "value": 164.881,
+            "z_score": -0.8
+          },
+          {
+            "date": "2026-06-17",
+            "value": 164.836,
+            "z_score": 0.16
+          },
+          {
+            "date": "2026-06-18",
+            "value": 164.87,
+            "z_score": -0.58
+          },
+          {
+            "date": "2026-06-19",
+            "value": 164.844,
+            "z_score": -0.01
+          },
+          {
+            "date": "2026-06-22",
+            "value": 164.894,
+            "z_score": -1.08
+          },
+          {
+            "date": "2026-06-23",
+            "value": 164.887,
+            "z_score": -0.95
+          },
+          {
+            "date": "2026-06-24",
+            "value": 164.845,
+            "z_score": -0.05
+          },
+          {
+            "date": "2026-06-25",
+            "value": 164.833,
+            "z_score": 0.21
+          },
+          {
+            "date": "2026-06-26",
+            "value": 164.876,
+            "z_score": -0.71
+          },
+          {
+            "date": "2026-06-29",
+            "value": 164.858,
+            "z_score": -0.32
+          },
+          {
+            "date": "2026-06-30",
+            "value": 164.862,
+            "z_score": -0.4
+          },
+          {
+            "date": "2026-07-01",
+            "value": 164.789,
+            "z_score": 1.14
+          },
+          {
+            "date": "2026-07-02",
+            "value": 164.903,
+            "z_score": -1.28
+          },
+          {
+            "date": "2026-07-03",
+            "value": 164.852,
+            "z_score": -0.2
+          },
+          {
+            "date": "2026-07-06",
+            "value": 164.834,
+            "z_score": 0.2
+          },
+          {
+            "date": "2026-07-07",
+            "value": 164.862,
+            "z_score": -0.4
+          },
+          {
+            "date": "2026-07-08",
+            "value": 164.882,
+            "z_score": -0.83
+          },
+          {
+            "date": "2026-07-09",
+            "value": 164.801,
+            "z_score": 0.9
+          },
+          {
+            "date": "2026-07-10",
+            "value": 164.825,
+            "z_score": 0.37
+          },
+          {
+            "date": "2026-07-13",
+            "value": 164.825,
+            "z_score": 0.37
+          },
+          {
+            "date": "2026-07-14",
+            "value": 164.874,
+            "z_score": -0.65
+          },
+          {
+            "date": "2026-07-15",
+            "value": 164.848,
+            "z_score": -0.12
+          },
+          {
+            "date": "2026-07-16",
+            "value": 164.918,
+            "z_score": -1.6
+          },
+          {
+            "date": "2026-07-17",
+            "value": 164.841,
+            "z_score": 0.05
+          },
+          {
+            "date": "2026-07-20",
+            "value": 164.848,
+            "z_score": -0.11
+          },
+          {
+            "date": "2026-07-21",
+            "value": 164.821,
+            "z_score": 0.48
+          },
+          {
+            "date": "2026-07-22",
+            "value": 164.918,
+            "z_score": -1.6
+          },
+          {
+            "date": "2026-07-23",
+            "value": 164.86,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-07-24",
+            "value": 164.823,
+            "z_score": 0.42
+          },
+          {
+            "date": "2026-07-27",
+            "value": 164.872,
+            "z_score": -0.61
+          },
+          {
+            "date": "2026-07-28",
+            "value": 164.824,
+            "z_score": 0.4
+          },
+          {
+            "date": "2026-07-29",
+            "value": 164.837,
+            "z_score": 0.12
+          },
+          {
+            "date": "2026-07-30",
+            "value": 164.849,
+            "z_score": -0.12
+          },
+          {
+            "date": "2026-07-31",
+            "value": 164.892,
+            "z_score": -1.04
+          },
+          {
+            "date": "2026-08-03",
+            "value": 164.828,
+            "z_score": 0.31
+          },
+          {
+            "date": "2026-08-04",
+            "value": 164.879,
+            "z_score": -0.77
+          },
+          {
+            "date": "2026-08-05",
+            "value": 164.831,
+            "z_score": 0.26
+          },
+          {
+            "date": "2026-08-06",
+            "value": 164.868,
+            "z_score": -0.53
+          },
+          {
+            "date": "2026-08-07",
+            "value": 164.676,
+            "z_score": 3.55
+          },
+          {
+            "date": "2026-08-10",
+            "value": 164.852,
+            "z_score": -0.19
+          },
+          {
+            "date": "2026-08-11",
+            "value": 164.884,
+            "z_score": -0.87
+          },
+          {
+            "date": "2026-08-12",
+            "value": 164.828,
+            "z_score": 0.33
+          },
+          {
+            "date": "2026-08-17",
+            "value": 164.825,
+            "z_score": 0.37
+          },
+          {
+            "date": "2026-08-18",
+            "value": 164.847,
+            "z_score": -0.09
+          },
+          {
+            "date": "2026-08-19",
+            "value": 164.903,
+            "z_score": -1.28
+          },
+          {
+            "date": "2026-08-20",
+            "value": 164.848,
+            "z_score": -0.12
+          },
+          {
+            "date": "2026-08-21",
+            "value": 164.875,
+            "z_score": -0.67
+          },
+          {
+            "date": "2026-08-24",
+            "value": 164.809,
+            "z_score": 0.71
+          },
+          {
+            "date": "2026-08-25",
+            "value": 164.858,
+            "z_score": -0.31
+          },
+          {
+            "date": "2026-08-26",
+            "value": 164.843,
+            "z_score": 0.01
+          },
+          {
+            "date": "2026-08-27",
+            "value": 164.85,
+            "z_score": -0.15
+          },
+          {
+            "date": "2026-08-28",
+            "value": 164.877,
+            "z_score": -0.72
+          },
+          {
+            "date": "2026-08-31",
+            "value": 164.835,
+            "z_score": 0.17
+          },
+          {
+            "date": "2026-09-01",
+            "value": 164.697,
+            "z_score": 3.1
+          },
+          {
+            "date": "2026-09-02",
+            "value": 164.803,
+            "z_score": 0.85
+          },
+          {
+            "date": "2026-09-03",
+            "value": 164.855,
+            "z_score": -0.25
+          },
+          {
+            "date": "2026-09-04",
+            "value": 164.833,
+            "z_score": 0.22
+          },
+          {
+            "date": "2026-09-07",
+            "value": 164.711,
+            "z_score": 2.8
+          },
+          {
+            "date": "2026-09-08",
+            "value": 164.741,
+            "z_score": 2.16
+          },
+          {
+            "date": "2026-09-09",
+            "value": 164.777,
+            "z_score": 1.4
+          },
+          {
+            "date": "2026-09-10",
+            "value": 164.722,
+            "z_score": 2.56
+          },
+          {
+            "date": "2026-09-11",
+            "value": 164.749,
+            "z_score": 1.99
+          },
+          {
+            "date": "2026-09-14",
+            "value": 164.761,
+            "z_score": 1.74
+          },
+          {
+            "date": "2026-09-15",
+            "value": 164.68,
+            "z_score": 3.47
+          },
+          {
+            "date": "2026-09-16",
+            "value": 164.577,
+            "z_score": 5.64
+          },
+          {
+            "date": "2026-09-17",
+            "value": 164.712,
+            "z_score": 2.78
+          },
+          {
+            "date": "2026-09-18",
+            "value": 164.706,
+            "z_score": 2.91
+          },
+          {
+            "date": "2026-09-24",
+            "value": 164.512,
+            "z_score": 7.03
+          },
+          {
+            "date": "2026-09-25",
+            "value": 164.832,
+            "z_score": 0.23
+          },
+          {
+            "date": "2026-09-28",
+            "value": 164.851,
+            "z_score": -0.17
+          },
+          {
+            "date": "2026-09-29",
+            "value": 164.845,
+            "z_score": -0.05
+          },
+          {
+            "date": "2026-09-30",
+            "value": 164.879,
+            "z_score": -0.76
+          },
+          {
+            "date": "2026-10-01",
+            "value": 164.892,
+            "z_score": -1.05
+          },
+          {
+            "date": "2026-10-02",
+            "value": 164.85,
+            "z_score": -0.14
+          },
+          {
+            "date": "2026-10-03",
+            "value": 164.828,
+            "z_score": 0.31
+          },
+          {
+            "date": "2026-10-05",
+            "value": 164.865,
+            "z_score": -0.48
+          },
+          {
+            "date": "2026-10-06",
+            "value": 164.905,
+            "z_score": -1.32
+          },
+          {
+            "date": "2026-10-07",
+            "value": 164.906,
+            "z_score": -1.34
+          },
+          {
+            "date": "2026-10-08",
+            "value": 164.903,
+            "z_score": -1.29
+          },
+          {
+            "date": "2026-10-09",
+            "value": 164.914,
+            "z_score": -1.51
+          },
+          {
+            "date": "2026-10-10",
+            "value": 164.826,
+            "z_score": 0.36
+          },
+          {
+            "date": "2026-10-12",
+            "value": 164.875,
+            "z_score": -0.68
+          },
+          {
+            "date": "2026-10-13",
+            "value": 164.846,
+            "z_score": -0.07
+          },
+          {
+            "date": "2026-10-14",
+            "value": 164.884,
+            "z_score": -0.87
+          },
+          {
+            "date": "2026-10-15",
+            "value": 164.81,
+            "z_score": 0.7
+          },
+          {
+            "date": "2026-10-16",
+            "value": 164.842,
+            "z_score": 0.02
+          },
+          {
+            "date": "2026-10-17",
+            "value": 164.78,
+            "z_score": 1.34
+          },
+          {
+            "date": "2026-10-19",
+            "value": 164.851,
+            "z_score": -0.17
+          },
+          {
+            "date": "2026-10-20",
+            "value": 164.884,
+            "z_score": -0.87
+          },
+          {
+            "date": "2026-10-21",
+            "value": 164.842,
+            "z_score": 0.02
+          },
+          {
+            "date": "2026-10-22",
+            "value": 164.882,
+            "z_score": -0.82
+          },
+          {
+            "date": "2026-10-23",
+            "value": 164.893,
+            "z_score": -1.07
+          },
+          {
+            "date": "2026-10-24",
+            "value": 164.847,
+            "z_score": -0.08
+          },
+          {
+            "date": "2026-10-26",
+            "value": 164.914,
+            "z_score": -1.5
+          },
+          {
+            "date": "2026-10-27",
+            "value": 164.858,
+            "z_score": -0.33
+          },
+          {
+            "date": "2026-10-28",
+            "value": 164.875,
+            "z_score": -0.69
+          },
+          {
+            "date": "2026-10-29",
+            "value": 164.842,
+            "z_score": 0.01
+          },
+          {
+            "date": "2026-10-30",
+            "value": 164.857,
+            "z_score": -0.31
+          },
+          {
+            "date": "2026-10-31",
+            "value": 164.854,
+            "z_score": -0.23
+          }
+        ]
+      },
+      "PKG_01_chokotei_idle_minutes": {
+        "equipment_id": "PKG-01",
+        "equipment_name": "充填包装機（豆）",
+        "metric": "日次チョコ停時間 IDLE (分/日)",
+        "fault_date": "2026-09-24",
+        "baseline_period": "2026-08-01..2026-08-31",
+        "baseline_mean": 88.474,
+        "baseline_std": 12.0847,
+        "first_z25_date": "2026-09-18",
+        "first_z25_value": 132.0,
+        "first_z25_score": 3.6,
+        "lead_time_days_z25": 6,
+        "static_alarm_threshold": null,
+        "static_alarm_first_date": null,
+        "lead_time_days_static_alarm": null,
+        "peak_value_before_fault": 132.0,
+        "peak_z_score": 3.6,
+        "daily_series": [
+          {
+            "date": "2026-05-01",
+            "value": 77.0,
+            "z_score": -0.95
+          },
+          {
+            "date": "2026-05-07",
+            "value": 84.0,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-05-08",
+            "value": 96.0,
+            "z_score": 0.62
+          },
+          {
+            "date": "2026-05-11",
+            "value": 87.0,
+            "z_score": -0.12
+          },
+          {
+            "date": "2026-05-12",
+            "value": 84.0,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-05-13",
+            "value": 77.0,
+            "z_score": -0.95
+          },
+          {
+            "date": "2026-05-14",
+            "value": 85.0,
+            "z_score": -0.29
+          },
+          {
+            "date": "2026-05-15",
+            "value": 98.0,
+            "z_score": 0.79
+          },
+          {
+            "date": "2026-05-18",
+            "value": 94.0,
+            "z_score": 0.46
+          },
+          {
+            "date": "2026-05-19",
+            "value": 79.0,
+            "z_score": -0.78
+          },
+          {
+            "date": "2026-05-20",
+            "value": 82.0,
+            "z_score": -0.54
+          },
+          {
+            "date": "2026-05-21",
+            "value": 91.0,
+            "z_score": 0.21
+          },
+          {
+            "date": "2026-05-22",
+            "value": 88.0,
+            "z_score": -0.04
+          },
+          {
+            "date": "2026-05-25",
+            "value": 90.0,
+            "z_score": 0.13
+          },
+          {
+            "date": "2026-05-26",
+            "value": 83.0,
+            "z_score": -0.45
+          },
+          {
+            "date": "2026-05-27",
+            "value": 88.0,
+            "z_score": -0.04
+          },
+          {
+            "date": "2026-05-28",
+            "value": 75.0,
+            "z_score": -1.11
+          },
+          {
+            "date": "2026-05-29",
+            "value": 84.0,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-06-01",
+            "value": 92.0,
+            "z_score": 0.29
+          },
+          {
+            "date": "2026-06-02",
+            "value": 85.0,
+            "z_score": -0.29
+          },
+          {
+            "date": "2026-06-03",
+            "value": 93.0,
+            "z_score": 0.37
+          },
+          {
+            "date": "2026-06-04",
+            "value": 91.0,
+            "z_score": 0.21
+          },
+          {
+            "date": "2026-06-05",
+            "value": 86.0,
+            "z_score": -0.2
+          },
+          {
+            "date": "2026-06-08",
+            "value": 82.0,
+            "z_score": -0.54
+          },
+          {
+            "date": "2026-06-09",
+            "value": 98.0,
+            "z_score": 0.79
+          },
+          {
+            "date": "2026-06-10",
+            "value": 87.0,
+            "z_score": -0.12
+          },
+          {
+            "date": "2026-06-11",
+            "value": 89.0,
+            "z_score": 0.04
+          },
+          {
+            "date": "2026-06-12",
+            "value": 86.0,
+            "z_score": -0.2
+          },
+          {
+            "date": "2026-06-15",
+            "value": 86.0,
+            "z_score": -0.2
+          },
+          {
+            "date": "2026-06-16",
+            "value": 80.0,
+            "z_score": -0.7
+          },
+          {
+            "date": "2026-06-17",
+            "value": 107.0,
+            "z_score": 1.53
+          },
+          {
+            "date": "2026-06-18",
+            "value": 79.0,
+            "z_score": -0.78
+          },
+          {
+            "date": "2026-06-19",
+            "value": 94.0,
+            "z_score": 0.46
+          },
+          {
+            "date": "2026-06-22",
+            "value": 81.0,
+            "z_score": -0.62
+          },
+          {
+            "date": "2026-06-23",
+            "value": 87.0,
+            "z_score": -0.12
+          },
+          {
+            "date": "2026-06-24",
+            "value": 93.0,
+            "z_score": 0.37
+          },
+          {
+            "date": "2026-06-25",
+            "value": 77.0,
+            "z_score": -0.95
+          },
+          {
+            "date": "2026-06-26",
+            "value": 94.0,
+            "z_score": 0.46
+          },
+          {
+            "date": "2026-06-29",
+            "value": 88.0,
+            "z_score": -0.04
+          },
+          {
+            "date": "2026-06-30",
+            "value": 89.0,
+            "z_score": 0.04
+          },
+          {
+            "date": "2026-07-01",
+            "value": 76.0,
+            "z_score": -1.03
+          },
+          {
+            "date": "2026-07-02",
+            "value": 93.0,
+            "z_score": 0.37
+          },
+          {
+            "date": "2026-07-03",
+            "value": 89.0,
+            "z_score": 0.04
+          },
+          {
+            "date": "2026-07-06",
+            "value": 75.0,
+            "z_score": -1.11
+          },
+          {
+            "date": "2026-07-07",
+            "value": 83.0,
+            "z_score": -0.45
+          },
+          {
+            "date": "2026-07-08",
+            "value": 78.0,
+            "z_score": -0.87
+          },
+          {
+            "date": "2026-07-09",
+            "value": 107.0,
+            "z_score": 1.53
+          },
+          {
+            "date": "2026-07-10",
+            "value": 81.0,
+            "z_score": -0.62
+          },
+          {
+            "date": "2026-07-13",
+            "value": 87.0,
+            "z_score": -0.12
+          },
+          {
+            "date": "2026-07-14",
+            "value": 93.0,
+            "z_score": 0.37
+          },
+          {
+            "date": "2026-07-15",
+            "value": 81.0,
+            "z_score": -0.62
+          },
+          {
+            "date": "2026-07-16",
+            "value": 76.0,
+            "z_score": -1.03
+          },
+          {
+            "date": "2026-07-17",
+            "value": 80.0,
+            "z_score": -0.7
+          },
+          {
+            "date": "2026-07-20",
+            "value": 77.0,
+            "z_score": -0.95
+          },
+          {
+            "date": "2026-07-21",
+            "value": 81.0,
+            "z_score": -0.62
+          },
+          {
+            "date": "2026-07-22",
+            "value": 87.0,
+            "z_score": -0.12
+          },
+          {
+            "date": "2026-07-23",
+            "value": 77.0,
+            "z_score": -0.95
+          },
+          {
+            "date": "2026-07-24",
+            "value": 91.0,
+            "z_score": 0.21
+          },
+          {
+            "date": "2026-07-27",
+            "value": 70.0,
+            "z_score": -1.53
+          },
+          {
+            "date": "2026-07-28",
+            "value": 70.0,
+            "z_score": -1.53
+          },
+          {
+            "date": "2026-07-29",
+            "value": 78.0,
+            "z_score": -0.87
+          },
+          {
+            "date": "2026-07-30",
+            "value": 95.0,
+            "z_score": 0.54
+          },
+          {
+            "date": "2026-07-31",
+            "value": 78.0,
+            "z_score": -0.87
+          },
+          {
+            "date": "2026-08-03",
+            "value": 81.0,
+            "z_score": -0.62
+          },
+          {
+            "date": "2026-08-04",
+            "value": 85.0,
+            "z_score": -0.29
+          },
+          {
+            "date": "2026-08-05",
+            "value": 123.0,
+            "z_score": 2.86
+          },
+          {
+            "date": "2026-08-06",
+            "value": 78.0,
+            "z_score": -0.87
+          },
+          {
+            "date": "2026-08-07",
+            "value": 91.0,
+            "z_score": 0.21
+          },
+          {
+            "date": "2026-08-10",
+            "value": 100.0,
+            "z_score": 0.95
+          },
+          {
+            "date": "2026-08-11",
+            "value": 92.0,
+            "z_score": 0.29
+          },
+          {
+            "date": "2026-08-12",
+            "value": 96.0,
+            "z_score": 0.62
+          },
+          {
+            "date": "2026-08-17",
+            "value": 81.0,
+            "z_score": -0.62
+          },
+          {
+            "date": "2026-08-18",
+            "value": 75.0,
+            "z_score": -1.11
+          },
+          {
+            "date": "2026-08-19",
+            "value": 77.0,
+            "z_score": -0.95
+          },
+          {
+            "date": "2026-08-20",
+            "value": 84.0,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-08-21",
+            "value": 100.0,
+            "z_score": 0.95
+          },
+          {
+            "date": "2026-08-24",
+            "value": 75.0,
+            "z_score": -1.11
+          },
+          {
+            "date": "2026-08-25",
+            "value": 90.0,
+            "z_score": 0.13
+          },
+          {
+            "date": "2026-08-26",
+            "value": 92.0,
+            "z_score": 0.29
+          },
+          {
+            "date": "2026-08-27",
+            "value": 90.0,
+            "z_score": 0.13
+          },
+          {
+            "date": "2026-08-28",
+            "value": 73.0,
+            "z_score": -1.28
+          },
+          {
+            "date": "2026-08-31",
+            "value": 98.0,
+            "z_score": 0.79
+          },
+          {
+            "date": "2026-09-01",
+            "value": 94.0,
+            "z_score": 0.46
+          },
+          {
+            "date": "2026-09-02",
+            "value": 99.0,
+            "z_score": 0.87
+          },
+          {
+            "date": "2026-09-03",
+            "value": 94.0,
+            "z_score": 0.46
+          },
+          {
+            "date": "2026-09-04",
+            "value": 72.0,
+            "z_score": -1.36
+          },
+          {
+            "date": "2026-09-07",
+            "value": 93.0,
+            "z_score": 0.37
+          },
+          {
+            "date": "2026-09-08",
+            "value": 100.0,
+            "z_score": 0.95
+          },
+          {
+            "date": "2026-09-09",
+            "value": 118.0,
+            "z_score": 2.44
+          },
+          {
+            "date": "2026-09-10",
+            "value": 91.0,
+            "z_score": 0.21
+          },
+          {
+            "date": "2026-09-11",
+            "value": 106.0,
+            "z_score": 1.45
+          },
+          {
+            "date": "2026-09-14",
+            "value": 86.0,
+            "z_score": -0.2
+          },
+          {
+            "date": "2026-09-15",
+            "value": 91.0,
+            "z_score": 0.21
+          },
+          {
+            "date": "2026-09-16",
+            "value": 103.0,
+            "z_score": 1.2
+          },
+          {
+            "date": "2026-09-17",
+            "value": 115.0,
+            "z_score": 2.2
+          },
+          {
+            "date": "2026-09-18",
+            "value": 132.0,
+            "z_score": 3.6
+          },
+          {
+            "date": "2026-09-24",
+            "value": 77.0,
+            "z_score": -0.95
+          },
+          {
+            "date": "2026-09-25",
+            "value": 82.0,
+            "z_score": -0.54
+          },
+          {
+            "date": "2026-09-28",
+            "value": 75.0,
+            "z_score": -1.11
+          },
+          {
+            "date": "2026-09-29",
+            "value": 88.0,
+            "z_score": -0.04
+          },
+          {
+            "date": "2026-09-30",
+            "value": 103.0,
+            "z_score": 1.2
+          },
+          {
+            "date": "2026-10-01",
+            "value": 84.0,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-10-02",
+            "value": 83.0,
+            "z_score": -0.45
+          },
+          {
+            "date": "2026-10-03",
+            "value": 0.0,
+            "z_score": -7.32
+          },
+          {
+            "date": "2026-10-05",
+            "value": 82.0,
+            "z_score": -0.54
+          },
+          {
+            "date": "2026-10-06",
+            "value": 84.0,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-10-07",
+            "value": 79.0,
+            "z_score": -0.78
+          },
+          {
+            "date": "2026-10-08",
+            "value": 77.0,
+            "z_score": -0.95
+          },
+          {
+            "date": "2026-10-09",
+            "value": 87.0,
+            "z_score": -0.12
+          },
+          {
+            "date": "2026-10-10",
+            "value": 5.0,
+            "z_score": -6.91
+          },
+          {
+            "date": "2026-10-12",
+            "value": 99.0,
+            "z_score": 0.87
+          },
+          {
+            "date": "2026-10-13",
+            "value": 77.0,
+            "z_score": -0.95
+          },
+          {
+            "date": "2026-10-14",
+            "value": 86.0,
+            "z_score": -0.2
+          },
+          {
+            "date": "2026-10-15",
+            "value": 89.0,
+            "z_score": 0.04
+          },
+          {
+            "date": "2026-10-16",
+            "value": 94.0,
+            "z_score": 0.46
+          },
+          {
+            "date": "2026-10-17",
+            "value": 17.0,
+            "z_score": -5.91
+          },
+          {
+            "date": "2026-10-19",
+            "value": 96.0,
+            "z_score": 0.62
+          },
+          {
+            "date": "2026-10-20",
+            "value": 83.0,
+            "z_score": -0.45
+          },
+          {
+            "date": "2026-10-21",
+            "value": 82.0,
+            "z_score": -0.54
+          },
+          {
+            "date": "2026-10-22",
+            "value": 75.0,
+            "z_score": -1.11
+          },
+          {
+            "date": "2026-10-23",
+            "value": 70.0,
+            "z_score": -1.53
+          },
+          {
+            "date": "2026-10-24",
+            "value": 7.0,
+            "z_score": -6.74
+          },
+          {
+            "date": "2026-10-26",
+            "value": 77.0,
+            "z_score": -0.95
+          },
+          {
+            "date": "2026-10-27",
+            "value": 78.0,
+            "z_score": -0.87
+          },
+          {
+            "date": "2026-10-28",
+            "value": 95.0,
+            "z_score": 0.54
+          },
+          {
+            "date": "2026-10-29",
+            "value": 76.0,
+            "z_score": -1.03
+          },
+          {
+            "date": "2026-10-30",
+            "value": 72.0,
+            "z_score": -1.36
+          },
+          {
+            "date": "2026-10-31",
+            "value": 11.0,
+            "z_score": -6.41
+          }
+        ]
+      },
+      "CHL_01_chilled_water_temp": {
+        "equipment_id": "CHL-01",
+        "equipment_name": "チラー（冷却水）",
+        "metric": "冷水出口温度 temperature_c (℃)",
+        "fault_date": "2026-09-28",
+        "baseline_period": "2026-08-01..2026-08-31",
+        "baseline_mean": 7.593,
+        "baseline_std": 0.0584,
+        "first_z25_date": "2026-09-07",
+        "first_z25_value": 7.887,
+        "first_z25_score": 5.04,
+        "lead_time_days_z25": 21,
+        "static_alarm_threshold": 10.0,
+        "static_alarm_first_date": "2026-09-24",
+        "lead_time_days_static_alarm": 4,
+        "peak_value_before_fault": 13.67,
+        "peak_z_score": 104.11,
+        "daily_series": [
+          {
+            "date": "2026-05-01",
+            "value": 7.162,
+            "z_score": -7.38
+          },
+          {
+            "date": "2026-05-07",
+            "value": 7.303,
+            "z_score": -4.97
+          },
+          {
+            "date": "2026-05-08",
+            "value": 7.391,
+            "z_score": -3.46
+          },
+          {
+            "date": "2026-05-11",
+            "value": 7.232,
+            "z_score": -6.18
+          },
+          {
+            "date": "2026-05-12",
+            "value": 7.32,
+            "z_score": -4.67
+          },
+          {
+            "date": "2026-05-13",
+            "value": 7.301,
+            "z_score": -4.99
+          },
+          {
+            "date": "2026-05-14",
+            "value": 7.282,
+            "z_score": -5.32
+          },
+          {
+            "date": "2026-05-15",
+            "value": 7.242,
+            "z_score": -6.01
+          },
+          {
+            "date": "2026-05-18",
+            "value": 7.341,
+            "z_score": -4.3
+          },
+          {
+            "date": "2026-05-19",
+            "value": 7.373,
+            "z_score": -3.76
+          },
+          {
+            "date": "2026-05-20",
+            "value": 7.393,
+            "z_score": -3.42
+          },
+          {
+            "date": "2026-05-21",
+            "value": 7.316,
+            "z_score": -4.74
+          },
+          {
+            "date": "2026-05-22",
+            "value": 7.212,
+            "z_score": -6.53
+          },
+          {
+            "date": "2026-05-25",
+            "value": 7.315,
+            "z_score": -4.76
+          },
+          {
+            "date": "2026-05-26",
+            "value": 7.401,
+            "z_score": -3.28
+          },
+          {
+            "date": "2026-05-27",
+            "value": 7.474,
+            "z_score": -2.04
+          },
+          {
+            "date": "2026-05-28",
+            "value": 7.505,
+            "z_score": -1.51
+          },
+          {
+            "date": "2026-05-29",
+            "value": 7.511,
+            "z_score": -1.39
+          },
+          {
+            "date": "2026-06-01",
+            "value": 7.419,
+            "z_score": -2.97
+          },
+          {
+            "date": "2026-06-02",
+            "value": 7.445,
+            "z_score": -2.53
+          },
+          {
+            "date": "2026-06-03",
+            "value": 7.364,
+            "z_score": -3.92
+          },
+          {
+            "date": "2026-06-04",
+            "value": 7.385,
+            "z_score": -3.56
+          },
+          {
+            "date": "2026-06-05",
+            "value": 7.347,
+            "z_score": -4.2
+          },
+          {
+            "date": "2026-06-08",
+            "value": 7.416,
+            "z_score": -3.02
+          },
+          {
+            "date": "2026-06-09",
+            "value": 7.414,
+            "z_score": -3.06
+          },
+          {
+            "date": "2026-06-10",
+            "value": 7.389,
+            "z_score": -3.49
+          },
+          {
+            "date": "2026-06-11",
+            "value": 7.361,
+            "z_score": -3.96
+          },
+          {
+            "date": "2026-06-12",
+            "value": 7.403,
+            "z_score": -3.25
+          },
+          {
+            "date": "2026-06-15",
+            "value": 7.416,
+            "z_score": -3.03
+          },
+          {
+            "date": "2026-06-16",
+            "value": 7.308,
+            "z_score": -4.88
+          },
+          {
+            "date": "2026-06-17",
+            "value": 7.443,
+            "z_score": -2.56
+          },
+          {
+            "date": "2026-06-18",
+            "value": 7.464,
+            "z_score": -2.2
+          },
+          {
+            "date": "2026-06-19",
+            "value": 7.516,
+            "z_score": -1.32
+          },
+          {
+            "date": "2026-06-22",
+            "value": 7.472,
+            "z_score": -2.07
+          },
+          {
+            "date": "2026-06-23",
+            "value": 7.4,
+            "z_score": -3.3
+          },
+          {
+            "date": "2026-06-24",
+            "value": 7.441,
+            "z_score": -2.59
+          },
+          {
+            "date": "2026-06-25",
+            "value": 7.459,
+            "z_score": -2.29
+          },
+          {
+            "date": "2026-06-26",
+            "value": 7.461,
+            "z_score": -2.26
+          },
+          {
+            "date": "2026-06-29",
+            "value": 7.473,
+            "z_score": -2.05
+          },
+          {
+            "date": "2026-06-30",
+            "value": 7.544,
+            "z_score": -0.82
+          },
+          {
+            "date": "2026-07-01",
+            "value": 7.53,
+            "z_score": -1.08
+          },
+          {
+            "date": "2026-07-02",
+            "value": 7.48,
+            "z_score": -1.93
+          },
+          {
+            "date": "2026-07-03",
+            "value": 7.469,
+            "z_score": -2.11
+          },
+          {
+            "date": "2026-07-06",
+            "value": 7.509,
+            "z_score": -1.42
+          },
+          {
+            "date": "2026-07-07",
+            "value": 7.477,
+            "z_score": -1.98
+          },
+          {
+            "date": "2026-07-08",
+            "value": 7.535,
+            "z_score": -0.99
+          },
+          {
+            "date": "2026-07-09",
+            "value": 7.532,
+            "z_score": -1.03
+          },
+          {
+            "date": "2026-07-10",
+            "value": 7.555,
+            "z_score": -0.64
+          },
+          {
+            "date": "2026-07-13",
+            "value": 7.649,
+            "z_score": 0.97
+          },
+          {
+            "date": "2026-07-14",
+            "value": 7.613,
+            "z_score": 0.34
+          },
+          {
+            "date": "2026-07-15",
+            "value": 7.709,
+            "z_score": 1.99
+          },
+          {
+            "date": "2026-07-16",
+            "value": 7.666,
+            "z_score": 1.25
+          },
+          {
+            "date": "2026-07-17",
+            "value": 7.659,
+            "z_score": 1.14
+          },
+          {
+            "date": "2026-07-20",
+            "value": 7.684,
+            "z_score": 1.57
+          },
+          {
+            "date": "2026-07-21",
+            "value": 7.782,
+            "z_score": 3.25
+          },
+          {
+            "date": "2026-07-22",
+            "value": 7.751,
+            "z_score": 2.72
+          },
+          {
+            "date": "2026-07-23",
+            "value": 7.701,
+            "z_score": 1.85
+          },
+          {
+            "date": "2026-07-24",
+            "value": 7.695,
+            "z_score": 1.76
+          },
+          {
+            "date": "2026-07-25",
+            "value": 8.137,
+            "z_score": 9.33
+          },
+          {
+            "date": "2026-07-27",
+            "value": 7.593,
+            "z_score": 0.01
+          },
+          {
+            "date": "2026-07-28",
+            "value": 7.575,
+            "z_score": -0.31
+          },
+          {
+            "date": "2026-07-29",
+            "value": 7.551,
+            "z_score": -0.72
+          },
+          {
+            "date": "2026-07-30",
+            "value": 7.659,
+            "z_score": 1.14
+          },
+          {
+            "date": "2026-07-31",
+            "value": 7.708,
+            "z_score": 1.98
+          },
+          {
+            "date": "2026-08-03",
+            "value": 7.583,
+            "z_score": -0.17
+          },
+          {
+            "date": "2026-08-04",
+            "value": 7.558,
+            "z_score": -0.59
+          },
+          {
+            "date": "2026-08-05",
+            "value": 7.48,
+            "z_score": -1.92
+          },
+          {
+            "date": "2026-08-06",
+            "value": 7.663,
+            "z_score": 1.2
+          },
+          {
+            "date": "2026-08-07",
+            "value": 7.686,
+            "z_score": 1.61
+          },
+          {
+            "date": "2026-08-10",
+            "value": 7.589,
+            "z_score": -0.07
+          },
+          {
+            "date": "2026-08-11",
+            "value": 7.531,
+            "z_score": -1.05
+          },
+          {
+            "date": "2026-08-12",
+            "value": 7.514,
+            "z_score": -1.35
+          },
+          {
+            "date": "2026-08-17",
+            "value": 7.551,
+            "z_score": -0.71
+          },
+          {
+            "date": "2026-08-18",
+            "value": 7.567,
+            "z_score": -0.44
+          },
+          {
+            "date": "2026-08-19",
+            "value": 7.599,
+            "z_score": 0.12
+          },
+          {
+            "date": "2026-08-20",
+            "value": 7.642,
+            "z_score": 0.85
+          },
+          {
+            "date": "2026-08-21",
+            "value": 7.64,
+            "z_score": 0.82
+          },
+          {
+            "date": "2026-08-24",
+            "value": 7.631,
+            "z_score": 0.66
+          },
+          {
+            "date": "2026-08-25",
+            "value": 7.689,
+            "z_score": 1.65
+          },
+          {
+            "date": "2026-08-26",
+            "value": 7.647,
+            "z_score": 0.94
+          },
+          {
+            "date": "2026-08-27",
+            "value": 7.571,
+            "z_score": -0.37
+          },
+          {
+            "date": "2026-08-28",
+            "value": 7.559,
+            "z_score": -0.58
+          },
+          {
+            "date": "2026-08-31",
+            "value": 7.559,
+            "z_score": -0.58
+          },
+          {
+            "date": "2026-09-01",
+            "value": 7.558,
+            "z_score": -0.59
+          },
+          {
+            "date": "2026-09-02",
+            "value": 7.644,
+            "z_score": 0.88
+          },
+          {
+            "date": "2026-09-03",
+            "value": 7.664,
+            "z_score": 1.22
+          },
+          {
+            "date": "2026-09-04",
+            "value": 7.658,
+            "z_score": 1.12
+          },
+          {
+            "date": "2026-09-07",
+            "value": 7.887,
+            "z_score": 5.04
+          },
+          {
+            "date": "2026-09-08",
+            "value": 8.042,
+            "z_score": 7.7
+          },
+          {
+            "date": "2026-09-09",
+            "value": 8.029,
+            "z_score": 7.47
+          },
+          {
+            "date": "2026-09-10",
+            "value": 8.054,
+            "z_score": 7.91
+          },
+          {
+            "date": "2026-09-11",
+            "value": 8.199,
+            "z_score": 10.39
+          },
+          {
+            "date": "2026-09-14",
+            "value": 8.681,
+            "z_score": 18.64
+          },
+          {
+            "date": "2026-09-15",
+            "value": 8.844,
+            "z_score": 21.44
+          },
+          {
+            "date": "2026-09-16",
+            "value": 8.879,
+            "z_score": 22.03
+          },
+          {
+            "date": "2026-09-17",
+            "value": 8.992,
+            "z_score": 23.97
+          },
+          {
+            "date": "2026-09-18",
+            "value": 9.128,
+            "z_score": 26.3
+          },
+          {
+            "date": "2026-09-24",
+            "value": 10.067,
+            "z_score": 42.39
+          },
+          {
+            "date": "2026-09-25",
+            "value": 10.294,
+            "z_score": 46.27
+          },
+          {
+            "date": "2026-09-28",
+            "value": 13.67,
+            "z_score": 104.11
+          },
+          {
+            "date": "2026-09-29",
+            "value": 7.395,
+            "z_score": -3.38
+          },
+          {
+            "date": "2026-09-30",
+            "value": 7.383,
+            "z_score": -3.59
+          },
+          {
+            "date": "2026-10-01",
+            "value": 7.411,
+            "z_score": -3.12
+          },
+          {
+            "date": "2026-10-02",
+            "value": 7.459,
+            "z_score": -2.29
+          },
+          {
+            "date": "2026-10-03",
+            "value": 7.557,
+            "z_score": -0.61
+          },
+          {
+            "date": "2026-10-05",
+            "value": 7.393,
+            "z_score": -3.43
+          },
+          {
+            "date": "2026-10-06",
+            "value": 7.417,
+            "z_score": -3.01
+          },
+          {
+            "date": "2026-10-07",
+            "value": 7.326,
+            "z_score": -4.57
+          },
+          {
+            "date": "2026-10-08",
+            "value": 7.271,
+            "z_score": -5.51
+          },
+          {
+            "date": "2026-10-09",
+            "value": 7.273,
+            "z_score": -5.47
+          },
+          {
+            "date": "2026-10-10",
+            "value": 7.505,
+            "z_score": -1.5
+          },
+          {
+            "date": "2026-10-12",
+            "value": 7.341,
+            "z_score": -4.31
+          },
+          {
+            "date": "2026-10-13",
+            "value": 7.316,
+            "z_score": -4.74
+          },
+          {
+            "date": "2026-10-14",
+            "value": 7.418,
+            "z_score": -2.99
+          },
+          {
+            "date": "2026-10-15",
+            "value": 7.378,
+            "z_score": -3.68
+          },
+          {
+            "date": "2026-10-16",
+            "value": 7.34,
+            "z_score": -4.33
+          },
+          {
+            "date": "2026-10-17",
+            "value": 7.56,
+            "z_score": -0.56
+          },
+          {
+            "date": "2026-10-19",
+            "value": 7.26,
+            "z_score": -5.7
+          },
+          {
+            "date": "2026-10-20",
+            "value": 7.366,
+            "z_score": -3.88
+          },
+          {
+            "date": "2026-10-21",
+            "value": 7.437,
+            "z_score": -2.66
+          },
+          {
+            "date": "2026-10-22",
+            "value": 7.279,
+            "z_score": -5.37
+          },
+          {
+            "date": "2026-10-23",
+            "value": 7.133,
+            "z_score": -7.88
+          },
+          {
+            "date": "2026-10-24",
+            "value": 7.557,
+            "z_score": -0.61
+          },
+          {
+            "date": "2026-10-26",
+            "value": 7.338,
+            "z_score": -4.36
+          },
+          {
+            "date": "2026-10-27",
+            "value": 7.324,
+            "z_score": -4.59
+          },
+          {
+            "date": "2026-10-28",
+            "value": 7.161,
+            "z_score": -7.39
+          },
+          {
+            "date": "2026-10-29",
+            "value": 7.023,
+            "z_score": -9.75
+          },
+          {
+            "date": "2026-10-30",
+            "value": 7.186,
+            "z_score": -6.97
+          },
+          {
+            "date": "2026-10-31",
+            "value": 7.234,
+            "z_score": -6.14
+          }
+        ]
+      },
+      "CHL_01_refrigerant_pressure": {
+        "equipment_id": "CHL-01",
+        "equipment_name": "チラー（冷却水）",
+        "metric": "高圧側冷媒圧力 pressure_kpa (kPa)",
+        "fault_date": "2026-09-28",
+        "baseline_period": "2026-08-01..2026-08-31",
+        "baseline_mean": 2070.542,
+        "baseline_std": 80.1512,
+        "first_z25_date": "2026-09-07",
+        "first_z25_value": 1833.755,
+        "first_z25_score": 2.95,
+        "lead_time_days_z25": 21,
+        "static_alarm_threshold": 1000.0,
+        "static_alarm_first_date": null,
+        "lead_time_days_static_alarm": null,
+        "peak_value_before_fault": 1349.63,
+        "peak_z_score": 8.99,
+        "daily_series": [
+          {
+            "date": "2026-05-01",
+            "value": 1606.298,
+            "z_score": 5.79
+          },
+          {
+            "date": "2026-05-07",
+            "value": 1905.685,
+            "z_score": 2.06
+          },
+          {
+            "date": "2026-05-08",
+            "value": 1862.985,
+            "z_score": 2.59
+          },
+          {
+            "date": "2026-05-11",
+            "value": 1866.27,
+            "z_score": 2.55
+          },
+          {
+            "date": "2026-05-12",
+            "value": 1875.114,
+            "z_score": 2.44
+          },
+          {
+            "date": "2026-05-13",
+            "value": 1895.35,
+            "z_score": 2.19
+          },
+          {
+            "date": "2026-05-14",
+            "value": 1874.859,
+            "z_score": 2.44
+          },
+          {
+            "date": "2026-05-15",
+            "value": 1795.845,
+            "z_score": 3.43
+          },
+          {
+            "date": "2026-05-18",
+            "value": 1988.774,
+            "z_score": 1.02
+          },
+          {
+            "date": "2026-05-19",
+            "value": 2009.119,
+            "z_score": 0.77
+          },
+          {
+            "date": "2026-05-20",
+            "value": 1993.02,
+            "z_score": 0.97
+          },
+          {
+            "date": "2026-05-21",
+            "value": 1783.037,
+            "z_score": 3.59
+          },
+          {
+            "date": "2026-05-22",
+            "value": 1636.747,
+            "z_score": 5.41
+          },
+          {
+            "date": "2026-05-25",
+            "value": 1914.792,
+            "z_score": 1.94
+          },
+          {
+            "date": "2026-05-26",
+            "value": 1915.027,
+            "z_score": 1.94
+          },
+          {
+            "date": "2026-05-27",
+            "value": 1972.306,
+            "z_score": 1.23
+          },
+          {
+            "date": "2026-05-28",
+            "value": 1998.672,
+            "z_score": 0.9
+          },
+          {
+            "date": "2026-05-29",
+            "value": 2010.248,
+            "z_score": 0.75
+          },
+          {
+            "date": "2026-06-01",
+            "value": 2071.713,
+            "z_score": -0.01
+          },
+          {
+            "date": "2026-06-02",
+            "value": 1912.227,
+            "z_score": 1.98
+          },
+          {
+            "date": "2026-06-03",
+            "value": 1805.436,
+            "z_score": 3.31
+          },
+          {
+            "date": "2026-06-04",
+            "value": 1821.003,
+            "z_score": 3.11
+          },
+          {
+            "date": "2026-06-05",
+            "value": 1809.688,
+            "z_score": 3.25
+          },
+          {
+            "date": "2026-06-08",
+            "value": 1853.644,
+            "z_score": 2.71
+          },
+          {
+            "date": "2026-06-09",
+            "value": 1856.629,
+            "z_score": 2.67
+          },
+          {
+            "date": "2026-06-10",
+            "value": 1834.177,
+            "z_score": 2.95
+          },
+          {
+            "date": "2026-06-11",
+            "value": 1894.92,
+            "z_score": 2.19
+          },
+          {
+            "date": "2026-06-12",
+            "value": 1907.74,
+            "z_score": 2.03
+          },
+          {
+            "date": "2026-06-15",
+            "value": 1833.74,
+            "z_score": 2.95
+          },
+          {
+            "date": "2026-06-16",
+            "value": 1936.204,
+            "z_score": 1.68
+          },
+          {
+            "date": "2026-06-17",
+            "value": 1994.89,
+            "z_score": 0.94
+          },
+          {
+            "date": "2026-06-18",
+            "value": 1932.119,
+            "z_score": 1.73
+          },
+          {
+            "date": "2026-06-19",
+            "value": 2033.6,
+            "z_score": 0.46
+          },
+          {
+            "date": "2026-06-22",
+            "value": 1956.809,
+            "z_score": 1.42
+          },
+          {
+            "date": "2026-06-23",
+            "value": 1884.667,
+            "z_score": 2.32
+          },
+          {
+            "date": "2026-06-24",
+            "value": 1919.541,
+            "z_score": 1.88
+          },
+          {
+            "date": "2026-06-25",
+            "value": 1832.062,
+            "z_score": 2.98
+          },
+          {
+            "date": "2026-06-26",
+            "value": 1858.078,
+            "z_score": 2.65
+          },
+          {
+            "date": "2026-06-29",
+            "value": 1969.398,
+            "z_score": 1.26
+          },
+          {
+            "date": "2026-06-30",
+            "value": 2014.211,
+            "z_score": 0.7
+          },
+          {
+            "date": "2026-07-01",
+            "value": 1970.545,
+            "z_score": 1.25
+          },
+          {
+            "date": "2026-07-02",
+            "value": 1852.03,
+            "z_score": 2.73
+          },
+          {
+            "date": "2026-07-03",
+            "value": 1926.2,
+            "z_score": 1.8
+          },
+          {
+            "date": "2026-07-06",
+            "value": 1871.702,
+            "z_score": 2.48
+          },
+          {
+            "date": "2026-07-07",
+            "value": 1946.557,
+            "z_score": 1.55
+          },
+          {
+            "date": "2026-07-08",
+            "value": 2005.258,
+            "z_score": 0.81
+          },
+          {
+            "date": "2026-07-09",
+            "value": 2065.412,
+            "z_score": 0.06
+          },
+          {
+            "date": "2026-07-10",
+            "value": 2096.637,
+            "z_score": -0.33
+          },
+          {
+            "date": "2026-07-13",
+            "value": 2037.465,
+            "z_score": 0.41
+          },
+          {
+            "date": "2026-07-14",
+            "value": 2161.696,
+            "z_score": -1.14
+          },
+          {
+            "date": "2026-07-15",
+            "value": 2164.751,
+            "z_score": -1.18
+          },
+          {
+            "date": "2026-07-16",
+            "value": 2145.325,
+            "z_score": -0.93
+          },
+          {
+            "date": "2026-07-17",
+            "value": 2090.599,
+            "z_score": -0.25
+          },
+          {
+            "date": "2026-07-20",
+            "value": 2217.55,
+            "z_score": -1.83
+          },
+          {
+            "date": "2026-07-21",
+            "value": 2237.651,
+            "z_score": -2.08
+          },
+          {
+            "date": "2026-07-22",
+            "value": 2251.047,
+            "z_score": -2.25
+          },
+          {
+            "date": "2026-07-23",
+            "value": 2221.307,
+            "z_score": -1.88
+          },
+          {
+            "date": "2026-07-24",
+            "value": 2118.419,
+            "z_score": -0.6
+          },
+          {
+            "date": "2026-07-25",
+            "value": 2171.031,
+            "z_score": -1.25
+          },
+          {
+            "date": "2026-07-27",
+            "value": 2050.892,
+            "z_score": 0.25
+          },
+          {
+            "date": "2026-07-28",
+            "value": 1925.11,
+            "z_score": 1.81
+          },
+          {
+            "date": "2026-07-29",
+            "value": 2115.137,
+            "z_score": -0.56
+          },
+          {
+            "date": "2026-07-30",
+            "value": 2202.743,
+            "z_score": -1.65
+          },
+          {
+            "date": "2026-07-31",
+            "value": 2150.206,
+            "z_score": -0.99
+          },
+          {
+            "date": "2026-08-03",
+            "value": 1961.335,
+            "z_score": 1.36
+          },
+          {
+            "date": "2026-08-04",
+            "value": 1996.01,
+            "z_score": 0.93
+          },
+          {
+            "date": "2026-08-05",
+            "value": 2066.295,
+            "z_score": 0.05
+          },
+          {
+            "date": "2026-08-06",
+            "value": 2149.015,
+            "z_score": -0.98
+          },
+          {
+            "date": "2026-08-07",
+            "value": 2189.879,
+            "z_score": -1.49
+          },
+          {
+            "date": "2026-08-10",
+            "value": 2091.85,
+            "z_score": -0.27
+          },
+          {
+            "date": "2026-08-11",
+            "value": 2023.453,
+            "z_score": 0.59
+          },
+          {
+            "date": "2026-08-12",
+            "value": 1965.799,
+            "z_score": 1.31
+          },
+          {
+            "date": "2026-08-17",
+            "value": 2035.695,
+            "z_score": 0.43
+          },
+          {
+            "date": "2026-08-18",
+            "value": 2075.242,
+            "z_score": -0.06
+          },
+          {
+            "date": "2026-08-19",
+            "value": 2112.902,
+            "z_score": -0.53
+          },
+          {
+            "date": "2026-08-20",
+            "value": 2124.415,
+            "z_score": -0.67
+          },
+          {
+            "date": "2026-08-21",
+            "value": 2068.69,
+            "z_score": 0.02
+          },
+          {
+            "date": "2026-08-24",
+            "value": 2162.086,
+            "z_score": -1.14
+          },
+          {
+            "date": "2026-08-25",
+            "value": 2184.586,
+            "z_score": -1.42
+          },
+          {
+            "date": "2026-08-26",
+            "value": 2163.543,
+            "z_score": -1.16
+          },
+          {
+            "date": "2026-08-27",
+            "value": 1957.142,
+            "z_score": 1.41
+          },
+          {
+            "date": "2026-08-28",
+            "value": 2065.241,
+            "z_score": 0.07
+          },
+          {
+            "date": "2026-08-31",
+            "value": 1947.111,
+            "z_score": 1.54
+          },
+          {
+            "date": "2026-09-01",
+            "value": 1946.714,
+            "z_score": 1.54
+          },
+          {
+            "date": "2026-09-02",
+            "value": 2041.145,
+            "z_score": 0.37
+          },
+          {
+            "date": "2026-09-03",
+            "value": 1931.553,
+            "z_score": 1.73
+          },
+          {
+            "date": "2026-09-04",
+            "value": 1879.593,
+            "z_score": 2.38
+          },
+          {
+            "date": "2026-09-07",
+            "value": 1833.755,
+            "z_score": 2.95
+          },
+          {
+            "date": "2026-09-08",
+            "value": 1817.823,
+            "z_score": 3.15
+          },
+          {
+            "date": "2026-09-09",
+            "value": 1844.346,
+            "z_score": 2.82
+          },
+          {
+            "date": "2026-09-10",
+            "value": 1664.528,
+            "z_score": 5.07
+          },
+          {
+            "date": "2026-09-11",
+            "value": 1649.513,
+            "z_score": 5.25
+          },
+          {
+            "date": "2026-09-14",
+            "value": 1813.206,
+            "z_score": 3.21
+          },
+          {
+            "date": "2026-09-15",
+            "value": 1692.353,
+            "z_score": 4.72
+          },
+          {
+            "date": "2026-09-16",
+            "value": 1568.883,
+            "z_score": 6.26
+          },
+          {
+            "date": "2026-09-17",
+            "value": 1630.259,
+            "z_score": 5.49
+          },
+          {
+            "date": "2026-09-18",
+            "value": 1631.394,
+            "z_score": 5.48
+          },
+          {
+            "date": "2026-09-24",
+            "value": 1574.682,
+            "z_score": 6.19
+          },
+          {
+            "date": "2026-09-25",
+            "value": 1532.318,
+            "z_score": 6.72
+          },
+          {
+            "date": "2026-09-28",
+            "value": 1349.63,
+            "z_score": 8.99
+          },
+          {
+            "date": "2026-09-29",
+            "value": 1813.428,
+            "z_score": 3.21
+          },
+          {
+            "date": "2026-09-30",
+            "value": 1829.408,
+            "z_score": 3.01
+          },
+          {
+            "date": "2026-10-01",
+            "value": 2022.368,
+            "z_score": 0.6
+          },
+          {
+            "date": "2026-10-02",
+            "value": 1836.335,
+            "z_score": 2.92
+          },
+          {
+            "date": "2026-10-03",
+            "value": 1817.63,
+            "z_score": 3.16
+          },
+          {
+            "date": "2026-10-05",
+            "value": 1827.785,
+            "z_score": 3.03
+          },
+          {
+            "date": "2026-10-06",
+            "value": 1951.732,
+            "z_score": 1.48
+          },
+          {
+            "date": "2026-10-07",
+            "value": 1851.942,
+            "z_score": 2.73
+          },
+          {
+            "date": "2026-10-08",
+            "value": 1827.981,
+            "z_score": 3.03
+          },
+          {
+            "date": "2026-10-09",
+            "value": 1842.667,
+            "z_score": 2.84
+          },
+          {
+            "date": "2026-10-10",
+            "value": 1812.22,
+            "z_score": 3.22
+          },
+          {
+            "date": "2026-10-12",
+            "value": 1861.271,
+            "z_score": 2.61
+          },
+          {
+            "date": "2026-10-13",
+            "value": 1849.878,
+            "z_score": 2.75
+          },
+          {
+            "date": "2026-10-14",
+            "value": 1878.875,
+            "z_score": 2.39
+          },
+          {
+            "date": "2026-10-15",
+            "value": 1831.621,
+            "z_score": 2.98
+          },
+          {
+            "date": "2026-10-16",
+            "value": 1885.157,
+            "z_score": 2.31
+          },
+          {
+            "date": "2026-10-17",
+            "value": 1830.622,
+            "z_score": 2.99
+          },
+          {
+            "date": "2026-10-19",
+            "value": 1834.03,
+            "z_score": 2.95
+          },
+          {
+            "date": "2026-10-20",
+            "value": 1800.611,
+            "z_score": 3.37
+          },
+          {
+            "date": "2026-10-21",
+            "value": 1915.923,
+            "z_score": 1.93
+          },
+          {
+            "date": "2026-10-22",
+            "value": 1763.624,
+            "z_score": 3.83
+          },
+          {
+            "date": "2026-10-23",
+            "value": 1712.924,
+            "z_score": 4.46
+          },
+          {
+            "date": "2026-10-24",
+            "value": 1658.617,
+            "z_score": 5.14
+          },
+          {
+            "date": "2026-10-26",
+            "value": 1731.803,
+            "z_score": 4.23
+          },
+          {
+            "date": "2026-10-27",
+            "value": 1780.882,
+            "z_score": 3.61
+          },
+          {
+            "date": "2026-10-28",
+            "value": 1652.983,
+            "z_score": 5.21
+          },
+          {
+            "date": "2026-10-29",
+            "value": 1550.386,
+            "z_score": 6.49
+          },
+          {
+            "date": "2026-10-30",
+            "value": 1611.347,
+            "z_score": 5.73
+          },
+          {
+            "date": "2026-10-31",
+            "value": 1742.663,
+            "z_score": 4.09
+          }
+        ]
+      }
+    },
+    "rst02_recall_impact": {
+      "recall_lots_count": 51,
+      "date_range": "2026-07-08..2026-07-21",
+      "false_qc_pass_count": 51,
+      "produced_bags": 12444,
+      "net_shipped_bags": 12372,
+      "normal_agtron_mean": 52.07,
+      "recall_agtron_mean": 42.56,
+      "retail_value_excl_tax_jpy": 22099050,
+      "replacement_mfg_cost_jpy": 9001030,
+      "replacement_shipping_ops_jpy": 3655600,
+      "repair_cost_jpy": 128000,
+      "total_impact_jpy": 34883680,
+      "cs_july_aug_taste_complaints": 111
+    },
+    "ec_delivery_and_pkg_linkage": {
+      "grd01_direct_delay_window_0618_0624_orders": 225,
+      "july_2026_ec_delayed_orders": 1311,
+      "july_2026_ec_total_orders": 4375,
+      "july_2026_delay_rate_pct": 29.97,
+      "july_2026_delayed_orders_gmv_jpy": 8047046,
+      "july_2026_cs_delay_complaints_labeled": 234,
+      "july_2026_cs_delay_complaints_with_inferred": 263,
+      "ec_delays_2026_monthly": {
+        "2026-01": 436,
+        "2026-02": 239,
+        "2026-03": 340,
+        "2026-04": 563,
+        "2026-05": 529,
+        "2026-06": 714,
+        "2026-07": 1311,
+        "2026-08": 451,
+        "2026-09": 781,
+        "2026-10": 204
+      },
+      "pkg01_sep_oct_package_complaints": [
+        {
+          "inquiry_id": "INQ20260910-026",
+          "received_at": "2026-09-10",
+          "subject": "ドリップバッグのフックが外れる",
+          "product_id": "P023",
+          "lot_no": null
+        },
+        {
+          "inquiry_id": "INQ20260921-003",
+          "received_at": "2026-09-21",
+          "subject": "ドリップバッグのフックが外れる",
+          "product_id": "P025",
+          "lot_no": "L260907-D-05"
+        },
+        {
+          "inquiry_id": "INQ20260923-023",
+          "received_at": "2026-09-23",
+          "subject": "袋がきちんと閉じていなかった",
+          "product_id": "P013",
+          "lot_no": null
+        },
+        {
+          "inquiry_id": "INQ20260927-002",
+          "received_at": "2026-09-27",
+          "subject": "袋のチャックが閉まらない",
+          "product_id": "P013",
+          "lot_no": "L260722-R2-05"
+        },
+        {
+          "inquiry_id": "INQ20260928-010",
+          "received_at": "2026-09-28",
+          "subject": "ドリップバッグのフックが外れる",
+          "product_id": "P004",
+          "lot_no": "L260810-R2-02"
+        },
+        {
+          "inquiry_id": "INQ20261001-006",
+          "received_at": "2026-10-01",
+          "subject": "SNS 投稿",
+          "product_id": "P018",
+          "lot_no": null
+        },
+        {
+          "inquiry_id": "INQ20261005-001",
+          "received_at": "2026-10-05",
+          "subject": "袋のチャックが閉まらない",
+          "product_id": "P025",
+          "lot_no": null
+        },
+        {
+          "inquiry_id": "INQ20261012-006",
+          "received_at": "2026-10-12",
+          "subject": "袋のチャックが閉まらない",
+          "product_id": "P012",
+          "lot_no": null
+        },
+        {
+          "inquiry_id": "INQ20261012-010",
+          "received_at": "2026-10-12",
+          "subject": "ドリップバッグのフックが外れる",
+          "product_id": "P020",
+          "lot_no": "L260901-D-01"
+        },
+        {
+          "inquiry_id": "INQ20261022-001",
+          "received_at": "2026-10-22",
+          "subject": "袋のチャックが閉まらない",
+          "product_id": "P005",
+          "lot_no": "L260909-R1-03"
+        },
+        {
+          "inquiry_id": "INQ20261023-005",
+          "received_at": "2026-10-23",
+          "subject": "袋がきちんと閉じていなかった",
+          "product_id": "P005",
+          "lot_no": null
+        }
+      ]
+    }
+  },
+  "pillar3_app_json_and_store_ops": {
+    "app_logs_integration": {
+      "raw_events": 135723,
+      "duplicate_events_removed": 1496,
+      "unique_clean_events": 134227,
+      "schema_breakdown": {
+        "4.9.3": 7823,
+        "v5": 126404
+      },
+      "v5_null_price_events_total": 36223,
+      "v5_null_price_add_to_cart_events": 4408,
+      "v5_null_price_add_to_cart_restored_excl_jpy": 10951900,
+      "android_540_null_price_events": 1505,
+      "android_540_payment_timeout_errors": 108,
+      "android_540_affected_sessions": 57,
+      "android_540_purchases_in_error_sessions": 0,
+      "android_540_restored_lost_cart_excl_jpy": 277320,
+      "android_540_restored_lost_cart_incl_jpy": 315693,
+      "unique_member_hashes_resolved_to_customer_id": 1257,
+      "android_540_affected_member_hashes": 41,
+      "android_540_reverse_identified_customers_count": 30,
+      "android_540_victims_also_in_cs_sept": [
+        "INQ20260910-033",
+        "INQ20260911-009",
+        "INQ20260917-005",
+        "INQ20260918-002",
+        "INQ20260920-001",
+        "INQ20260920-005",
+        "INQ20260920-012",
+        "INQ20260920-017",
+        "INQ20260921-001",
+        "INQ20260922-006",
+        "INQ20260923-002",
+        "INQ20260923-003",
+        "INQ20260923-004",
+        "INQ20260924-005",
+        "INQ20260925-013"
+      ],
+      "android_540_identified_victims": [
+        {
+          "customer_id": "C013372",
+          "member_id_hash": "m_acc2c8913e8b1e07c6c3",
+          "member_rank": "プラチナ",
+          "prefecture": "東京都",
+          "mail_opt_in": false,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 15843,
+          "last_error_date": "2026-09-20",
+          "items": [
+            "P074x1",
+            "P003x1",
+            "P093x1"
+          ]
+        },
+        {
+          "customer_id": "C023118",
+          "member_id_hash": "m_618073bc69cfca0a1930",
+          "member_rank": "ゴールド",
+          "prefecture": "埼玉県",
+          "mail_opt_in": true,
+          "failed_sessions": 2,
+          "lost_cart_incl_jpy": 14364,
+          "last_error_date": "2026-09-20",
+          "items": [
+            "P080x1",
+            "P090x1",
+            "P084x1",
+            "P084x1"
+          ]
+        },
+        {
+          "customer_id": "C026807",
+          "member_id_hash": "m_46e90be9733760f2da12",
+          "member_rank": "プラチナ",
+          "prefecture": "三重県",
+          "mail_opt_in": false,
+          "failed_sessions": 2,
+          "lost_cart_incl_jpy": 13662,
+          "last_error_date": "2026-09-21",
+          "items": [
+            "P096x1",
+            "P011x1",
+            "P010x1",
+            "P086x1"
+          ]
+        },
+        {
+          "customer_id": "C027640",
+          "member_id_hash": "m_f6478535ee5636d266e2",
+          "member_rank": "プラチナ",
+          "prefecture": "宮城県",
+          "mail_opt_in": false,
+          "failed_sessions": 2,
+          "lost_cart_incl_jpy": 13020,
+          "last_error_date": "2026-09-20",
+          "items": [
+            "P001x1",
+            "P005x1",
+            "P002x1",
+            "P084x1"
+          ]
+        },
+        {
+          "customer_id": "C030058",
+          "member_id_hash": "m_c4a844b1d0b78f4fbf8f",
+          "member_rank": "ゴールド",
+          "prefecture": "北海道",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 12420,
+          "last_error_date": "2026-09-16",
+          "items": [
+            "P082x1",
+            "P086x1"
+          ]
+        },
+        {
+          "customer_id": "C019766",
+          "member_id_hash": "m_4e85b7a27a0a76086f0c",
+          "member_rank": "レギュラー",
+          "prefecture": "岐阜県",
+          "mail_opt_in": false,
+          "failed_sessions": 2,
+          "lost_cart_incl_jpy": 11901,
+          "last_error_date": "2026-09-17",
+          "items": [
+            "P012x1",
+            "P085x1",
+            "P071x1",
+            "P019x1",
+            "P081x1"
+          ]
+        },
+        {
+          "customer_id": "C020400",
+          "member_id_hash": "m_6740cb217d308ce61b84",
+          "member_rank": "プラチナ",
+          "prefecture": "神奈川県",
+          "mail_opt_in": true,
+          "failed_sessions": 2,
+          "lost_cart_incl_jpy": 10659,
+          "last_error_date": "2026-09-18",
+          "items": [
+            "P015x1",
+            "P082x1",
+            "P052x1"
+          ]
+        },
+        {
+          "customer_id": "C026401",
+          "member_id_hash": "m_5d8dc00856495333fdb7",
+          "member_rank": "ゴールド",
+          "prefecture": "東京都",
+          "mail_opt_in": false,
+          "failed_sessions": 2,
+          "lost_cart_incl_jpy": 9401,
+          "last_error_date": "2026-09-20",
+          "items": [
+            "P070x1",
+            "P024x1",
+            "P012x1",
+            "P015x1",
+            "P052x1"
+          ]
+        },
+        {
+          "customer_id": "C020748",
+          "member_id_hash": "m_b7c39cc7041424e8ce70",
+          "member_rank": "プラチナ",
+          "prefecture": "大阪府",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 8802,
+          "last_error_date": "2026-09-16",
+          "items": [
+            "P005x1",
+            "P080x1"
+          ]
+        },
+        {
+          "customer_id": "C023899",
+          "member_id_hash": "m_2b4e34da769488fb604e",
+          "member_rank": "ゴールド",
+          "prefecture": "福岡県",
+          "mail_opt_in": true,
+          "failed_sessions": 2,
+          "lost_cart_incl_jpy": 8484,
+          "last_error_date": "2026-09-25",
+          "items": [
+            "P006x1",
+            "P092x1"
+          ]
+        },
+        {
+          "customer_id": "C022671",
+          "member_id_hash": "m_b57f5558233712a1d57a",
+          "member_rank": "ゴールド",
+          "prefecture": "東京都",
+          "mail_opt_in": false,
+          "failed_sessions": 2,
+          "lost_cart_incl_jpy": 8062,
+          "last_error_date": "2026-09-18",
+          "items": [
+            "P090x1",
+            "P020x1",
+            "P090x1",
+            "P013x1"
+          ]
+        },
+        {
+          "customer_id": "C015273",
+          "member_id_hash": "m_6be4345c517e75837073",
+          "member_rank": "ゴールド",
+          "prefecture": "兵庫県",
+          "mail_opt_in": true,
+          "failed_sessions": 2,
+          "lost_cart_incl_jpy": 8008,
+          "last_error_date": "2026-09-22",
+          "items": [
+            "P091x1",
+            "P052x1",
+            "P073x1",
+            "P084x1",
+            "P060x1"
+          ]
+        },
+        {
+          "customer_id": "C022239",
+          "member_id_hash": "m_60cc16f1c68c03a376f4",
+          "member_rank": "シルバー",
+          "prefecture": "東京都",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 7938,
+          "last_error_date": "2026-09-19",
+          "items": [
+            "P092x1",
+            "P004x1"
+          ]
+        },
+        {
+          "customer_id": "C008060",
+          "member_id_hash": "m_7aa0ce4eb6305771f527",
+          "member_rank": "プラチナ",
+          "prefecture": "長野県",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 7365,
+          "last_error_date": "2026-09-17",
+          "items": [
+            "P023x1",
+            "P082x1"
+          ]
+        },
+        {
+          "customer_id": "C013042",
+          "member_id_hash": "m_5c351c85ee84344e46f5",
+          "member_rank": "プラチナ",
+          "prefecture": "東京都",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 6804,
+          "last_error_date": "2026-09-24",
+          "items": [
+            "P018x1",
+            "P080x1"
+          ]
+        },
+        {
+          "customer_id": "C021664",
+          "member_id_hash": "m_e092097f8f317e5d270a",
+          "member_rank": "プラチナ",
+          "prefecture": "愛知県",
+          "mail_opt_in": false,
+          "failed_sessions": 2,
+          "lost_cart_incl_jpy": 6330,
+          "last_error_date": "2026-09-21",
+          "items": [
+            "P001x1",
+            "P007x1",
+            "P011x1"
+          ]
+        },
+        {
+          "customer_id": "C029315",
+          "member_id_hash": "m_3885e762f69f7e835b10",
+          "member_rank": "ゴールド",
+          "prefecture": "山口県",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 6264,
+          "last_error_date": "2026-09-21",
+          "items": [
+            "P092x1"
+          ]
+        },
+        {
+          "customer_id": "C011525",
+          "member_id_hash": "m_467a8820130c093cd8a9",
+          "member_rank": "プラチナ",
+          "prefecture": "愛知県",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 6264,
+          "last_error_date": "2026-09-22",
+          "items": [
+            "P092x1"
+          ]
+        },
+        {
+          "customer_id": "C030014",
+          "member_id_hash": "m_0559643b8d497e9f3ba8",
+          "member_rank": "ゴールド",
+          "prefecture": "東京都",
+          "mail_opt_in": false,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 4887,
+          "last_error_date": "2026-09-17",
+          "items": [
+            "P011x1",
+            "P052x1",
+            "P090x1"
+          ]
+        },
+        {
+          "customer_id": "C027015",
+          "member_id_hash": "m_0bc117168532e6188d20",
+          "member_rank": "ゴールド",
+          "prefecture": "宮城県",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 4449,
+          "last_error_date": "2026-09-22",
+          "items": [
+            "P014x1",
+            "P023x1"
+          ]
+        },
+        {
+          "customer_id": "C027543",
+          "member_id_hash": "m_0b4d30a431665fd6ffde",
+          "member_rank": "ゴールド",
+          "prefecture": "東京都",
+          "mail_opt_in": false,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 4341,
+          "last_error_date": "2026-09-22",
+          "items": [
+            "P095x1",
+            "P052x1",
+            "P008x1"
+          ]
+        },
+        {
+          "customer_id": "C022619",
+          "member_id_hash": "m_369273163b98d866c100",
+          "member_rank": "プラチナ",
+          "prefecture": "東京都",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 3786,
+          "last_error_date": "2026-09-19",
+          "items": [
+            "P006x1",
+            "P003x1"
+          ]
+        },
+        {
+          "customer_id": "C011907",
+          "member_id_hash": "m_f3e93918d4e96c437e90",
+          "member_rank": "プラチナ",
+          "prefecture": "岡山県",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 3364,
+          "last_error_date": "2026-09-20",
+          "items": [
+            "P020x1",
+            "P007x1"
+          ]
+        },
+        {
+          "customer_id": "C021275",
+          "member_id_hash": "m_2ef9df7f64ef9a6936fc",
+          "member_rank": "プラチナ",
+          "prefecture": "兵庫県",
+          "mail_opt_in": false,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 3300,
+          "last_error_date": "2026-09-16",
+          "items": [
+            "P014x1"
+          ]
+        },
+        {
+          "customer_id": "C013416",
+          "member_id_hash": "m_2077feed0bc4bf5cfca6",
+          "member_rank": "プラチナ",
+          "prefecture": "東京都",
+          "mail_opt_in": false,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 2781,
+          "last_error_date": "2026-09-21",
+          "items": [
+            "P012x1",
+            "P052x1"
+          ]
+        },
+        {
+          "customer_id": "C017623",
+          "member_id_hash": "m_c808c741e5e111caf325",
+          "member_rank": "ゴールド",
+          "prefecture": "東京都",
+          "mail_opt_in": false,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 2328,
+          "last_error_date": "2026-09-19",
+          "items": [
+            "P016x1"
+          ]
+        },
+        {
+          "customer_id": "C030943",
+          "member_id_hash": "m_ac91e80708309fe73366",
+          "member_rank": "シルバー",
+          "prefecture": "長野県",
+          "mail_opt_in": false,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 2328,
+          "last_error_date": "2026-09-23",
+          "items": [
+            "P017x1"
+          ]
+        },
+        {
+          "customer_id": "C027639",
+          "member_id_hash": "m_398e5c038379dab2f3f0",
+          "member_rank": "ゴールド",
+          "prefecture": "石川県",
+          "mail_opt_in": false,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 2274,
+          "last_error_date": "2026-09-22",
+          "items": [
+            "P004x1"
+          ]
+        },
+        {
+          "customer_id": "C030348",
+          "member_id_hash": "m_eb1b58d7d2c25927b109",
+          "member_rank": "シルバー",
+          "prefecture": "静岡県",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 2220,
+          "last_error_date": "2026-09-20",
+          "items": [
+            "P001x1"
+          ]
+        },
+        {
+          "customer_id": "C019546",
+          "member_id_hash": "m_512da940e05aef7328d4",
+          "member_rank": "ゴールド",
+          "prefecture": "東京都",
+          "mail_opt_in": true,
+          "failed_sessions": 1,
+          "lost_cart_incl_jpy": 1291,
+          "last_error_date": "2026-09-20",
+          "items": [
+            "P071x1",
+            "P070x1"
+          ]
+        }
+      ]
+    },
+    "store_anomalies": {
+      "S07_minatomirai": {
+        "store_name": "横浜みなとみらい店",
+        "override_timestamp": "2026-06-01 09:29:00",
+        "setpoint_c": 22.0,
+        "monthly_kwh_2025_jun_sep": {
+          "06": 8558.7,
+          "07": 9959.8,
+          "08": 10308.0,
+          "09": 8809.2
+        },
+        "monthly_kwh_2026_jun_sep": {
+          "06": 8490.5,
+          "07": 11972.6,
+          "08": 11966.8,
+          "09": 8774.0
+        },
+        "summer_excess_kwh": 3671.6,
+        "summer_excess_cost_jpy": 113819,
+        "cs_cold_complaints_count": 8
+      },
+      "S10_kyoto_shijo": {
+        "store_name": "京都四条店",
+        "missing_stop_days_count": 24,
+        "date_range": "2026-06-10..2026-07-03",
+        "night_kwh_mean_anomaly": 68.89,
+        "night_kwh_mean_baseline": 39.41,
+        "excess_night_kwh": 707.6,
+        "excess_night_cost_jpy": 21937
+      },
+      "S04_shinjuku": {
+        "store_name": "新宿店",
+        "total_roster": 37,
+        "active_staff": 15,
+        "resigned_staff": 22,
+        "roster_separation_rate_pct": 59.5,
+        "annualized_turnover_rate_pct": 61.1,
+        "resignation_reasons": {
+          "人間関係": 15,
+          "給与・待遇": 2,
+          "家庭の事情": 2,
+          "学業・就職": 1,
+          "健康上の理由": 1,
+          "労働時間・業務量": 1
+        },
+        "unrequested_overtime_days": 1289,
+        "unrequested_overtime_minutes": 38726,
+        "unrequested_overtime_hours": 645.4,
+        "cs_total_inquiries": 18,
+        "cs_slow_service_complaints": 5,
+        "estimated_hr_turnover_and_ot_risk_jpy": 8621312
+      }
+    }
+  },
+  "pillar4_gold_triage_tickets": [
+    {
+      "ticket_id": "TRG-2026-001",
+      "domain": "製造・品質 × CS",
+      "severity": "CRITICAL",
+      "title": "熊谷工場 RST-02 熱電対ドリフト過焙煎（51ロット・12,444袋回収）とZスコア13日前予兆アラート恒久化",
+      "target_entity": "RST-02 (焙煎機 2号機) / L260708-R2-01〜51ロット",
+      "owner_department": "品質保証部・製造保全課",
+      "detected_lead_time": "故障13日前 (2026-07-08, Z=+123.56) ※静的警報245℃未到達",
+      "estimated_impact_jpy": 34883680,
+      "impact_type": "品質回収損失・再発防止回避額",
+      "impact_formula": "対象12,444袋 売価相当 ¥22,099,050 + 代替製造原価 ¥9,001,030 + 交換配送費 ¥3,655,600 + 修理費 ¥128,000",
+      "evidence_summary": "排気温度が正常上限235℃未満(最大231.1℃)で推移したため固定閾値監視をすり抜け、Agtron値が平均42.6(規格51〜59)へ低下。Z>2.5監視なら初日7/8に検知し50ロットを救済可能。",
+      "recommended_action": "Eventhouse KQL移動Zスコア監視(Z>2.5)の本番適用＋CS本文ロット正規表現抽出による未入力ロット自動紐付け",
+      "status": "OPEN",
+      "priority_rank": 1
+    },
+    {
+      "ticket_id": "TRG-2026-004",
+      "domain": "店舗運営 × 人事 × CS",
+      "severity": "HIGH",
+      "title": "S04 新宿店の大量離職（退職22名・年間離職率61.1%）・未申請残業645時間と提供遅延苦情の緊急是正",
+      "target_entity": "S04 新宿店 (在籍15名 / 退職22名)",
+      "owner_department": "店舗運営部・人事労務課",
+      "detected_lead_time": "月次労務×CSクロス監視",
+      "estimated_impact_jpy": 8621312,
+      "impact_type": "採用育成損失＋未申請残業労務リスク",
+      "impact_formula": "退職22名×採用育成単価¥320,000 (¥7,040,000) + 未申請残業645.4h相当額 (¥1,581,312)",
+      "evidence_summary": "営業中店舗で突出した退職22名（うち人間関係15名）と未申請残業38,726分を記録。CSにも『提供が遅い（20分待ち等）』5件・接客苦情4件が連動発生。",
+      "recommended_action": "店舗運営部によるS04マネジメント面談・シフト増員派遣・勤怠打刻/残業申請の労務監査実施",
+      "status": "OPEN",
+      "priority_rank": 2
+    },
+    {
+      "ticket_id": "TRG-2026-003",
+      "domain": "CS × 法人営業",
+      "severity": "HIGH",
+      "title": "CRM未登録（leads未連携）のCS埋没・法人相談 34件（うち未分類AI救出7件・会員特定21件）の掘り起こし",
+      "target_entity": "inquiries (34件: オフィスコーヒー18件 / 記念品大口16件)",
+      "owner_department": "法人営業部",
+      "detected_lead_time": "過去ログ遡及サルベージ（NFKC全角正規化＋TF-IDF分類）",
+      "estimated_impact_jpy": 5400720,
+      "gross_pipeline_jpy": 17564000,
+      "impact_type": "埋没商談サルベージ期待額（案件総額 ¥17,564,000）",
+      "impact_formula": "CRM導入前(2024/01〜10)の未連携34件（オフィス導入18件×期待28% + 大口記念品16件×期待45%）",
+      "evidence_summary": "CRM運用開始前10ヶ月間のCS法人相談34件がleads.csvに未移行のまま埋没。うち7件はcategory=NoneからTF-IDF分類器が救出、21件はcustomer_idから既存会員として連絡可能。",
+      "recommended_action": "会員ID特定済み21社へ優先フォロー案内送付＋SQL Database経由でCRMリード一括起票",
+      "status": "OPEN",
+      "priority_rank": 3
+    },
+    {
+      "ticket_id": "TRG-2026-002",
+      "domain": "CS × 法人営業",
+      "severity": "HIGH",
+      "title": "CRM登録済み・未商談化のCS経由ホットリード 49件（うちCS未分類救出16件）の即時架電トリアージ",
+      "target_entity": "leads (49件: MQL 11 / 育成中 36 / 対応中 2)",
+      "owner_department": "法人営業部（インサイドセールス）",
+      "detected_lead_time": "CS受付直後リアルタイム検知（平均滞留解消）",
+      "estimated_impact_jpy": 4666124,
+      "gross_pipeline_jpy": 21145000,
+      "impact_type": "期待受注回復額（パイプライン総額 ¥21,145,000）",
+      "impact_formula": "未商談化 49件の案件規模×リードスコア重み付き期待受注額（CS経由実績平均単価 ¥713,533）",
+      "evidence_summary": "2024/11以降のCS経由リード103件のうち商談化は27件(26.2%)のみ。残り49件がMQL/育成中で滞留中。即時アプローチで高確度商談化が可能。",
+      "recommended_action": "リードスコア上位案件をPower BIからワンクリックで法人営業課へアサイン・初回訪問タスク起票",
+      "status": "OPEN",
+      "priority_rank": 4
+    },
+    {
+      "ticket_id": "TRG-2026-005",
+      "domain": "製造IoT × EC物流 × CS",
+      "severity": "CRITICAL",
+      "title": "GRD-01 グラインダー軸受焼付き（25h停止→直後出荷遅延225件）と7月EC配送遅延1,311件の複合ボトルネック解消",
+      "target_entity": "GRD-01 / PKG-02 / 千葉物流センター (W01)",
+      "owner_department": "製造保全課・EC運営（物流）",
+      "detected_lead_time": "故障15日前 (2026-06-03, Z=+9.01)",
+      "estimated_impact_jpy": 2296446,
+      "impact_type": "設備修理＋出荷遅延CS対応・解約リスク額",
+      "impact_formula": "修理費¥486,000 + 遅延1,536件対応/送料補填相当 + 7月遅延受注額(¥8,047,046)のLTV毀損リスク12%",
+      "evidence_summary": "GRD-01振動は6/03(故障15日前)にZ=+9.01で予兆検知可能だった（固定注意閾値4.5mm/s到達は6/12）。6/18焼付き直後にEC遅延225件が発生し、さらに7月アイスコーヒーフェア繁忙と重なり月間1,311件の配送遅延・CS苦情263件(ラベル済234件)へ拡大。",
+      "recommended_action": "GRD-01振動Zスコア15日前予兆での計画保全切替＋夏季セール前のドリップバッグ安全在庫積み増し",
+      "status": "OPEN",
+      "priority_rank": 5
+    },
+    {
+      "ticket_id": "TRG-2026-006",
+      "domain": "製造IoT × 製菓ライン",
+      "severity": "HIGH",
+      "title": "CHL-01 チラー冷媒漏れ終日停止の21日前マルチセンサー予兆検知（冷水温度上昇×高圧冷媒圧力低下）",
+      "target_entity": "CHL-01 (チラー) / OVN-01 製菓冷却ライン",
+      "owner_department": "製造保全課",
+      "detected_lead_time": "故障21日前 (2026-09-07, 水温Z=+5.04 / 圧力Z=+2.95)",
+      "estimated_impact_jpy": 1532000,
+      "impact_type": "修理費＋製菓ライン終日停止機会損失",
+      "impact_formula": "冷媒修理費 ¥352,000 + 9/28製菓ライン終日停止(1,080分・約2,600個生産逸失)粗利損失 ¥1,180,000",
+      "evidence_summary": "固定警報(水温10.0℃以上)の発報は故障4日前(9/24)だったが、Zスコア監視なら正常範囲上限(8.0℃)未満の7.89℃(9/07・21日前)で水温・冷媒圧力の双方から冷媒スローリークを捕捉。",
+      "recommended_action": "週末計画停止枠での冷媒配管点検・補充ワークオーダー自動起票ルール化",
+      "status": "OPEN",
+      "priority_rank": 6
+    },
+    {
+      "ticket_id": "TRG-2026-008",
+      "domain": "製造IoT × 包装品質 × CS",
+      "severity": "MEDIUM",
+      "title": "PKG-01 シールヒーター断線の定常温度フィルタ9日前予兆検知と『袋が開いていた/チャック不良』CS苦情連動",
+      "target_entity": "PKG-01 (充填包装機・豆) / 豆製品パッケージ",
+      "owner_department": "製造保全課・品質保証部",
+      "detected_lead_time": "故障9日前 (2026-09-15 定常温度Z=+3.47 / 6日前チョコ停Z=+3.6)",
+      "estimated_impact_jpy": 634000,
+      "impact_type": "修理費＋包装不良交換・3時間停止損失",
+      "impact_formula": "ヒーター修理費 ¥214,000 + 豆包装3h停止(175分)およびシール不良ロット交換対応コスト ¥420,000",
+      "evidence_summary": "朝の昇温区間を含む単純日次平均では故障当日(9/24)までZ>2.5にならず見逃すが、140℃以上の定常稼働フィルタ＋IDLEチョコ停監視を組み合わせることで9日前(9/15)に劣化を捕捉。9/23〜10月にCS封開き苦情が連動。",
+      "recommended_action": "KQL異常検知クエリへの昇温ウォームアップ除外フィルタ(temperature_c>=140)とIDLE分数複合アラート適用",
+      "status": "OPEN",
+      "priority_rank": 7
+    },
+    {
+      "ticket_id": "TRG-2026-007",
+      "domain": "アプリJSON × EC会員 × CS",
+      "severity": "HIGH",
+      "title": "Android 5.4.0 決済タイムアウト108件（57セッション全離脱）のprice:null売上復元と特定済み被害会員30名への救済",
+      "target_entity": "Android App v5.4.0 / 特定会員 30名 (全41会員ハッシュ)",
+      "owner_department": "情報システム部・CRMマーケ課",
+      "detected_lead_time": "9/16リリース当日検知可能（修正版5.4.1まで6日間流出）",
+      "estimated_impact_jpy": 593193,
+      "impact_type": "直接カゴ落ち復元額＋優良会員離反防止LTV",
+      "impact_formula": "57セッション復元カゴ落ち税込額 ¥315,693 (税抜 ¥277,320) + 特定会員30名の年間継続LTV防衛額",
+      "evidence_summary": "v5ログの未購入セッションでadd_to_cartのpriceがnull・begin_checkoutのcart_valueが空になる計測欠損をproducts単価結合で100%復元。member_id_hash→過去order_id→customer_id逆引きで30名を特定。",
+      "recommended_action": "特定済み被害会員30名（メール許諾者）へお詫び500円クーポン自動配信＋テレメトリprice欠損バリデーション追加",
+      "status": "OPEN",
+      "priority_rank": 8
+    },
+    {
+      "ticket_id": "TRG-2026-009",
+      "domain": "施設BEMS × 店舗CS",
+      "severity": "MEDIUM",
+      "title": "S07 横浜みなとみらい店の冷房22℃固定放置（夏季過剰電力+3,671.6kWh ＆ CS『店内が寒い』苦情8件）",
+      "target_entity": "S07 横浜みなとみらい店 (BEMS冷房設定)",
+      "owner_department": "店舗運営部・施設管理課",
+      "detected_lead_time": "6/01手動変更＋季節切替設定値バグ",
+      "estimated_impact_jpy": 233819,
+      "impact_type": "過剰電力コスト＋客席快適性毀損リスク",
+      "impact_formula": "夏季過剰電力 3,671.6kWh × @¥31 = ¥113,819 + CS『店内が寒い』苦情8件に伴う客席離反リスク",
+      "evidence_summary": "2026/6/01の店長手動22.0℃変更後、BEMS自動制御の復帰設定値自体が22.0℃に書き換わり7〜8月で前年比+3,671.6kWhを浪費。CSに『寒くて長居できない』苦情8件が集中。",
+      "recommended_action": "BEMS自動復帰設定温度を標準26.0℃へリモートリセット＋店舗手動変更の翌日自動リセットポリシー適用",
+      "status": "OPEN",
+      "priority_rank": 9
+    },
+    {
+      "ticket_id": "TRG-2026-010",
+      "domain": "施設BEMS",
+      "severity": "LOW",
+      "title": "S10 京都四条店の24日間連続・夜間空調停止スケジュール欠落（2026/06/10〜07/03 過剰+707.6kWh）",
+      "target_entity": "S10 京都四条店 (BEMS夜間スケジュール)",
+      "owner_department": "施設管理課",
+      "detected_lead_time": "初日20:30の運転停止イベント欠落で即時検知可能",
+      "estimated_impact_jpy": 66937,
+      "impact_type": "夜間無駄稼働電力費＋空調機寿命摩耗",
+      "impact_formula": "24夜間過剰電力 707.6kWh (平均68.9 vs 平常39.4kWh/夜) × @¥31 = ¥21,937 + 保全負荷",
+      "evidence_summary": "hvac_settings_logで6/10〜7/03の24日間のみ『運転停止』イベントが完全欠落し24時間連続稼働。閉店後電力監視で初日夜間に自動停止可能。",
+      "recommended_action": "閉店30分後(20:30)に電力>2.0kWh/30minかつ停止ログなしの場合にBEMS強制OFFコマンドを実行",
+      "status": "OPEN",
+      "priority_rank": 10
+    }
+  ]
+}

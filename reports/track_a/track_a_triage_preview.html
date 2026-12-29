@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="ja" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contoso Coffee 全社インシデント＆埋没商談トリアージ管制塔 (Track A Prototype)</title>
+<style>
+  :root[data-theme="dark"] {
+    --bg-main: #0b1020;
+    --bg-surface: #131a2e;
+    --bg-elevated: #1b2440;
+    --bg-hover: #232f52;
+    --border: #2a375e;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent: #38bdf8;
+    --accent-soft: rgba(56, 189, 248, 0.14);
+    --fabric-teal: #14b8a6;
+    --crit: #f43f5e;
+    --crit-bg: rgba(244, 63, 94, 0.15);
+    --high: #f59e0b;
+    --high-bg: rgba(245, 158, 11, 0.15);
+    --med: #3b82f6;
+    --med-bg: rgba(59, 130, 246, 0.15);
+    --low: #10b981;
+    --low-bg: rgba(16, 185, 129, 0.15);
+    --chart-grid: rgba(148, 163, 184, 0.14);
+    --shadow: 0 10px 28px rgba(0, 0, 0, 0.42);
+  }
+  :root[data-theme="light"] {
+    --bg-main: #f3f6fb;
+    --bg-surface: #ffffff;
+    --bg-elevated: #f8fafc;
+    --bg-hover: #eef2ff;
+    --border: #dbe3f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --accent: #0284c7;
+    --accent-soft: rgba(2, 132, 199, 0.1);
+    --fabric-teal: #0d9488;
+    --crit: #e11d48;
+    --crit-bg: rgba(225, 29, 72, 0.1);
+    --high: #d97706;
+    --high-bg: rgba(217, 119, 6, 0.11);
+    --med: #2563eb;
+    --med-bg: rgba(37, 99, 235, 0.1);
+    --low: #059669;
+    --low-bg: rgba(5, 150, 105, 0.1);
+    --chart-grid: rgba(71, 85, 105, 0.13);
+    --shadow: 0 6px 20px rgba(15, 23, 42, 0.07);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Meiryo", sans-serif;
+    background: var(--bg-main);
+    color: var(--text-primary);
+    line-height: 1.55;
+    min-height: 100vh;
+  }
+  .mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  /* Header */
+  .topbar {
+    background: var(--bg-surface);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 12px; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, #0ea5e9, #14b8a6);
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 800; font-size: 16px; letter-spacing: -0.5px;
+  }
+  .brand-title { font-size: 17px; font-weight: 700; letter-spacing: -0.2px; }
+  .brand-sub { font-size: 12px; color: var(--text-secondary); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .arch-pill {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .top-actions { display: flex; align-items: center; gap: 10px; }
+  .btn {
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .btn:hover { background: var(--bg-hover); border-color: var(--accent); }
+  .btn-primary {
+    background: linear-gradient(135deg, #0284c7, #0d9488);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    font-size: 13px;
+  }
+  .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+
+  .container { max-width: 1480px; margin: 0 auto; padding: 18px 24px 48px; }
+
+  /* KPI Grid */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  @media (max-width: 1200px) { .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 720px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  .kpi-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 13px 15px;
+    box-shadow: var(--shadow);
+  }
+  .kpi-label { font-size: 11.5px; color: var(--text-secondary); font-weight: 600; margin-bottom: 4px; }
+  .kpi-val { font-size: 21px; font-weight: 800; letter-spacing: -0.5px; color: var(--text-primary); }
+  .kpi-foot { font-size: 11px; color: var(--text-muted); margin-top: 4px; }
+  .progress-track {
+    width: 100%; height: 5px; background: var(--bg-elevated);
+    border-radius: 99px; overflow: hidden; margin-top: 6px;
+  }
+  .progress-fill {
+    height: 100%; background: linear-gradient(90deg, #14b8a6, #38bdf8);
+    width: 0%; transition: width 0.3s ease;
+  }
+
+  /* Navigation Tabs */
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+    flex-wrap: wrap;
+  }
+  .tab-btn {
+    background: transparent;
+    border: 1px solid transparent;
+    color: var(--text-secondary);
+    padding: 8px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .tab-btn:hover { color: var(--text-primary); background: var(--bg-elevated); }
+  .tab-btn.active {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: rgba(56, 189, 248, 0.38);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* Split Triage View */
+  .triage-layout {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+  @media (max-width: 1080px) { .triage-layout { grid-template-columns: 1fr; } }
+
+  .panel-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .panel-header {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 12px; margin-bottom: 14px; flex-wrap: wrap;
+  }
+  .panel-title { font-size: 15px; font-weight: 700; }
+  .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .chip {
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    color: var(--text-secondary);
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .chip.active {
+    background: var(--accent);
+    color: #fff;
+    border-color: var(--accent);
+  }
+
+  /* Ticket List */
+  .ticket-list { display: flex; flex-direction: column; gap: 10px; }
+  .ticket-item {
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    border-radius: 11px;
+    padding: 13px 15px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    position: relative;
+  }
+  .ticket-item:hover { border-color: var(--accent); background: var(--bg-hover); }
+  .ticket-item.selected {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent-soft);
+    background: var(--bg-hover);
+  }
+  .ticket-top {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; margin-bottom: 6px; flex-wrap: wrap;
+  }
+  .ticket-badges { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .rank-circle {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--bg-surface); border: 1px solid var(--border);
+    font-size: 11px; font-weight: 800; display: inline-flex;
+    align-items: center; justify-content: center;
+  }
+  .sev-badge {
+    font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px;
+  }
+  .sev-CRITICAL { background: var(--crit-bg); color: var(--crit); }
+  .sev-HIGH { background: var(--high-bg); color: var(--high); }
+  .sev-MEDIUM { background: var(--med-bg); color: var(--med); }
+  .sev-LOW { background: var(--low-bg); color: var(--low); }
+
+  .status-pill {
+    font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+    border: 1px solid var(--border);
+  }
+  .st-OPEN { color: var(--high); border-color: var(--high); }
+  .st-ASSIGNED, .st-IN_PROGRESS { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+  .st-RESOLVED { color: var(--low); border-color: var(--low); background: var(--low-bg); }
+
+  .ticket-title { font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+  .ticket-meta {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 11.5px; color: var(--text-secondary); gap: 8px; flex-wrap: wrap;
+  }
+  .impact-num { font-size: 15px; font-weight: 800; color: var(--accent); }
+  .impact-bar-bg {
+    height: 4px; background: var(--bg-surface); border-radius: 99px;
+    margin-top: 8px; overflow: hidden;
+  }
+  .impact-bar-fg {
+    height: 100%; background: linear-gradient(90deg, #0ea5e9, #14b8a6);
+  }
+
+  /* Write-back Drawer */
+  .sticky-drawer { position: sticky; top: 82px; }
+  .detail-box {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 12px;
+    font-size: 12.5px;
+  }
+  .detail-row { margin-bottom: 7px; }
+  .detail-row:last-child { margin-bottom: 0; }
+  .detail-key { color: var(--text-muted); font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px; }
+  .form-group { display: flex; flex-direction: column; gap: 4px; margin-bottom: 10px; }
+  .form-group label { font-size: 11.5px; font-weight: 700; color: var(--text-secondary); }
+  .form-control {
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    padding: 8px 10px;
+    border-radius: 7px;
+    font-size: 12.5px;
+    font-family: inherit;
+  }
+  .form-control:focus { outline: none; border-color: var(--accent); }
+
+  .sql-console {
+    background: #090d16;
+    color: #a7f3d0;
+    border: 1px solid #1e293b;
+    border-radius: 9px;
+    padding: 11px;
+    font-size: 11.5px;
+    max-height: 210px;
+    overflow-y: auto;
+    margin-top: 12px;
+  }
+  .sql-entry { border-bottom: 1px dashed #1e293b; padding-bottom: 7px; margin-bottom: 7px; }
+  .sql-entry:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+
+  /* Charts & Tables */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 16px; }
+  @media (max-width: 980px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .svg-chart-wrap {
+    width: 100%;
+    background: var(--bg-elevated);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    position: relative;
+  }
+  .chart-tooltip {
+    position: absolute;
+    pointer-events: none;
+    background: rgba(15, 23, 42, 0.94);
+    color: #f8fafc;
+    border: 1px solid #38bdf8;
+    border-radius: 7px;
+    padding: 7px 10px;
+    font-size: 11.5px;
+    display: none;
+    z-index: 20;
+    white-space: nowrap;
+  }
+
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  table.data-table th {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    font-weight: 700;
+    background: var(--bg-elevated);
+  }
+  table.data-table td {
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  table.data-table tr:hover td { background: var(--bg-hover); }
+  .table-scroll { max-height: 360px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+  .tag-ai {
+    background: rgba(20, 184, 166, 0.16);
+    color: var(--fabric-teal);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 10.5px;
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand-wrap">
+    <div class="brand-icon">CC</div>
+    <div>
+      <div class="brand-title">Contoso Coffee 全社インシデント＆埋没商談トリアージ管制塔</div>
+      <div class="brand-sub">
+        <span>Track A 実データ全行検証プロトタイプ</span>
+        <span class="arch-pill">OneLake + Spark ML TF-IDF + Eventhouse KQL + Direct Lake + UDF SQL Write-back</span>
+        <span class="arch-pill">無料試用版 F64 コア機能完結 (Copilot非依存)</span>
+      </div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="btn" id="btnResetSim">シミュレーション初期化</button>
+    <button class="btn" id="btnThemeToggle">ライト / ダーク切替</button>
+  </div>
+</header>
+
+<main class="container">
+  <!-- Headline KPIs -->
+  <section class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-label">全社トリアージ推定金額インパクト</div>
+      <div class="kpi-val mono" id="kpiTotalImpact">-</div>
+      <div class="progress-track"><div class="progress-fill" id="kpiProgressFill"></div></div>
+      <div class="kpi-foot" id="kpiDispatchedFoot">処置ディスパッチ済: ¥0 (0/10件)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CS未分類テキスト AI自動救出</div>
+      <div class="kpi-val mono" id="kpiCsRescued">-</div>
+      <div class="kpi-foot" id="kpiCsAcc">-</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">本文埋没ロット番号 正規表現救出</div>
+      <div class="kpi-val mono" id="kpiLotRescued">-</div>
+      <div class="kpi-foot" id="kpiLotRate">-</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">工場IoT 212万行 予兆検知リード</div>
+      <div class="kpi-val mono">最大 21日前</div>
+      <div class="kpi-foot">CHL-01:21日前 / GRD-01:15日前 / RST-02:13日前 / PKG-01:9日前</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">アプリ price:null 復元＆被害VIP特定</div>
+      <div class="kpi-val mono" id="kpiAppVictims">-</div>
+      <div class="kpi-foot" id="kpiAppRestored">-</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">CS埋没＆未商談化 法人ホットリード</div>
+      <div class="kpi-val mono" id="kpiB2bCount">-</div>
+      <div class="kpi-foot" id="kpiB2bPipe">-</div>
+    </div>
+  </section>
+
+  <!-- Navigation Tabs -->
+  <nav class="tabs">
+    <button class="tab-btn active" data-tab="tab-triage">1. トリアージ管制塔 &amp; UDF書き戻し実行</button>
+    <button class="tab-btn" data-tab="tab-iot">2. 工場IoT 212万行 予兆ドリフト検証 (KQL)</button>
+    <button class="tab-btn" data-tab="tab-cs">3. CS 9,523件 テキスト知能化 &amp; 法人サルベージ</button>
+    <button class="tab-btn" data-tab="tab-app-store">4. アプリJSON売上復元 (VIP逆引き) &amp; 店舗異常</button>
+  </nav>
+
+  <!-- TAB 1: Triage Command Center -->
+  <section class="tab-panel active" id="tab-triage">
+    <div class="triage-layout">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">共通Goldマート <span class="mono">gold_triage_tickets</span>（推定金額インパクト順ランキング）</div>
+          <span style="font-size:12px;color:var(--text-secondary);">チケットを選択して右ペインから現場ディスパッチ</span>
+        </div>
+        <div class="filter-bar" id="domainFilters">
+          <button class="chip active" data-filter="ALL">すべて (10)</button>
+          <button class="chip" data-filter="製造">製造IoT・品質 (4)</button>
+          <button class="chip" data-filter="法人営業">CS × 法人営業 (2)</button>
+          <button class="chip" data-filter="アプリ">アプリJSON × EC (1)</button>
+          <button class="chip" data-filter="店舗">店舗BEMS・人事 (3)</button>
+        </div>
+        <div class="ticket-list" id="ticketList"></div>
+      </div>
+
+      <div class="panel-card sticky-drawer">
+        <div class="panel-header">
+          <div class="panel-title">Translytical Task Flow — Fabric UDF 書き戻しコンソール</div>
+          <span class="arch-pill mono">sqldb_contoso_ops.dbo.action_tickets</span>
+        </div>
+        <div id="selectedTicketDetail" class="detail-box"></div>
+
+        <form id="udfForm">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>ディスパッチ先部門 (<span class="mono">owner_department</span>)</label>
+              <input type="text" class="form-control" id="inpDept" readonly>
+            </div>
+            <div class="form-group">
+              <label>担当者 (<span class="mono">assignee_email</span>)</label>
+              <input type="text" class="form-control mono" id="inpEmail" value="ops-lead@contoso-coffee.jp">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>実行アクション種別 (<span class="mono">action_type</span>)</label>
+              <select class="form-control" id="inpActionType">
+                <option value="EMERGENCY_MAINT_WO">保全ワークオーダー即時起票 (CMMS連携)</option>
+                <option value="B2B_INSIDE_SALES_CALL">法人インサイドセールス即時架電アサイン</option>
+                <option value="VIP_APOLOGY_COUPON_500">特定VIP会員へお詫びクーポン配信</option>
+                <option value="BEMS_REMOTE_RESET_26C">BEMS空調スケジュール/26℃リモートリセット</option>
+                <option value="HR_STORE_AUDIT_DISPATCH">人事労務監査＆店舗応援シフト派遣</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>更新ステータス (<span class="mono">new_status</span>)</label>
+              <select class="form-control" id="inpStatus">
+                <option value="ASSIGNED">ASSIGNED (担当割当済)</option>
+                <option value="IN_PROGRESS">IN_PROGRESS (現場対応中)</option>
+                <option value="RESOLVED">RESOLVED (処置完了)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>管制官コメント (<span class="mono">operator_comment</span>)</label>
+            <input type="text" class="form-control" id="inpComment" placeholder="現場への指示メモを入力...">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">
+            Fabric User Data Function 実行 → SQL Database へ即時書き戻し
+          </button>
+        </form>
+
+        <div class="sql-console mono" id="sqlAuditConsole"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: IoT Drift & EC Logistics -->
+  <section class="tab-panel" id="tab-iot">
+    <div class="panel-card" style="margin-bottom:16px;">
+      <div class="panel-header">
+        <div>
+          <div class="panel-title">工場IoTセンサー 2,118,080行 — 故障前Zスコアドリフト検証（固定閾値 vs 統計的Z&gt;2.5）</div>
+          <div style="font-size:12px;color:var(--text-secondary);">重複160行・RUN時外れ値(999.9等)をクレンジングした日次実測波形。マウスオーバーで日次Zスコアを表示</div>
+        </div>
+        <div class="filter-bar" id="iotSeriesSelector" style="margin-bottom:0;">
+          <button class="chip active" data-series="RST_02_exhaust_temp">RST-02 排気温度 (13日前検知・51ロット回収)</button>
+          <button class="chip" data-series="GRD_01_vibration">GRD-01 軸受振動 (15日前検知・25h停止)</button>
+          <button class="chip" data-series="CHL_01_chilled_water_temp">CHL-01 冷水温度 (21日前検知)</button>
+          <button class="chip" data-series="PKG_01_seal_temp_steady_state">PKG-01 定常シール温度 (9日前検知)</button>
+          <button class="chip" data-series="PKG_01_chokotei_idle_minutes">PKG-01 チョコ停IDLE分数 (6日前急増)</button>
+        </div>
+      </div>
+      <div class="svg-chart-wrap" id="iotChartWrap">
+        <svg id="iotSvg" viewBox="0 0 960 320" style="width:100%;height:auto;display:block;"></svg>
+        <div class="chart-tooltip mono" id="iotTooltip"></div>
+      </div>
+      <div id="iotInsightBanner" class="detail-box" style="margin-top:12px;margin-bottom:0;"></div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">主要設備インシデント 予兆検知リードタイム比較表</div>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="iotSummaryTable"></table>
+        </div>
+      </div>
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">2026年 月別EC配送遅延件数（6/18 GRD-01停止＋7月繁忙ピーク）</div>
+        </div>
+        <div class="svg-chart-wrap">
+          <svg id="ecDelaySvg" viewBox="0 0 520 235" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:8px;">
+          ・6/18 GRD-01軸受焼付き直後（6/18〜6/24）にドリップバッグ中心の出荷遅延 <b>225件</b>（平常比3.3倍）が発生。<br>
+          ・続く7月は <span class="mono">ICEFAIR2026</span> 繁忙と重なり月間遅延 <b>1,311件（遅延率30.0%）</b>、CS配送遅延苦情 <b>263件（ラベル済234＋未分類AI救出29）</b> へ拡大。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CS Intelligence & B2B Salvage -->
+  <section class="tab-panel" id="tab-cs">
+    <div class="grid-2">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">未分類（<span class="mono">category=None</span>）1,271件のAI自動推論内訳</div>
+          <span class="tag-ai">Dual Ridge TF-IDF Holdout 正解率 100.0% / Nearest Centroid 98.12%</span>
+        </div>
+        <div class="svg-chart-wrap">
+          <svg id="csCatSvg" viewBox="0 0 540 270" style="width:100%;height:auto;display:block;"></svg>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">本文埋没ロット番号 正規表現＋商品マスタ照合サルベージ例（新規112件救出）</div>
+          <span class="tag-ai">マスタ突合成功率 100.0% (計267件リンク)</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="lotRescueTable"></table>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">CRM未連携（<span class="mono">leads.csv</span> 漏れ）の埋没CS法人相談 34件（抜粋12件）</div>
+          <span class="tag-ai">未分類AI救出7件 / 会員ID特定済21件</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="b2bUnlinkedTable"></table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">CRM登録済・未商談化（MQL/育成中）CS経由ホットリード 49件（スコア上位）</div>
+          <span class="tag-ai">パイプライン総額 ¥20,890,000</span>
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="b2bStalledTable"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: App JSON & Store Operations -->
+  <section class="tab-panel" id="tab-app-store">
+    <div class="grid-2">
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">Android 5.4.0 決済タイムアウト被害 逆引き特定VIP会員リスト（30名）</div>
+          <span class="tag-ai">member_id_hash → order_id → customer_id 逆引き特定</span>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-bottom:10px;">
+          135,723イベントから重複1,496件を排除し旧4.9.3/新v5を統合。未購入セッションで <span class="mono">price: null</span> となる計測バグを商品マスタ結合で復元し、57離脱セッション（税込 <b>¥315,693</b>）からプラチナ・ゴールド会員を中心とする30名を特定。
+        </div>
+        <div class="table-scroll">
+          <table class="data-table" id="appVictimsTable"></table>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header">
+          <div class="panel-title">店舗BEMS空調異常（S07・S10）＆ 人事労務・接客危機（S04 新宿店）</div>
+        </div>
+        <div id="storeCardsContainer" style="display:flex;flex-direction:column;gap:12px;"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const DATA = {"generated_at":"2026-12-28 15:37:37","pipeline_runtime_seconds":{"total":24.95,"cs_nlp_and_regex":16.03,"iot_2m_and_ec":5.81,"app_json_energy_hr":2.97},"headline_kpis":{"total_inquiries_processed":9523,"unclassified_inquiries_rescued":1271,"classifier_holdout_accuracy_pct":100.0,"classifier_holdout_macro_f1_pct":100.0,"buried_lot_numbers_extracted":112,"iot_rows_processed":2118080,"app_events_deduplicated":134227,"total_triage_impact_jpy":58928231,"triage_tickets_count":10},"pillar1_cs_intelligence":{"total_inquiries":9523,"labeled_count":8252,"unlabeled_count":1271,"fullwidth_nfkc_normalized_docs":2905,"tfidf_vocab_size":10234,"models_comparison_80_20_holdout":{"dual_ridge_tfidf_l2":{"accuracy":1.0,"macro_f1":1.0,"weighted_f1":1.0,"test_samples":1650,"per_category":[{"category":"配送・お届け","support":582,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"商品のお問い合わせ","support":266,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"注文・決済","support":178,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"定期便","support":155,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"アプリ・会員","support":126,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"ご意見・ご要望","support":98,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"返品・交換","support":87,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"商品品質","support":73,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"その他","support":31,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"店舗","support":31,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"法人・大口","support":23,"precision":1.0,"recall":1.0,"f1":1.0}]},"nearest_centroid_cosine":{"accuracy":0.9812,"macro_f1":0.9722,"weighted_f1":0.9818,"test_samples":1650,"per_category":[{"category":"配送・お届け","support":582,"precision":1.0,"recall":0.9708,"f1":0.9852},{"category":"商品のお問い合わせ","support":266,"precision":0.9812,"recall":0.9812,"f1":0.9812},{"category":"注文・決済","support":178,"precision":1.0,"recall":0.9944,"f1":0.9972},{"category":"定期便","support":155,"precision":0.9873,"recall":1.0,"f1":0.9936},{"category":"アプリ・会員","support":126,"precision":0.9618,"recall":1.0,"f1":0.9805},{"category":"ご意見・ご要望","support":98,"precision":1.0,"recall":0.9388,"f1":0.9684},{"category":"返品・交換","support":87,"precision":0.9239,"recall":0.977,"f1":0.9497},{"category":"商品品質","support":73,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"その他","support":31,"precision":1.0,"recall":1.0,"f1":1.0},{"category":"店舗","support":31,"precision":0.7209,"recall":1.0,"f1":0.8378},{"category":"法人・大口","support":23,"precision":1.0,"recall":1.0,"f1":1.0}]},"subcategory_34class_holdout_accuracy":0.9994},"unlabeled_1271_inferred_distribution":{"配送・お届け":394,"商品のお問い合わせ":182,"その他":145,"注文・決済":132,"定期便":110,"アプリ・会員":90,"商品品質":68,"ご意見・ご要望":58,"返品・交換":57,"法人・大口":23,"店舗":12},"unlabeled_1271_top_subcategories":{"配送・お届け / 配送遅延":335,"その他 / 営業メール・スパム":127,"注文・決済 / キャンセル・変更":69,"定期便 / 解約":69,"返品・交換 / 返品・交換":57,"商品のお問い合わせ / カフェイン":42,"商品のお問い合わせ / 在庫・再入荷":40,"注文・決済 / クーポン・ポイント":39,"商品品質 / 味・香り":38,"商品のお問い合わせ / ギフト・のし":37,"商品のお問い合わせ / 保存方法・淹れ方":36,"ご意見・ご要望 / ご要望":34,"定期便 / スキップ・周期変更":33,"配送・お届け / お届け日時の変更":28,"商品のお問い合わせ / アレルギー・原材料":27},"inferred_samples":[{"inquiry_id":"INQ20240101-004","received_at":"2024-01-01 22:35:16","channel":"Webフォーム","subject":"販売終了でしょうか","inferred_category":"商品のお問い合わせ","inferred_subcategory":"在庫・再入荷","confidence":0.978,"nearest_cosine_sim":0.9058,"nearest_labeled_id":"INQ20251019-004"},{"inquiry_id":"INQ20240109-004","received_at":"2024-01-09 16:16:46","channel":"電話","subject":"香りが弱い","inferred_category":"商品品質","inferred_subcategory":"味・香り","confidence":0.9636,"nearest_cosine_sim":0.7992,"nearest_labeled_id":"INQ20251221-015"},{"inquiry_id":"INQ20240111-004","received_at":"2024-01-11 13:15:29","channel":"メール","subject":"交換をお願いします","inferred_category":"返品・交換","inferred_subcategory":"返品・交換","confidence":0.9802,"nearest_cosine_sim":0.7647,"nearest_labeled_id":"INQ20240302-001"},{"inquiry_id":"INQ20240115-005","received_at":"2024-01-15 20:42:20","channel":"メール","subject":"業務提携のご案内","inferred_category":"その他","inferred_subcategory":"営業メール・スパム","confidence":0.9754,"nearest_cosine_sim":0.9487,"nearest_labeled_id":"INQ20250302-001"},{"inquiry_id":"INQ20240116-003","received_at":"2024-01-16 16:09:02","channel":"電話","subject":"注文した商品が届きません","inferred_category":"配送・お届け","inferred_subcategory":"配送遅延","confidence":0.9787,"nearest_cosine_sim":0.769,"nearest_labeled_id":"INQ20241018-001"},{"inquiry_id":"INQ20240117-004","received_at":"2024-01-17 10:39:39","channel":"Webフォーム","subject":"お届け予定日を過ぎています","inferred_category":"配送・お届け","inferred_subcategory":"配送遅延","confidence":0.9717,"nearest_cosine_sim":0.8628,"nearest_labeled_id":"INQ20240116-002"},{"inquiry_id":"INQ20240117-007","received_at":"2024-01-17 13:08:42","channel":"電話","subject":"発送はいつになりますか","inferred_category":"配送・お届け","inferred_subcategory":"配送遅延","confidence":0.9729,"nearest_cosine_sim":0.9103,"nearest_labeled_id":"INQ20251125-013"},{"inquiry_id":"INQ20240118-003","received_at":"2024-01-18 10:03:52","channel":"電話","subject":"おすすめの淹れ方","inferred_category":"商品のお問い合わせ","inferred_subcategory":"保存方法・淹れ方","confidence":0.9772,"nearest_cosine_sim":0.8028,"nearest_labeled_id":"INQ20250811-006"},{"inquiry_id":"INQ20240129-002","received_at":"2024-01-29 11:46:48","channel":"Webフォーム","subject":"ギフトの配送について","inferred_category":"商品のお問い合わせ","inferred_subcategory":"ギフト・のし","confidence":0.9633,"nearest_cosine_sim":0.7894,"nearest_labeled_id":"INQ20260806-011"},{"inquiry_id":"INQ20240206-004","received_at":"2024-02-06 10:48:08","channel":"電話","subject":"とても美味しかったです","inferred_category":"ご意見・ご要望","inferred_subcategory":"お褒め","confidence":0.9758,"nearest_cosine_sim":0.7598,"nearest_labeled_id":"INQ20260828-005"},{"inquiry_id":"INQ20240213-001","received_at":"2024-02-13 04:15:40","channel":"SNS","subject":"SNS 投稿","inferred_category":"返品・交換","inferred_subcategory":"返品・交換","confidence":0.9585,"nearest_cosine_sim":0.9761,"nearest_labeled_id":"INQ20250307-002"},{"inquiry_id":"INQ20240216-001","received_at":"2024-02-16 07:30:25","channel":"メール","subject":"ログインできません","inferred_category":"アプリ・会員","inferred_subcategory":"ログイン・パスワード","confidence":0.9724,"nearest_cosine_sim":0.932,"nearest_labeled_id":"INQ20250819-008"},{"inquiry_id":"INQ20240221-004","received_at":"2024-02-21 19:00:22","channel":"メール","subject":"退会したい","inferred_category":"アプリ・会員","inferred_subcategory":"退会","confidence":0.9731,"nearest_cosine_sim":1.0,"nearest_labeled_id":"INQ20260517-010"},{"inquiry_id":"INQ20240223-006","received_at":"2024-02-23 16:34:37","channel":"メール","subject":"香りが弱い","inferred_category":"商品品質","inferred_subcategory":"味・香り","confidence":0.9785,"nearest_cosine_sim":0.7589,"nearest_labeled_id":"INQ20260111-005"},{"inquiry_id":"INQ20240321-008","received_at":"2024-03-21 12:14:56","channel":"電話","subject":"香りが弱い","inferred_category":"商品品質","inferred_subcategory":"味・香り","confidence":0.9625,"nearest_cosine_sim":0.7895,"nearest_labeled_id":"INQ20260216-004"},{"inquiry_id":"INQ20240403-005","received_at":"2024-04-03 20:24:08","channel":"メール","subject":"メールアドレスの変更","inferred_category":"アプリ・会員","inferred_subcategory":"会員情報変更","confidence":0.9748,"nearest_cosine_sim":1.0,"nearest_labeled_id":"INQ20240920-005"},{"inquiry_id":"INQ20240421-005","received_at":"2024-04-21 15:53:46","channel":"電話","subject":"オフィスコーヒーサービスについて","inferred_category":"法人・大口","inferred_subcategory":"法人・大口","confidence":0.9742,"nearest_cosine_sim":0.9545,"nearest_labeled_id":"INQ20240309-005"},{"inquiry_id":"INQ20240615-004","received_at":"2024-06-15 15:06:37","channel":"メール","subject":"オフィスコーヒーサービスについて","inferred_category":"法人・大口","inferred_subcategory":"法人・大口","confidence":0.971,"nearest_cosine_sim":0.9372,"nearest_labeled_id":"INQ20250610-005"},{"inquiry_id":"INQ20240623-006","received_at":"2024-06-23 16:28:16","channel":"電話","subject":"法人での大量注文について","inferred_category":"法人・大口","inferred_subcategory":"法人・大口","confidence":0.9767,"nearest_cosine_sim":0.8486,"nearest_labeled_id":"INQ20250623-003"}],"entity_extraction":{"lot_no_column_already_filled":155,"lot_regex_matched_in_body_total":257,"lot_newly_rescued_when_col_empty":112,"lot_total_linked_after_pipeline":267,"lot_master_match_breakdown":{"exact_canonical":212,"prefix_product_disambiguated":37,"prefix_ambiguous_first":8},"lot_master_match_rate_pct":100.0,"rst02_recall_lots_linked_in_cs":102,"lot_newly_extracted_examples":[{"inquiry_id":"INQ20240130-003","raw_mention":"L240124-R1-05","normalized_lot_id":"L240124-R1-05","match_type":"exact_canonical","in_master":true,"hold_status":"出荷可","subject":"酸味が強い"},{"inquiry_id":"INQ20240405-004","raw_mention":"240313-O","normalized_lot_id":"L240313-O-03","match_type":"prefix_product_disambiguated","in_master":true,"hold_status":"出荷可","subject":"髪の毛のようなものが"},{"inquiry_id":"INQ20240407-002","raw_mention":"l240311-d-03","normalized_lot_id":"L240311-D-03","match_type":"exact_canonical","in_master":true,"hold_status":"出荷可","subject":"香りが弱い"},{"inquiry_id":"INQ20240513-001","raw_mention":"L240307-R2-03","normalized_lot_id":"L240307-R2-03","match_type":"exact_canonical","in_master":true,"hold_status":"出荷可","subject":"酸味が強い"},{"inquiry_id":"INQ20240519-007","raw_mention":"L240419-R1-02","normalized_lot_id":"L240419-R1-02","match_type":"exact_canonical","in_master":true,"hold_status":"出荷可","subject":"袋のチャックが閉まらない"},{"inquiry_id":"INQ20240520-012","raw_mention":"240409-R1","normalized_lot_id":"L240409-R1-02","match_type":"prefix_product_disambiguated","in_master":true,"hold_status":"出荷可","subject":"ドリップバッグのフックが外れる"},{"inquiry_id":"INQ20240608-002","raw_mention":"L240514R204","normalized_lot_id":"L240514-R2-04","match_type":"exact_canonical","in_master":true,"hold_status":"出荷可","subject":"袋のチャックが閉まらない"},{"inquiry_id":"INQ20240730-004","raw_mention":"L240612-R2-03","normalized_lot_id":"L240612-R2-03","match_type":"exact_canonical","in_master":true,"hold_status":"出荷可","subject":"香りが弱い"},{"inquiry_id":"INQ20240807-002","raw_mention":"l240625-r1-02","normalized_lot_id":"L240625-R1-02","match_type":"exact_canonical","in_master":true,"hold_status":"出荷可","subject":"酸味が強い"},{"inquiry_id":"INQ20240830-006","raw_mention":"240628-R1","normalized_lot_id":"L240628-R1-02","match_type":"prefix_product_disambiguated","in_master":true,"hold_status":"出荷可","subject":"酸味が強い"},{"inquiry_id":"INQ20241021-010","raw_mention":"L240911-R1-02","normalized_lot_id":"L240911-R1-02","match_type":"exact_canonical","in_master":true,"hold_status":"出荷可","subject":"香りが弱い"},{"inquiry_id":"INQ20241022-001","raw_mention":"241018-R2","normalized_lot_id":"L241018-R2-03","match_type":"prefix_product_disambiguated","in_master":true,"hold_status":"出荷可","subject":"酸味が強い"}],"order_id_column_filled":3952,"order_id_regex_in_body":1872,"app_version_os_extracted_docs":925,"app_version_os_breakdown":{"iOS 5.3.2":506,"Android 5.3.2":82,"iOS 5.3.0":64,"Android 5.3.0":63,"iOS 5.5.0":62,"Android 5.5.0":49,"Android 5.4.1":46,"iOS 5.4.1":45,"Android 5.4.0":8}},"b2b_hot_leads":{"total_cs_b2b_inquiries":137,"linked_to_leads_csv_count":103,"unlinked_pre_crm_buried_count":34,"unlinked_rescued_from_unclassified":7,"unlinked_had_fullwidth_numbers":1,"unlinked_with_customer_id":21,"unlinked_gross_pipeline_jpy":17564000,"unlinked_expected_recovery_jpy":5400720,"crm_stalled_unconverted_cs_leads_count":49,"crm_stalled_gross_pipeline_jpy":21145000,"crm_stalled_expected_recovery_jpy":4666124,"historical_cs_won_deals_count":6,"historical_cs_won_avg_amount_jpy":713533,"all_b2b_orders_avg_amount_jpy":760034,"unlinked_leads_sample":[{"inquiry_id":"INQ20240104-001","received_at":"2024-01-04 08:18:58","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":false,"channel":"メール","customer_id":null,"member_rank":null,"inquiry_subtype":"法人記念品・大口注文","scale_extracted":"30個","estimated_deal_jpy":120000,"expected_recovery_jpy":54000,"subject":"法人での大量注文について","excerpt":"法人での大量注文について 突然のご連絡失礼いたします。  会社の記念品としてドリップバッグ 5袋を30個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。"},{"inquiry_id":"INQ20240112-004","received_at":"2024-01-12 10:44:27","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":false,"channel":"Webフォーム","customer_id":"C006480","member_rank":"レギュラー","inquiry_subtype":"オフィスコーヒー導入相談","scale_extracted":"30名","estimated_deal_jpy":818000,"expected_recovery_jpy":229040,"subject":"オフィスコーヒーサービスについて","excerpt":"オフィスコーヒーサービスについて 【お問い合わせ種別】法人のお客様 【ご注文番号】 【お問い合わせ内容】 オフィスにコーヒーマシンを導入したいと考えています。社員30名ほどの会社ですが、料金プランを教えてください。"},{"inquiry_id":"INQ20240201-004","received_at":"2024-02-01 21:07:02","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":false,"channel":"メール","customer_id":"C010222","member_rank":"プラチナ","inquiry_subtype":"オフィスコーヒー導入相談","scale_extracted":"30名","estimated_deal_jpy":818000,"expected_recovery_jpy":229040,"subject":"オフィスコーヒーサービスについて","excerpt":"オフィスコーヒーサービスについて いつも利用させていただいております。  オフィスにコーヒーマシンを導入したいと考えています。社員30名ほどの会社ですが、料金プランを教えてください。  よろしくお願いします。  会員番号"},{"inquiry_id":"INQ20240208-006","received_at":"2024-02-08 23:27:40","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":false,"channel":"メール","customer_id":null,"member_rank":null,"inquiry_subtype":"法人記念品・大口注文","scale_extracted":"30個","estimated_deal_jpy":120000,"expected_recovery_jpy":54000,"subject":"法人での大量注文について","excerpt":"法人での大量注文について いつも美味しいコーヒーをありがとうございます。  会社の記念品として飲み比べのドリップバッグを30個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。  早めのご回答をお願いし"},{"inquiry_id":"INQ20240212-002","received_at":"2024-02-12 12:33:07","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":false,"channel":"Webフォーム","customer_id":"C011844","member_rank":"レギュラー","inquiry_subtype":"法人記念品・大口注文","scale_extracted":"30個","estimated_deal_jpy":120000,"expected_recovery_jpy":54000,"subject":"法人での大量注文について","excerpt":"法人での大量注文について 【お問い合わせ種別】法人のお客様 【ご注文番号】 【お問い合わせ内容】 会社の記念品としてドリップパック10個入りを30個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。"},{"inquiry_id":"INQ20240218-004","received_at":"2024-02-18 12:24:45","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":false,"channel":"メール","customer_id":null,"member_rank":null,"inquiry_subtype":"オフィスコーヒー導入相談","scale_extracted":"30名","estimated_deal_jpy":818000,"expected_recovery_jpy":229040,"subject":"オフィスコーヒーサービスについて","excerpt":"オフィスコーヒーサービスについて こんにちは。  オフィスにコーヒーマシンを導入したいと考えています。社員30名ほどの会社ですが、料金プランを教えてください。  ご対応よろしくお願いいたします。"},{"inquiry_id":"INQ20240222-005","received_at":"2024-02-22 15:04:40","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":false,"channel":"電話","customer_id":null,"member_rank":null,"inquiry_subtype":"法人記念品・大口注文","scale_extracted":"40個","estimated_deal_jpy":140000,"expected_recovery_jpy":63000,"subject":"法人での大量注文について","excerpt":"法人での大量注文について 【入電 15:04】 お客様より、記念品としてホワイトデーギフトを40個。法人割引・請求書払いの可否とのこと。 → 担当部署へ確認し、折り返し連絡。"},{"inquiry_id":"INQ20240224-006","received_at":"2024-02-24 21:15:52","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":false,"channel":"Webフォーム","customer_id":"C012781","member_rank":"レギュラー","inquiry_subtype":"法人記念品・大口注文","scale_extracted":"80個","estimated_deal_jpy":280000,"expected_recovery_jpy":126000,"subject":"法人での大量注文について","excerpt":"法人での大量注文について 【お問い合わせ種別】法人のお客様 【ご注文番号】 【お問い合わせ内容】 会社の記念品としてバウムクーヘンを80個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。"},{"inquiry_id":"INQ20240227-002","received_at":"2024-02-27 13:02:20","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":false,"channel":"電話","customer_id":null,"member_rank":null,"inquiry_subtype":"法人記念品・大口注文","scale_extracted":"50個","estimated_deal_jpy":175000,"expected_recovery_jpy":78750,"subject":"法人での大量注文について","excerpt":"法人での大量注文について 【入電 13:02】 お客様より、記念品としてドリップパックを50個。法人割引・請求書払いの可否とのこと。 → 回答済み。"},{"inquiry_id":"INQ20240229-001","received_at":"2024-02-29 07:22:53","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":false,"channel":"Webフォーム","customer_id":"C010767","member_rank":"レギュラー","inquiry_subtype":"法人記念品・大口注文","scale_extracted":"60個","estimated_deal_jpy":210000,"expected_recovery_jpy":94500,"subject":"法人での大量注文について","excerpt":"法人での大量注文について 【お問い合わせ種別】法人のお客様 【ご注文番号】 【お問い合わせ内容】 会社の記念品としてバームクーヘンを60個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。"},{"inquiry_id":"INQ20240308-006","received_at":"2024-03-08 16:36:42","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":true,"channel":"電話","customer_id":"C009624","member_rank":"ゴールド","inquiry_subtype":"オフィスコーヒー導入相談","scale_extracted":"30名","estimated_deal_jpy":818000,"expected_recovery_jpy":229040,"subject":"オフィスコーヒーサービスについて","excerpt":"オフィスコーヒーサービスについて 【入電 16:36】 お客様より、オフィスコーヒー導入の相談(社員30名)とのこと。 → 回答済み。"},{"inquiry_id":"INQ20240308-007","received_at":"2024-03-08 19:17:36","original_category":"法人・大口","inferred_category":null,"was_unclassified":false,"had_fullwidth_digits":false,"channel":"Webフォーム","customer_id":null,"member_rank":null,"inquiry_subtype":"法人記念品・大口注文","scale_extracted":"70個","estimated_deal_jpy":245000,"expected_recovery_jpy":110250,"subject":"法人での大量注文について","excerpt":"法人での大量注文について 【お問い合わせ種別】法人のお客様 【ご注文番号】 【お問い合わせ内容】 会社の記念品としてドリップバッグ(10袋)を70個ほど注文したいと考えています。法人割引や請求書払いは可能でしょうか。"}],"stalled_crm_leads_sample":[{"lead_id":"LD2607-09148","inquiry_id":"INQ20260711-015","created_at":"2026-07-12 04:33:34","company_name":"有限会社東雲デザイン","employee_band":"50-99名","status":"育成中","lead_score":94,"was_unclassified_in_cs":false,"inquiry_subtype":"法人記念品・大口注文","estimated_deal_jpy":175000,"expected_recovery_jpy":65800},{"lead_id":"LD2512-05769","inquiry_id":"INQ20251208-009","created_at":"2025-12-10 11:26:12","company_name":"ルピナスソフトウェア","employee_band":"1000名以上","status":"育成中","lead_score":81,"was_unclassified_in_cs":false,"inquiry_subtype":"法人記念品・大口注文","estimated_deal_jpy":245000,"expected_recovery_jpy":79380},{"lead_id":"LD2512-05885","inquiry_id":"INQ20251220-016","created_at":"2025-12-21 11:43:15","company_name":"（株）椿精機","employee_band":"300-999名","status":"育成中","lead_score":78,"was_unclassified_in_cs":false,"inquiry_subtype":"法人記念品・大口注文","estimated_deal_jpy":245000,"expected_recovery_jpy":76440},{"lead_id":"LD2610-10455","inquiry_id":"INQ20261021-002","created_at":"2026-10-21 08:07:32","company_name":"アカツキ保険サービス株式会社","employee_band":"10-49名","status":"対応中","lead_score":78,"was_unclassified_in_cs":false,"inquiry_subtype":"オフィスコーヒー導入相談","estimated_deal_jpy":818000,"expected_recovery_jpy":255216},{"lead_id":"LD2412-00584","inquiry_id":"INQ20241218-004","created_at":"2024-12-19 20:54:04","company_name":"社会福祉法人菖蒲保育園","employee_band":"50-99名","status":"育成中","lead_score":75,"was_unclassified_in_cs":false,"inquiry_subtype":"法人記念品・大口注文","estimated_deal_jpy":120000,"expected_recovery_jpy":36000},{"lead_id":"LD2512-05971","inquiry_id":"INQ20251228-003","created_at":"2025-12-30 01:49:51","company_name":"弁護士法人菖蒲法律事務所","employee_band":"10-49名","status":"育成中","lead_score":74,"was_unclassified_in_cs":false,"inquiry_subtype":"法人記念品・大口注文","estimated_deal_jpy":140000,"expected_recovery_jpy":41440},{"lead_id":"LD2506-02992","inquiry_id":"INQ20250608-002","created_at":"2025-06-09 05:51:14","company_name":"税理士法人カスミ会計事務所","employee_band":"10-49名","status":"育成中","lead_score":73,"was_unclassified_in_cs":false,"inquiry_subtype":"オフィスコーヒー導入相談","estimated_deal_jpy":818000,"expected_recovery_jpy":238856},{"lead_id":"LD2506-03009","inquiry_id":"INQ20250610-005","created_at":"2025-06-10 22:33:17","company_name":"花園出版 株式会社","employee_band":"10-49名","status":"育成中","lead_score":71,"was_unclassified_in_cs":false,"inquiry_subtype":"オフィスコーヒー導入相談","estimated_deal_jpy":818000,"expected_recovery_jpy":232312},{"lead_id":"LD2610-10392","inquiry_id":"INQ20261015-005","created_at":"2026-10-15 16:10:20","company_name":"株式会社ツグミ電機","employee_band":"10-49名","status":"育成中","lead_score":71,"was_unclassified_in_cs":true,"inquiry_subtype":"法人記念品・大口注文","estimated_deal_jpy":140000,"expected_recovery_jpy":39760},{"lead_id":"LD2502-01435","inquiry_id":"INQ20250227-004","created_at":"2025-02-27 23:33:14","company_name":"株式会社 ナギサ保険サービス","employee_band":"50-99名","status":"MQL","lead_score":70,"was_unclassified_in_cs":false,"inquiry_subtype":"オフィスコーヒー導入相談","estimated_deal_jpy":818000,"expected_recovery_jpy":229040}]}},"pillar2_iot_quality_logistics":{"sensor_data_hygiene":{"raw_rows":2118080,"duplicate_rows_removed":160,"clean_unique_rows":2117920,"status_breakdown":{"STOP":1262297,"IDLE":66652,"RUN":784285,"MAINT":1440,"FAULT":3246},"run_outlier_values_removed":20,"run_missing_cells_skipped":80},"drift_detections":{"GRD_01_vibration":{"equipment_id":"GRD-01","equipment_name":"業務用グラインダー","metric":"軸受振動 vibration_mm_s (mm/s)","fault_date":"2026-06-18","baseline_period":"2026-05-01..2026-05-31","baseline_mean":1.75,"baseline_std":0.0109,"first_z25_date":"2026-06-03","first_z25_value":1.848,"first_z25_score":9.01,"lead_time_days_z25":15,"static_alarm_threshold":4.5,"static_alarm_first_date":"2026-06-12","lead_time_days_static_alarm":6,"peak_value_before_fault":8.426,"peak_z_score":613.83,"daily_series":[{"date":"2026-05-01","value":1.773,"z_score":2.1},{"date":"2026-05-07","value":1.761,"z_score":1.08},{"date":"2026-05-08","value":1.751,"z_score":0.08},{"date":"2026-05-11","value":1.738,"z_score":-1.1},{"date":"2026-05-12","value":1.748,"z_score":-0.2},{"date":"2026-05-13","value":1.74,"z_score":-0.91},{"date":"2026-05-14","value":1.74,"z_score":-0.92},{"date":"2026-05-15","value":1.761,"z_score":1.02},{"date":"2026-05-18","value":1.745,"z_score":-0.48},{"date":"2026-05-19","value":1.745,"z_score":-0.4},{"date":"2026-05-20","value":1.761,"z_score":0.99},{"date":"2026-05-21","value":1.75,"z_score":-0.01},{"date":"2026-05-22","value":1.743,"z_score":-0.63},{"date":"2026-05-25","value":1.752,"z_score":0.18},{"date":"2026-05-26","value":1.753,"z_score":0.35},{"date":"2026-05-27","value":1.726,"z_score":-2.18},{"date":"2026-05-28","value":1.759,"z_score":0.86},{"date":"2026-05-29","value":1.752,"z_score":0.17},{"date":"2026-06-01","value":1.756,"z_score":0.54},{"date":"2026-06-02","value":1.769,"z_score":1.79},{"date":"2026-06-03","value":1.848,"z_score":9.01},{"date":"2026-06-04","value":1.935,"z_score":17.03},{"date":"2026-06-05","value":2.059,"z_score":28.43},{"date":"2026-06-08","value":2.725,"z_score":89.64},{"date":"2026-06-09","value":3.068,"z_score":121.18},{"date":"2026-06-10","value":3.41,"z_score":152.68},{"date":"2026-06-11","value":3.947,"z_score":202.07},{"date":"2026-06-12","value":4.58,"z_score":260.23},{"date":"2026-06-15","value":6.322,"z_score":420.39},{"date":"2026-06-16","value":7.042,"z_score":486.57},{"date":"2026-06-17","value":7.765,"z_score":553.09},{"date":"2026-06-18","value":8.426,"z_score":613.83},{"date":"2026-06-19","value":1.549,"z_score":-18.49},{"date":"2026-06-20","value":1.551,"z_score":-18.28},{"date":"2026-06-22","value":1.55,"z_score":-18.39},{"date":"2026-06-23","value":1.551,"z_score":-18.25},{"date":"2026-06-24","value":1.561,"z_score":-17.39},{"date":"2026-06-25","value":1.543,"z_score":-19.0},{"date":"2026-06-26","value":1.547,"z_score":-18.64},{"date":"2026-06-29","value":1.56,"z_score":-17.48},{"date":"2026-06-30","value":1.547,"z_score":-18.6},{"date":"2026-07-01","value":1.548,"z_score":-18.53},{"date":"2026-07-02","value":1.548,"z_score":-18.55},{"date":"2026-07-03","value":1.56,"z_score":-17.41},{"date":"2026-07-06","value":1.557,"z_score":-17.69},{"date":"2026-07-07","value":1.551,"z_score":-18.29},{"date":"2026-07-08","value":1.557,"z_score":-17.76},{"date":"2026-07-09","value":1.548,"z_score":-18.56},{"date":"2026-07-10","value":1.544,"z_score":-18.89},{"date":"2026-07-13","value":1.544,"z_score":-18.94},{"date":"2026-07-14","value":1.536,"z_score":-19.69},{"date":"2026-07-15","value":1.548,"z_score":-18.59},{"date":"2026-07-16","value":1.549,"z_score":-18.43},{"date":"2026-07-17","value":1.556,"z_score":-17.86},{"date":"2026-07-20","value":1.54,"z_score":-19.27},{"date":"2026-07-21","value":1.53,"z_score":-20.16},{"date":"2026-07-22","value":1.544,"z_score":-18.93},{"date":"2026-07-23","value":1.546,"z_score":-18.76},{"date":"2026-07-24","value":1.544,"z_score":-18.89},{"date":"2026-07-27","value":1.544,"z_score":-18.93},{"date":"2026-07-28","value":1.55,"z_score":-18.38},{"date":"2026-07-29","value":1.539,"z_score":-19.38},{"date":"2026-07-30","value":1.551,"z_score":-18.3},{"date":"2026-07-31","value":1.544,"z_score":-18.91},{"date":"2026-08-03","value":1.543,"z_score":-18.99},{"date":"2026-08-04","value":1.543,"z_score":-18.99},{"date":"2026-08-05","value":1.554,"z_score":-18.01},{"date":"2026-08-06","value":1.546,"z_score":-18.78},{"date":"2026-08-07","value":1.54,"z_score":-19.31},{"date":"2026-08-10","value":1.541,"z_score":-19.16},{"date":"2026-08-11","value":1.551,"z_score":-18.27},{"date":"2026-08-12","value":1.551,"z_score":-18.29},{"date":"2026-08-17","value":1.538,"z_score":-19.47},{"date":"2026-08-18","value":1.544,"z_score":-18.9},{"date":"2026-08-19","value":1.561,"z_score":-17.37},{"date":"2026-08-20","value":1.56,"z_score":-17.45},{"date":"2026-08-21","value":1.545,"z_score":-18.84},{"date":"2026-08-24","value":1.548,"z_score":-18.51},{"date":"2026-08-25","value":1.548,"z_score":-18.52},{"date":"2026-08-26","value":1.552,"z_score":-18.2},{"date":"2026-08-27","value":1.541,"z_score":-19.22},{"date":"2026-08-28","value":1.546,"z_score":-18.69},{"date":"2026-08-31","value":1.57,"z_score":-16.49},{"date":"2026-09-01","value":1.554,"z_score":-18.03},{"date":"2026-09-02","value":1.554,"z_score":-17.96},{"date":"2026-09-03","value":1.563,"z_score":-17.13},{"date":"2026-09-04","value":1.543,"z_score":-19.0},{"date":"2026-09-07","value":1.548,"z_score":-18.53},{"date":"2026-09-08","value":1.551,"z_score":-18.31},{"date":"2026-09-09","value":1.548,"z_score":-18.5},{"date":"2026-09-10","value":1.545,"z_score":-18.85},{"date":"2026-09-11","value":1.557,"z_score":-17.76},{"date":"2026-09-14","value":1.543,"z_score":-19.0},{"date":"2026-09-15","value":1.557,"z_score":-17.77},{"date":"2026-09-16","value":1.544,"z_score":-18.91},{"date":"2026-09-17","value":1.536,"z_score":-19.66},{"date":"2026-09-18","value":1.561,"z_score":-17.38},{"date":"2026-09-24","value":1.554,"z_score":-18.01},{"date":"2026-09-25","value":1.548,"z_score":-18.59},{"date":"2026-09-28","value":1.552,"z_score":-18.14},{"date":"2026-09-29","value":1.561,"z_score":-17.39},{"date":"2026-09-30","value":1.536,"z_score":-19.67},{"date":"2026-10-01","value":1.556,"z_score":-17.84},{"date":"2026-10-02","value":1.554,"z_score":-17.98},{"date":"2026-10-03","value":1.548,"z_score":-18.58},{"date":"2026-10-05","value":1.548,"z_score":-18.56},{"date":"2026-10-06","value":1.552,"z_score":-18.16},{"date":"2026-10-07","value":1.557,"z_score":-17.72},{"date":"2026-10-08","value":1.528,"z_score":-20.42},{"date":"2026-10-09","value":1.568,"z_score":-16.74},{"date":"2026-10-10","value":1.561,"z_score":-17.31},{"date":"2026-10-12","value":1.557,"z_score":-17.75},{"date":"2026-10-13","value":1.56,"z_score":-17.46},{"date":"2026-10-14","value":1.544,"z_score":-18.9},{"date":"2026-10-15","value":1.548,"z_score":-18.54},{"date":"2026-10-16","value":1.546,"z_score":-18.76},{"date":"2026-10-17","value":1.54,"z_score":-19.28},{"date":"2026-10-19","value":1.54,"z_score":-19.24},{"date":"2026-10-20","value":1.551,"z_score":-18.23},{"date":"2026-10-21","value":1.554,"z_score":-18.03},{"date":"2026-10-22","value":1.544,"z_score":-18.89},{"date":"2026-10-23","value":1.544,"z_score":-18.89},{"date":"2026-10-24","value":1.555,"z_score":-17.87},{"date":"2026-10-26","value":1.549,"z_score":-18.41},{"date":"2026-10-27","value":1.567,"z_score":-16.77},{"date":"2026-10-28","value":1.549,"z_score":-18.42},{"date":"2026-10-29","value":1.549,"z_score":-18.48},{"date":"2026-10-30","value":1.548,"z_score":-18.59},{"date":"2026-10-31","value":1.553,"z_score":-18.04}]},"RST_02_exhaust_temp":{"equipment_id":"RST-02","equipment_name":"焙煎機 2号機","metric":"排気温度 temperature_c (℃)","fault_date":"2026-07-21","baseline_period":"2026-05-01..2026-06-25","baseline_mean":219.01,"baseline_std":0.0335,"first_z25_date":"2026-07-08","first_z25_value":223.151,"first_z25_score":123.56,"lead_time_days_z25":13,"static_alarm_threshold":245.0,"static_alarm_first_date":null,"lead_time_days_static_alarm":null,"peak_value_before_fault":231.058,"peak_z_score":359.46,"daily_series":[{"date":"2026-05-01","value":219.033,"z_score":0.7},{"date":"2026-05-07","value":218.995,"z_score":-0.45},{"date":"2026-05-08","value":218.999,"z_score":-0.33},{"date":"2026-05-11","value":218.991,"z_score":-0.56},{"date":"2026-05-12","value":219.07,"z_score":1.79},{"date":"2026-05-13","value":218.937,"z_score":-2.18},{"date":"2026-05-14","value":219.034,"z_score":0.73},{"date":"2026-05-15","value":218.962,"z_score":-1.44},{"date":"2026-05-18","value":219.028,"z_score":0.54},{"date":"2026-05-19","value":219.018,"z_score":0.25},{"date":"2026-05-20","value":219.026,"z_score":0.49},{"date":"2026-05-21","value":219.0,"z_score":-0.28},{"date":"2026-05-22","value":219.012,"z_score":0.07},{"date":"2026-05-25","value":218.963,"z_score":-1.4},{"date":"2026-05-26","value":218.999,"z_score":-0.33},{"date":"2026-05-27","value":218.994,"z_score":-0.46},{"date":"2026-05-28","value":218.971,"z_score":-1.14},{"date":"2026-05-29","value":218.986,"z_score":-0.72},{"date":"2026-06-01","value":219.042,"z_score":0.97},{"date":"2026-06-02","value":218.978,"z_score":-0.96},{"date":"2026-06-03","value":219.026,"z_score":0.49},{"date":"2026-06-04","value":218.982,"z_score":-0.82},{"date":"2026-06-05","value":219.06,"z_score":1.49},{"date":"2026-06-08","value":218.95,"z_score":-1.8},{"date":"2026-06-09","value":219.062,"z_score":1.56},{"date":"2026-06-10","value":219.021,"z_score":0.34},{"date":"2026-06-11","value":218.974,"z_score":-1.08},{"date":"2026-06-12","value":219.016,"z_score":0.18},{"date":"2026-06-15","value":219.024,"z_score":0.42},{"date":"2026-06-16","value":218.974,"z_score":-1.07},{"date":"2026-06-17","value":219.022,"z_score":0.37},{"date":"2026-06-18","value":219.012,"z_score":0.08},{"date":"2026-06-19","value":219.059,"z_score":1.47},{"date":"2026-06-22","value":219.071,"z_score":1.82},{"date":"2026-06-23","value":219.021,"z_score":0.33},{"date":"2026-06-24","value":219.019,"z_score":0.26},{"date":"2026-06-25","value":219.033,"z_score":0.69},{"date":"2026-06-26","value":219.002,"z_score":-0.22},{"date":"2026-06-29","value":218.999,"z_score":-0.34},{"date":"2026-06-30","value":218.986,"z_score":-0.7},{"date":"2026-07-01","value":219.026,"z_score":0.49},{"date":"2026-07-02","value":219.003,"z_score":-0.21},{"date":"2026-07-03","value":219.068,"z_score":1.73},{"date":"2026-07-06","value":219.017,"z_score":0.22},{"date":"2026-07-07","value":218.982,"z_score":-0.84},{"date":"2026-07-08","value":223.151,"z_score":123.56},{"date":"2026-07-09","value":223.872,"z_score":145.06},{"date":"2026-07-10","value":224.499,"z_score":163.79},{"date":"2026-07-13","value":226.576,"z_score":225.75},{"date":"2026-07-14","value":227.12,"z_score":241.97},{"date":"2026-07-15","value":227.76,"z_score":261.07},{"date":"2026-07-16","value":228.451,"z_score":281.69},{"date":"2026-07-17","value":228.937,"z_score":296.2},{"date":"2026-07-20","value":231.058,"z_score":359.46},{"date":"2026-07-21","value":228.308,"z_score":277.41},{"date":"2026-07-22","value":219.013,"z_score":0.08},{"date":"2026-07-23","value":219.051,"z_score":1.23},{"date":"2026-07-24","value":219.02,"z_score":0.29},{"date":"2026-07-27","value":219.026,"z_score":0.48},{"date":"2026-07-28","value":219.047,"z_score":1.11},{"date":"2026-07-29","value":219.018,"z_score":0.24},{"date":"2026-07-30","value":219.002,"z_score":-0.22},{"date":"2026-07-31","value":219.062,"z_score":1.56},{"date":"2026-08-03","value":218.972,"z_score":-1.13},{"date":"2026-08-04","value":219.012,"z_score":0.05},{"date":"2026-08-05","value":219.008,"z_score":-0.06},{"date":"2026-08-06","value":219.039,"z_score":0.86},{"date":"2026-08-07","value":219.001,"z_score":-0.27},{"date":"2026-08-10","value":218.933,"z_score":-2.28},{"date":"2026-08-11","value":219.01,"z_score":-0.0},{"date":"2026-08-12","value":218.988,"z_score":-0.65},{"date":"2026-08-17","value":219.022,"z_score":0.35},{"date":"2026-08-18","value":218.952,"z_score":-1.74},{"date":"2026-08-19","value":219.05,"z_score":1.19},{"date":"2026-08-20","value":218.969,"z_score":-1.21},{"date":"2026-08-21","value":218.983,"z_score":-0.81},{"date":"2026-08-24","value":219.043,"z_score":0.98},{"date":"2026-08-25","value":219.006,"z_score":-0.11},{"date":"2026-08-26","value":219.025,"z_score":0.45},{"date":"2026-08-27","value":218.997,"z_score":-0.37},{"date":"2026-08-28","value":218.988,"z_score":-0.64},{"date":"2026-08-31","value":219.028,"z_score":0.55},{"date":"2026-09-01","value":219.056,"z_score":1.38},{"date":"2026-09-02","value":218.987,"z_score":-0.67},{"date":"2026-09-03","value":219.089,"z_score":2.36},{"date":"2026-09-04","value":218.949,"z_score":-1.83},{"date":"2026-09-07","value":219.019,"z_score":0.26},{"date":"2026-09-08","value":219.009,"z_score":-0.03},{"date":"2026-09-09","value":218.991,"z_score":-0.57},{"date":"2026-09-10","value":219.007,"z_score":-0.08},{"date":"2026-09-11","value":219.092,"z_score":2.45},{"date":"2026-09-14","value":218.986,"z_score":-0.7},{"date":"2026-09-15","value":218.986,"z_score":-0.7},{"date":"2026-09-16","value":219.045,"z_score":1.05},{"date":"2026-09-17","value":218.974,"z_score":-1.08},{"date":"2026-09-18","value":219.073,"z_score":1.87},{"date":"2026-09-24","value":219.072,"z_score":1.86},{"date":"2026-09-25","value":218.995,"z_score":-0.45},{"date":"2026-09-28","value":219.012,"z_score":0.07},{"date":"2026-09-29","value":219.07,"z_score":1.8},{"date":"2026-09-30","value":219.077,"z_score":2.01},{"date":"2026-10-01","value":219.009,"z_score":-0.02},{"date":"2026-10-02","value":219.005,"z_score":-0.13},{"date":"2026-10-03","value":219.106,"z_score":2.87},{"date":"2026-10-05","value":218.969,"z_score":-1.23},{"date":"2026-10-06","value":219.047,"z_score":1.1},{"date":"2026-10-07","value":219.013,"z_score":0.11},{"date":"2026-10-08","value":218.982,"z_score":-0.82},{"date":"2026-10-09","value":218.962,"z_score":-1.44},{"date":"2026-10-10","value":219.119,"z_score":3.26},{"date":"2026-10-12","value":219.013,"z_score":0.08},{"date":"2026-10-13","value":219.032,"z_score":0.67},{"date":"2026-10-14","value":219.04,"z_score":0.89},{"date":"2026-10-15","value":219.009,"z_score":-0.01},{"date":"2026-10-16","value":219.011,"z_score":0.03},{"date":"2026-10-17","value":219.092,"z_score":2.44},{"date":"2026-10-19","value":219.033,"z_score":0.7},{"date":"2026-10-20","value":218.959,"z_score":-1.51},{"date":"2026-10-21","value":219.017,"z_score":0.2},{"date":"2026-10-22","value":219.02,"z_score":0.32},{"date":"2026-10-23","value":219.104,"z_score":2.8},{"date":"2026-10-24","value":219.168,"z_score":4.73},{"date":"2026-10-26","value":219.018,"z_score":0.26},{"date":"2026-10-27","value":219.009,"z_score":-0.01},{"date":"2026-10-28","value":219.051,"z_score":1.22},{"date":"2026-10-29","value":218.997,"z_score":-0.39},{"date":"2026-10-30","value":219.004,"z_score":-0.17},{"date":"2026-10-31","value":219.079,"z_score":2.06}]},"PKG_01_seal_temp_naive":{"equipment_id":"PKG-01","equipment_name":"充填包装機（豆）","metric":"シール温度 全RUN単純平均 (℃)","fault_date":"2026-09-24","baseline_period":"2026-08-01..2026-09-05","baseline_mean":164.378,"baseline_std":0.1423,"first_z25_date":"2026-09-24","first_z25_value":163.471,"first_z25_score":6.37,"lead_time_days_z25":0,"static_alarm_threshold":155.0,"static_alarm_first_date":null,"lead_time_days_static_alarm":null,"peak_value_before_fault":163.471,"peak_z_score":6.37,"daily_series":[{"date":"2026-05-01","value":164.357,"z_score":0.15},{"date":"2026-05-07","value":164.422,"z_score":-0.31},{"date":"2026-05-08","value":164.423,"z_score":-0.32},{"date":"2026-05-11","value":164.427,"z_score":-0.35},{"date":"2026-05-12","value":164.426,"z_score":-0.33},{"date":"2026-05-13","value":164.372,"z_score":0.05},{"date":"2026-05-14","value":164.355,"z_score":0.16},{"date":"2026-05-15","value":164.398,"z_score":-0.14},{"date":"2026-05-18","value":164.4,"z_score":-0.15},{"date":"2026-05-19","value":164.433,"z_score":-0.38},{"date":"2026-05-20","value":164.489,"z_score":-0.78},{"date":"2026-05-21","value":164.444,"z_score":-0.46},{"date":"2026-05-22","value":164.368,"z_score":0.07},{"date":"2026-05-25","value":164.432,"z_score":-0.38},{"date":"2026-05-26","value":164.433,"z_score":-0.38},{"date":"2026-05-27","value":164.416,"z_score":-0.26},{"date":"2026-05-28","value":164.399,"z_score":-0.15},{"date":"2026-05-29","value":164.439,"z_score":-0.43},{"date":"2026-06-01","value":164.424,"z_score":-0.32},{"date":"2026-06-02","value":164.425,"z_score":-0.33},{"date":"2026-06-03","value":164.37,"z_score":0.06},{"date":"2026-06-04","value":164.393,"z_score":-0.11},{"date":"2026-06-05","value":164.425,"z_score":-0.33},{"date":"2026-06-08","value":164.389,"z_score":-0.07},{"date":"2026-06-09","value":164.445,"z_score":-0.47},{"date":"2026-06-10","value":164.438,"z_score":-0.42},{"date":"2026-06-11","value":164.409,"z_score":-0.22},{"date":"2026-06-12","value":164.414,"z_score":-0.25},{"date":"2026-06-15","value":164.43,"z_score":-0.37},{"date":"2026-06-16","value":164.407,"z_score":-0.21},{"date":"2026-06-17","value":164.395,"z_score":-0.12},{"date":"2026-06-18","value":164.452,"z_score":-0.52},{"date":"2026-06-19","value":164.416,"z_score":-0.27},{"date":"2026-06-22","value":164.439,"z_score":-0.43},{"date":"2026-06-23","value":164.455,"z_score":-0.54},{"date":"2026-06-24","value":164.378,"z_score":0.0},{"date":"2026-06-25","value":164.406,"z_score":-0.2},{"date":"2026-06-26","value":164.442,"z_score":-0.45},{"date":"2026-06-29","value":164.4,"z_score":-0.16},{"date":"2026-06-30","value":164.442,"z_score":-0.45},{"date":"2026-07-01","value":164.371,"z_score":0.05},{"date":"2026-07-02","value":164.436,"z_score":-0.41},{"date":"2026-07-03","value":164.422,"z_score":-0.31},{"date":"2026-07-06","value":164.382,"z_score":-0.02},{"date":"2026-07-07","value":164.401,"z_score":-0.16},{"date":"2026-07-08","value":164.465,"z_score":-0.61},{"date":"2026-07-09","value":164.332,"z_score":0.33},{"date":"2026-07-10","value":164.412,"z_score":-0.24},{"date":"2026-07-13","value":164.416,"z_score":-0.27},{"date":"2026-07-14","value":164.42,"z_score":-0.29},{"date":"2026-07-15","value":164.414,"z_score":-0.25},{"date":"2026-07-16","value":164.51,"z_score":-0.93},{"date":"2026-07-17","value":164.435,"z_score":-0.4},{"date":"2026-07-20","value":164.446,"z_score":-0.48},{"date":"2026-07-21","value":164.42,"z_score":-0.29},{"date":"2026-07-22","value":164.517,"z_score":-0.97},{"date":"2026-07-23","value":164.462,"z_score":-0.59},{"date":"2026-07-24","value":164.413,"z_score":-0.24},{"date":"2026-07-27","value":164.431,"z_score":-0.37},{"date":"2026-07-28","value":164.413,"z_score":-0.24},{"date":"2026-07-29","value":164.422,"z_score":-0.31},{"date":"2026-07-30","value":164.399,"z_score":-0.15},{"date":"2026-07-31","value":164.492,"z_score":-0.8},{"date":"2026-08-03","value":164.414,"z_score":-0.25},{"date":"2026-08-04","value":164.425,"z_score":-0.33},{"date":"2026-08-05","value":164.383,"z_score":-0.03},{"date":"2026-08-06","value":164.461,"z_score":-0.58},{"date":"2026-08-07","value":163.759,"z_score":4.35},{"date":"2026-08-10","value":164.393,"z_score":-0.11},{"date":"2026-08-11","value":164.429,"z_score":-0.36},{"date":"2026-08-12","value":164.396,"z_score":-0.12},{"date":"2026-08-17","value":164.41,"z_score":-0.22},{"date":"2026-08-18","value":164.434,"z_score":-0.39},{"date":"2026-08-19","value":164.461,"z_score":-0.59},{"date":"2026-08-20","value":164.404,"z_score":-0.18},{"date":"2026-08-21","value":164.455,"z_score":-0.54},{"date":"2026-08-24","value":164.4,"z_score":-0.16},{"date":"2026-08-25","value":164.448,"z_score":-0.49},{"date":"2026-08-26","value":164.431,"z_score":-0.37},{"date":"2026-08-27","value":164.397,"z_score":-0.13},{"date":"2026-08-28","value":164.431,"z_score":-0.37},{"date":"2026-08-31","value":164.402,"z_score":-0.17},{"date":"2026-09-01","value":164.241,"z_score":0.97},{"date":"2026-09-02","value":164.35,"z_score":0.2},{"date":"2026-09-03","value":164.391,"z_score":-0.09},{"date":"2026-09-04","value":164.384,"z_score":-0.04},{"date":"2026-09-07","value":164.187,"z_score":1.34},{"date":"2026-09-08","value":164.283,"z_score":0.67},{"date":"2026-09-09","value":164.293,"z_score":0.6},{"date":"2026-09-10","value":164.251,"z_score":0.89},{"date":"2026-09-11","value":164.271,"z_score":0.75},{"date":"2026-09-14","value":164.338,"z_score":0.28},{"date":"2026-09-15","value":164.223,"z_score":1.09},{"date":"2026-09-16","value":164.139,"z_score":1.68},{"date":"2026-09-17","value":164.234,"z_score":1.01},{"date":"2026-09-18","value":164.215,"z_score":1.15},{"date":"2026-09-24","value":163.471,"z_score":6.37},{"date":"2026-09-25","value":164.374,"z_score":0.03},{"date":"2026-09-28","value":164.426,"z_score":-0.34},{"date":"2026-09-29","value":164.376,"z_score":0.02},{"date":"2026-09-30","value":164.399,"z_score":-0.14},{"date":"2026-10-01","value":164.423,"z_score":-0.32},{"date":"2026-10-02","value":164.383,"z_score":-0.04},{"date":"2026-10-03","value":164.032,"z_score":2.43},{"date":"2026-10-05","value":164.396,"z_score":-0.13},{"date":"2026-10-06","value":164.437,"z_score":-0.41},{"date":"2026-10-07","value":164.437,"z_score":-0.41},{"date":"2026-10-08","value":164.431,"z_score":-0.37},{"date":"2026-10-09","value":164.435,"z_score":-0.4},{"date":"2026-10-10","value":164.014,"z_score":2.56},{"date":"2026-10-12","value":164.4,"z_score":-0.16},{"date":"2026-10-13","value":164.379,"z_score":-0.01},{"date":"2026-10-14","value":164.415,"z_score":-0.26},{"date":"2026-10-15","value":164.371,"z_score":0.05},{"date":"2026-10-16","value":164.362,"z_score":0.11},{"date":"2026-10-17","value":163.946,"z_score":3.04},{"date":"2026-10-19","value":164.362,"z_score":0.11},{"date":"2026-10-20","value":164.411,"z_score":-0.23},{"date":"2026-10-21","value":164.38,"z_score":-0.01},{"date":"2026-10-22","value":164.413,"z_score":-0.25},{"date":"2026-10-23","value":164.413,"z_score":-0.25},{"date":"2026-10-24","value":164.034,"z_score":2.42},{"date":"2026-10-26","value":164.447,"z_score":-0.49},{"date":"2026-10-27","value":164.388,"z_score":-0.07},{"date":"2026-10-28","value":164.378,"z_score":0.0},{"date":"2026-10-29","value":164.344,"z_score":0.24},{"date":"2026-10-30","value":164.375,"z_score":0.02},{"date":"2026-10-31","value":164.02,"z_score":2.52}]},"PKG_01_seal_temp_steady_state":{"equipment_id":"PKG-01","equipment_name":"充填包装機（豆）","metric":"シール温度 定常稼働(>=140℃)平均 (℃)","fault_date":"2026-09-24","baseline_period":"2026-08-01..2026-08-31","baseline_mean":164.843,"baseline_std":0.0471,"first_z25_date":"2026-09-15","first_z25_value":164.68,"first_z25_score":3.47,"lead_time_days_z25":9,"static_alarm_threshold":155.0,"static_alarm_first_date":null,"lead_time_days_static_alarm":null,"peak_value_before_fault":164.512,"peak_z_score":7.03,"daily_series":[{"date":"2026-05-01","value":164.84,"z_score":0.06},{"date":"2026-05-07","value":164.902,"z_score":-1.25},{"date":"2026-05-08","value":164.894,"z_score":-1.08},{"date":"2026-05-11","value":164.908,"z_score":-1.39},{"date":"2026-05-12","value":164.901,"z_score":-1.24},{"date":"2026-05-13","value":164.805,"z_score":0.81},{"date":"2026-05-14","value":164.837,"z_score":0.13},{"date":"2026-05-15","value":164.89,"z_score":-1.0},{"date":"2026-05-18","value":164.838,"z_score":0.1},{"date":"2026-05-19","value":164.901,"z_score":-1.24},{"date":"2026-05-20","value":164.954,"z_score":-2.36},{"date":"2026-05-21","value":164.929,"z_score":-1.82},{"date":"2026-05-22","value":164.856,"z_score":-0.27},{"date":"2026-05-25","value":164.903,"z_score":-1.27},{"date":"2026-05-26","value":164.895,"z_score":-1.1},{"date":"2026-05-27","value":164.845,"z_score":-0.05},{"date":"2026-05-28","value":164.813,"z_score":0.63},{"date":"2026-05-29","value":164.864,"z_score":-0.45},{"date":"2026-06-01","value":164.892,"z_score":-1.03},{"date":"2026-06-02","value":164.855,"z_score":-0.25},{"date":"2026-06-03","value":164.847,"z_score":-0.09},{"date":"2026-06-04","value":164.869,"z_score":-0.55},{"date":"2026-06-05","value":164.897,"z_score":-1.15},{"date":"2026-06-08","value":164.856,"z_score":-0.28},{"date":"2026-06-09","value":164.887,"z_score":-0.93},{"date":"2026-06-10","value":164.904,"z_score":-1.29},{"date":"2026-06-11","value":164.85,"z_score":-0.14},{"date":"2026-06-12","value":164.847,"z_score":-0.08},{"date":"2026-06-15","value":164.9,"z_score":-1.21},{"date":"2026-06-16","value":164.881,"z_score":-0.8},{"date":"2026-06-17","value":164.836,"z_score":0.16},{"date":"2026-06-18","value":164.87,"z_score":-0.58},{"date":"2026-06-19","value":164.844,"z_score":-0.01},{"date":"2026-06-22","value":164.894,"z_score":-1.08},{"date":"2026-06-23","value":164.887,"z_score":-0.95},{"date":"2026-06-24","value":164.845,"z_score":-0.05},{"date":"2026-06-25","value":164.833,"z_score":0.21},{"date":"2026-06-26","value":164.876,"z_score":-0.71},{"date":"2026-06-29","value":164.858,"z_score":-0.32},{"date":"2026-06-30","value":164.862,"z_score":-0.4},{"date":"2026-07-01","value":164.789,"z_score":1.14},{"date":"2026-07-02","value":164.903,"z_score":-1.28},{"date":"2026-07-03","value":164.852,"z_score":-0.2},{"date":"2026-07-06","value":164.834,"z_score":0.2},{"date":"2026-07-07","value":164.862,"z_score":-0.4},{"date":"2026-07-08","value":164.882,"z_score":-0.83},{"date":"2026-07-09","value":164.801,"z_score":0.9},{"date":"2026-07-10","value":164.825,"z_score":0.37},{"date":"2026-07-13","value":164.825,"z_score":0.37},{"date":"2026-07-14","value":164.874,"z_score":-0.65},{"date":"2026-07-15","value":164.848,"z_score":-0.12},{"date":"2026-07-16","value":164.918,"z_score":-1.6},{"date":"2026-07-17","value":164.841,"z_score":0.05},{"date":"2026-07-20","value":164.848,"z_score":-0.11},{"date":"2026-07-21","value":164.821,"z_score":0.48},{"date":"2026-07-22","value":164.918,"z_score":-1.6},{"date":"2026-07-23","value":164.86,"z_score":-0.37},{"date":"2026-07-24","value":164.823,"z_score":0.42},{"date":"2026-07-27","value":164.872,"z_score":-0.61},{"date":"2026-07-28","value":164.824,"z_score":0.4},{"date":"2026-07-29","value":164.837,"z_score":0.12},{"date":"2026-07-30","value":164.849,"z_score":-0.12},{"date":"2026-07-31","value":164.892,"z_score":-1.04},{"date":"2026-08-03","value":164.828,"z_score":0.31},{"date":"2026-08-04","value":164.879,"z_score":-0.77},{"date":"2026-08-05","value":164.831,"z_score":0.26},{"date":"2026-08-06","value":164.868,"z_score":-0.53},{"date":"2026-08-07","value":164.676,"z_score":3.55},{"date":"2026-08-10","value":164.852,"z_score":-0.19},{"date":"2026-08-11","value":164.884,"z_score":-0.87},{"date":"2026-08-12","value":164.828,"z_score":0.33},{"date":"2026-08-17","value":164.825,"z_score":0.37},{"date":"2026-08-18","value":164.847,"z_score":-0.09},{"date":"2026-08-19","value":164.903,"z_score":-1.28},{"date":"2026-08-20","value":164.848,"z_score":-0.12},{"date":"2026-08-21","value":164.875,"z_score":-0.67},{"date":"2026-08-24","value":164.809,"z_score":0.71},{"date":"2026-08-25","value":164.858,"z_score":-0.31},{"date":"2026-08-26","value":164.843,"z_score":0.01},{"date":"2026-08-27","value":164.85,"z_score":-0.15},{"date":"2026-08-28","value":164.877,"z_score":-0.72},{"date":"2026-08-31","value":164.835,"z_score":0.17},{"date":"2026-09-01","value":164.697,"z_score":3.1},{"date":"2026-09-02","value":164.803,"z_score":0.85},{"date":"2026-09-03","value":164.855,"z_score":-0.25},{"date":"2026-09-04","value":164.833,"z_score":0.22},{"date":"2026-09-07","value":164.711,"z_score":2.8},{"date":"2026-09-08","value":164.741,"z_score":2.16},{"date":"2026-09-09","value":164.777,"z_score":1.4},{"date":"2026-09-10","value":164.722,"z_score":2.56},{"date":"2026-09-11","value":164.749,"z_score":1.99},{"date":"2026-09-14","value":164.761,"z_score":1.74},{"date":"2026-09-15","value":164.68,"z_score":3.47},{"date":"2026-09-16","value":164.577,"z_score":5.64},{"date":"2026-09-17","value":164.712,"z_score":2.78},{"date":"2026-09-18","value":164.706,"z_score":2.91},{"date":"2026-09-24","value":164.512,"z_score":7.03},{"date":"2026-09-25","value":164.832,"z_score":0.23},{"date":"2026-09-28","value":164.851,"z_score":-0.17},{"date":"2026-09-29","value":164.845,"z_score":-0.05},{"date":"2026-09-30","value":164.879,"z_score":-0.76},{"date":"2026-10-01","value":164.892,"z_score":-1.05},{"date":"2026-10-02","value":164.85,"z_score":-0.14},{"date":"2026-10-03","value":164.828,"z_score":0.31},{"date":"2026-10-05","value":164.865,"z_score":-0.48},{"date":"2026-10-06","value":164.905,"z_score":-1.32},{"date":"2026-10-07","value":164.906,"z_score":-1.34},{"date":"2026-10-08","value":164.903,"z_score":-1.29},{"date":"2026-10-09","value":164.914,"z_score":-1.51},{"date":"2026-10-10","value":164.826,"z_score":0.36},{"date":"2026-10-12","value":164.875,"z_score":-0.68},{"date":"2026-10-13","value":164.846,"z_score":-0.07},{"date":"2026-10-14","value":164.884,"z_score":-0.87},{"date":"2026-10-15","value":164.81,"z_score":0.7},{"date":"2026-10-16","value":164.842,"z_score":0.02},{"date":"2026-10-17","value":164.78,"z_score":1.34},{"date":"2026-10-19","value":164.851,"z_score":-0.17},{"date":"2026-10-20","value":164.884,"z_score":-0.87},{"date":"2026-10-21","value":164.842,"z_score":0.02},{"date":"2026-10-22","value":164.882,"z_score":-0.82},{"date":"2026-10-23","value":164.893,"z_score":-1.07},{"date":"2026-10-24","value":164.847,"z_score":-0.08},{"date":"2026-10-26","value":164.914,"z_score":-1.5},{"date":"2026-10-27","value":164.858,"z_score":-0.33},{"date":"2026-10-28","value":164.875,"z_score":-0.69},{"date":"2026-10-29","value":164.842,"z_score":0.01},{"date":"2026-10-30","value":164.857,"z_score":-0.31},{"date":"2026-10-31","value":164.854,"z_score":-0.23}]},"PKG_01_chokotei_idle_minutes":{"equipment_id":"PKG-01","equipment_name":"充填包装機（豆）","metric":"日次チョコ停時間 IDLE (分/日)","fault_date":"2026-09-24","baseline_period":"2026-08-01..2026-08-31","baseline_mean":88.474,"baseline_std":12.0847,"first_z25_date":"2026-09-18","first_z25_value":132.0,"first_z25_score":3.6,"lead_time_days_z25":6,"static_alarm_threshold":null,"static_alarm_first_date":null,"lead_time_days_static_alarm":null,"peak_value_before_fault":132.0,"peak_z_score":3.6,"daily_series":[{"date":"2026-05-01","value":77.0,"z_score":-0.95},{"date":"2026-05-07","value":84.0,"z_score":-0.37},{"date":"2026-05-08","value":96.0,"z_score":0.62},{"date":"2026-05-11","value":87.0,"z_score":-0.12},{"date":"2026-05-12","value":84.0,"z_score":-0.37},{"date":"2026-05-13","value":77.0,"z_score":-0.95},{"date":"2026-05-14","value":85.0,"z_score":-0.29},{"date":"2026-05-15","value":98.0,"z_score":0.79},{"date":"2026-05-18","value":94.0,"z_score":0.46},{"date":"2026-05-19","value":79.0,"z_score":-0.78},{"date":"2026-05-20","value":82.0,"z_score":-0.54},{"date":"2026-05-21","value":91.0,"z_score":0.21},{"date":"2026-05-22","value":88.0,"z_score":-0.04},{"date":"2026-05-25","value":90.0,"z_score":0.13},{"date":"2026-05-26","value":83.0,"z_score":-0.45},{"date":"2026-05-27","value":88.0,"z_score":-0.04},{"date":"2026-05-28","value":75.0,"z_score":-1.11},{"date":"2026-05-29","value":84.0,"z_score":-0.37},{"date":"2026-06-01","value":92.0,"z_score":0.29},{"date":"2026-06-02","value":85.0,"z_score":-0.29},{"date":"2026-06-03","value":93.0,"z_score":0.37},{"date":"2026-06-04","value":91.0,"z_score":0.21},{"date":"2026-06-05","value":86.0,"z_score":-0.2},{"date":"2026-06-08","value":82.0,"z_score":-0.54},{"date":"2026-06-09","value":98.0,"z_score":0.79},{"date":"2026-06-10","value":87.0,"z_score":-0.12},{"date":"2026-06-11","value":89.0,"z_score":0.04},{"date":"2026-06-12","value":86.0,"z_score":-0.2},{"date":"2026-06-15","value":86.0,"z_score":-0.2},{"date":"2026-06-16","value":80.0,"z_score":-0.7},{"date":"2026-06-17","value":107.0,"z_score":1.53},{"date":"2026-06-18","value":79.0,"z_score":-0.78},{"date":"2026-06-19","value":94.0,"z_score":0.46},{"date":"2026-06-22","value":81.0,"z_score":-0.62},{"date":"2026-06-23","value":87.0,"z_score":-0.12},{"date":"2026-06-24","value":93.0,"z_score":0.37},{"date":"2026-06-25","value":77.0,"z_score":-0.95},{"date":"2026-06-26","value":94.0,"z_score":0.46},{"date":"2026-06-29","value":88.0,"z_score":-0.04},{"date":"2026-06-30","value":89.0,"z_score":0.04},{"date":"2026-07-01","value":76.0,"z_score":-1.03},{"date":"2026-07-02","value":93.0,"z_score":0.37},{"date":"2026-07-03","value":89.0,"z_score":0.04},{"date":"2026-07-06","value":75.0,"z_score":-1.11},{"date":"2026-07-07","value":83.0,"z_score":-0.45},{"date":"2026-07-08","value":78.0,"z_score":-0.87},{"date":"2026-07-09","value":107.0,"z_score":1.53},{"date":"2026-07-10","value":81.0,"z_score":-0.62},{"date":"2026-07-13","value":87.0,"z_score":-0.12},{"date":"2026-07-14","value":93.0,"z_score":0.37},{"date":"2026-07-15","value":81.0,"z_score":-0.62},{"date":"2026-07-16","value":76.0,"z_score":-1.03},{"date":"2026-07-17","value":80.0,"z_score":-0.7},{"date":"2026-07-20","value":77.0,"z_score":-0.95},{"date":"2026-07-21","value":81.0,"z_score":-0.62},{"date":"2026-07-22","value":87.0,"z_score":-0.12},{"date":"2026-07-23","value":77.0,"z_score":-0.95},{"date":"2026-07-24","value":91.0,"z_score":0.21},{"date":"2026-07-27","value":70.0,"z_score":-1.53},{"date":"2026-07-28","value":70.0,"z_score":-1.53},{"date":"2026-07-29","value":78.0,"z_score":-0.87},{"date":"2026-07-30","value":95.0,"z_score":0.54},{"date":"2026-07-31","value":78.0,"z_score":-0.87},{"date":"2026-08-03","value":81.0,"z_score":-0.62},{"date":"2026-08-04","value":85.0,"z_score":-0.29},{"date":"2026-08-05","value":123.0,"z_score":2.86},{"date":"2026-08-06","value":78.0,"z_score":-0.87},{"date":"2026-08-07","value":91.0,"z_score":0.21},{"date":"2026-08-10","value":100.0,"z_score":0.95},{"date":"2026-08-11","value":92.0,"z_score":0.29},{"date":"2026-08-12","value":96.0,"z_score":0.62},{"date":"2026-08-17","value":81.0,"z_score":-0.62},{"date":"2026-08-18","value":75.0,"z_score":-1.11},{"date":"2026-08-19","value":77.0,"z_score":-0.95},{"date":"2026-08-20","value":84.0,"z_score":-0.37},{"date":"2026-08-21","value":100.0,"z_score":0.95},{"date":"2026-08-24","value":75.0,"z_score":-1.11},{"date":"2026-08-25","value":90.0,"z_score":0.13},{"date":"2026-08-26","value":92.0,"z_score":0.29},{"date":"2026-08-27","value":90.0,"z_score":0.13},{"date":"2026-08-28","value":73.0,"z_score":-1.28},{"date":"2026-08-31","value":98.0,"z_score":0.79},{"date":"2026-09-01","value":94.0,"z_score":0.46},{"date":"2026-09-02","value":99.0,"z_score":0.87},{"date":"2026-09-03","value":94.0,"z_score":0.46},{"date":"2026-09-04","value":72.0,"z_score":-1.36},{"date":"2026-09-07","value":93.0,"z_score":0.37},{"date":"2026-09-08","value":100.0,"z_score":0.95},{"date":"2026-09-09","value":118.0,"z_score":2.44},{"date":"2026-09-10","value":91.0,"z_score":0.21},{"date":"2026-09-11","value":106.0,"z_score":1.45},{"date":"2026-09-14","value":86.0,"z_score":-0.2},{"date":"2026-09-15","value":91.0,"z_score":0.21},{"date":"2026-09-16","value":103.0,"z_score":1.2},{"date":"2026-09-17","value":115.0,"z_score":2.2},{"date":"2026-09-18","value":132.0,"z_score":3.6},{"date":"2026-09-24","value":77.0,"z_score":-0.95},{"date":"2026-09-25","value":82.0,"z_score":-0.54},{"date":"2026-09-28","value":75.0,"z_score":-1.11},{"date":"2026-09-29","value":88.0,"z_score":-0.04},{"date":"2026-09-30","value":103.0,"z_score":1.2},{"date":"2026-10-01","value":84.0,"z_score":-0.37},{"date":"2026-10-02","value":83.0,"z_score":-0.45},{"date":"2026-10-03","value":0.0,"z_score":-7.32},{"date":"2026-10-05","value":82.0,"z_score":-0.54},{"date":"2026-10-06","value":84.0,"z_score":-0.37},{"date":"2026-10-07","value":79.0,"z_score":-0.78},{"date":"2026-10-08","value":77.0,"z_score":-0.95},{"date":"2026-10-09","value":87.0,"z_score":-0.12},{"date":"2026-10-10","value":5.0,"z_score":-6.91},{"date":"2026-10-12","value":99.0,"z_score":0.87},{"date":"2026-10-13","value":77.0,"z_score":-0.95},{"date":"2026-10-14","value":86.0,"z_score":-0.2},{"date":"2026-10-15","value":89.0,"z_score":0.04},{"date":"2026-10-16","value":94.0,"z_score":0.46},{"date":"2026-10-17","value":17.0,"z_score":-5.91},{"date":"2026-10-19","value":96.0,"z_score":0.62},{"date":"2026-10-20","value":83.0,"z_score":-0.45},{"date":"2026-10-21","value":82.0,"z_score":-0.54},{"date":"2026-10-22","value":75.0,"z_score":-1.11},{"date":"2026-10-23","value":70.0,"z_score":-1.53},{"date":"2026-10-24","value":7.0,"z_score":-6.74},{"date":"2026-10-26","value":77.0,"z_score":-0.95},{"date":"2026-10-27","value":78.0,"z_score":-0.87},{"date":"2026-10-28","value":95.0,"z_score":0.54},{"date":"2026-10-29","value":76.0,"z_score":-1.03},{"date":"2026-10-30","value":72.0,"z_score":-1.36},{"date":"2026-10-31","value":11.0,"z_score":-6.41}]},"CHL_01_chilled_water_temp":{"equipment_id":"CHL-01","equipment_name":"チラー（冷却水）","metric":"冷水出口温度 temperature_c (℃)","fault_date":"2026-09-28","baseline_period":"2026-08-01..2026-08-31","baseline_mean":7.593,"baseline_std":0.0584,"first_z25_date":"2026-09-07","first_z25_value":7.887,"first_z25_score":5.04,"lead_time_days_z25":21,"static_alarm_threshold":10.0,"static_alarm_first_date":"2026-09-24","lead_time_days_static_alarm":4,"peak_value_before_fault":13.67,"peak_z_score":104.11,"daily_series":[{"date":"2026-05-01","value":7.162,"z_score":-7.38},{"date":"2026-05-07","value":7.303,"z_score":-4.97},{"date":"2026-05-08","value":7.391,"z_score":-3.46},{"date":"2026-05-11","value":7.232,"z_score":-6.18},{"date":"2026-05-12","value":7.32,"z_score":-4.67},{"date":"2026-05-13","value":7.301,"z_score":-4.99},{"date":"2026-05-14","value":7.282,"z_score":-5.32},{"date":"2026-05-15","value":7.242,"z_score":-6.01},{"date":"2026-05-18","value":7.341,"z_score":-4.3},{"date":"2026-05-19","value":7.373,"z_score":-3.76},{"date":"2026-05-20","value":7.393,"z_score":-3.42},{"date":"2026-05-21","value":7.316,"z_score":-4.74},{"date":"2026-05-22","value":7.212,"z_score":-6.53},{"date":"2026-05-25","value":7.315,"z_score":-4.76},{"date":"2026-05-26","value":7.401,"z_score":-3.28},{"date":"2026-05-27","value":7.474,"z_score":-2.04},{"date":"2026-05-28","value":7.505,"z_score":-1.51},{"date":"2026-05-29","value":7.511,"z_score":-1.39},{"date":"2026-06-01","value":7.419,"z_score":-2.97},{"date":"2026-06-02","value":7.445,"z_score":-2.53},{"date":"2026-06-03","value":7.364,"z_score":-3.92},{"date":"2026-06-04","value":7.385,"z_score":-3.56},{"date":"2026-06-05","value":7.347,"z_score":-4.2},{"date":"2026-06-08","value":7.416,"z_score":-3.02},{"date":"2026-06-09","value":7.414,"z_score":-3.06},{"date":"2026-06-10","value":7.389,"z_score":-3.49},{"date":"2026-06-11","value":7.361,"z_score":-3.96},{"date":"2026-06-12","value":7.403,"z_score":-3.25},{"date":"2026-06-15","value":7.416,"z_score":-3.03},{"date":"2026-06-16","value":7.308,"z_score":-4.88},{"date":"2026-06-17","value":7.443,"z_score":-2.56},{"date":"2026-06-18","value":7.464,"z_score":-2.2},{"date":"2026-06-19","value":7.516,"z_score":-1.32},{"date":"2026-06-22","value":7.472,"z_score":-2.07},{"date":"2026-06-23","value":7.4,"z_score":-3.3},{"date":"2026-06-24","value":7.441,"z_score":-2.59},{"date":"2026-06-25","value":7.459,"z_score":-2.29},{"date":"2026-06-26","value":7.461,"z_score":-2.26},{"date":"2026-06-29","value":7.473,"z_score":-2.05},{"date":"2026-06-30","value":7.544,"z_score":-0.82},{"date":"2026-07-01","value":7.53,"z_score":-1.08},{"date":"2026-07-02","value":7.48,"z_score":-1.93},{"date":"2026-07-03","value":7.469,"z_score":-2.11},{"date":"2026-07-06","value":7.509,"z_score":-1.42},{"date":"2026-07-07","value":7.477,"z_score":-1.98},{"date":"2026-07-08","value":7.535,"z_score":-0.99},{"date":"2026-07-09","value":7.532,"z_score":-1.03},{"date":"2026-07-10","value":7.555,"z_score":-0.64},{"date":"2026-07-13","value":7.649,"z_score":0.97},{"date":"2026-07-14","value":7.613,"z_score":0.34},{"date":"2026-07-15","value":7.709,"z_score":1.99},{"date":"2026-07-16","value":7.666,"z_score":1.25},{"date":"2026-07-17","value":7.659,"z_score":1.14},{"date":"2026-07-20","value":7.684,"z_score":1.57},{"date":"2026-07-21","value":7.782,"z_score":3.25},{"date":"2026-07-22","value":7.751,"z_score":2.72},{"date":"2026-07-23","value":7.701,"z_score":1.85},{"date":"2026-07-24","value":7.695,"z_score":1.76},{"date":"2026-07-25","value":8.137,"z_score":9.33},{"date":"2026-07-27","value":7.593,"z_score":0.01},{"date":"2026-07-28","value":7.575,"z_score":-0.31},{"date":"2026-07-29","value":7.551,"z_score":-0.72},{"date":"2026-07-30","value":7.659,"z_score":1.14},{"date":"2026-07-31","value":7.708,"z_score":1.98},{"date":"2026-08-03","value":7.583,"z_score":-0.17},{"date":"2026-08-04","value":7.558,"z_score":-0.59},{"date":"2026-08-05","value":7.48,"z_score":-1.92},{"date":"2026-08-06","value":7.663,"z_score":1.2},{"date":"2026-08-07","value":7.686,"z_score":1.61},{"date":"2026-08-10","value":7.589,"z_score":-0.07},{"date":"2026-08-11","value":7.531,"z_score":-1.05},{"date":"2026-08-12","value":7.514,"z_score":-1.35},{"date":"2026-08-17","value":7.551,"z_score":-0.71},{"date":"2026-08-18","value":7.567,"z_score":-0.44},{"date":"2026-08-19","value":7.599,"z_score":0.12},{"date":"2026-08-20","value":7.642,"z_score":0.85},{"date":"2026-08-21","value":7.64,"z_score":0.82},{"date":"2026-08-24","value":7.631,"z_score":0.66},{"date":"2026-08-25","value":7.689,"z_score":1.65},{"date":"2026-08-26","value":7.647,"z_score":0.94},{"date":"2026-08-27","value":7.571,"z_score":-0.37},{"date":"2026-08-28","value":7.559,"z_score":-0.58},{"date":"2026-08-31","value":7.559,"z_score":-0.58},{"date":"2026-09-01","value":7.558,"z_score":-0.59},{"date":"2026-09-02","value":7.644,"z_score":0.88},{"date":"2026-09-03","value":7.664,"z_score":1.22},{"date":"2026-09-04","value":7.658,"z_score":1.12},{"date":"2026-09-07","value":7.887,"z_score":5.04},{"date":"2026-09-08","value":8.042,"z_score":7.7},{"date":"2026-09-09","value":8.029,"z_score":7.47},{"date":"2026-09-10","value":8.054,"z_score":7.91},{"date":"2026-09-11","value":8.199,"z_score":10.39},{"date":"2026-09-14","value":8.681,"z_score":18.64},{"date":"2026-09-15","value":8.844,"z_score":21.44},{"date":"2026-09-16","value":8.879,"z_score":22.03},{"date":"2026-09-17","value":8.992,"z_score":23.97},{"date":"2026-09-18","value":9.128,"z_score":26.3},{"date":"2026-09-24","value":10.067,"z_score":42.39},{"date":"2026-09-25","value":10.294,"z_score":46.27},{"date":"2026-09-28","value":13.67,"z_score":104.11},{"date":"2026-09-29","value":7.395,"z_score":-3.38},{"date":"2026-09-30","value":7.383,"z_score":-3.59},{"date":"2026-10-01","value":7.411,"z_score":-3.12},{"date":"2026-10-02","value":7.459,"z_score":-2.29},{"date":"2026-10-03","value":7.557,"z_score":-0.61},{"date":"2026-10-05","value":7.393,"z_score":-3.43},{"date":"2026-10-06","value":7.417,"z_score":-3.01},{"date":"2026-10-07","value":7.326,"z_score":-4.57},{"date":"2026-10-08","value":7.271,"z_score":-5.51},{"date":"2026-10-09","value":7.273,"z_score":-5.47},{"date":"2026-10-10","value":7.505,"z_score":-1.5},{"date":"2026-10-12","value":7.341,"z_score":-4.31},{"date":"2026-10-13","value":7.316,"z_score":-4.74},{"date":"2026-10-14","value":7.418,"z_score":-2.99},{"date":"2026-10-15","value":7.378,"z_score":-3.68},{"date":"2026-10-16","value":7.34,"z_score":-4.33},{"date":"2026-10-17","value":7.56,"z_score":-0.56},{"date":"2026-10-19","value":7.26,"z_score":-5.7},{"date":"2026-10-20","value":7.366,"z_score":-3.88},{"date":"2026-10-21","value":7.437,"z_score":-2.66},{"date":"2026-10-22","value":7.279,"z_score":-5.37},{"date":"2026-10-23","value":7.133,"z_score":-7.88},{"date":"2026-10-24","value":7.557,"z_score":-0.61},{"date":"2026-10-26","value":7.338,"z_score":-4.36},{"date":"2026-10-27","value":7.324,"z_score":-4.59},{"date":"2026-10-28","value":7.161,"z_score":-7.39},{"date":"2026-10-29","value":7.023,"z_score":-9.75},{"date":"2026-10-30","value":7.186,"z_score":-6.97},{"date":"2026-10-31","value":7.234,"z_score":-6.14}]},"CHL_01_refrigerant_pressure":{"equipment_id":"CHL-01","equipment_name":"チラー（冷却水）","metric":"高圧側冷媒圧力 pressure_kpa (kPa)","fault_date":"2026-09-28","baseline_period":"2026-08-01..2026-08-31","baseline_mean":2070.542,"baseline_std":80.1512,"first_z25_date":"2026-09-07","first_z25_value":1833.755,"first_z25_score":2.95,"lead_time_days_z25":21,"static_alarm_threshold":1000.0,"static_alarm_first_date":null,"lead_time_days_static_alarm":null,"peak_value_before_fault":1349.63,"peak_z_score":8.99,"daily_series":[{"date":"2026-05-01","value":1606.298,"z_score":5.79},{"date":"2026-05-07","value":1905.685,"z_score":2.06},{"date":"2026-05-08","value":1862.985,"z_score":2.59},{"date":"2026-05-11","value":1866.27,"z_score":2.55},{"date":"2026-05-12","value":1875.114,"z_score":2.44},{"date":"2026-05-13","value":1895.35,"z_score":2.19},{"date":"2026-05-14","value":1874.859,"z_score":2.44},{"date":"2026-05-15","value":1795.845,"z_score":3.43},{"date":"2026-05-18","value":1988.774,"z_score":1.02},{"date":"2026-05-19","value":2009.119,"z_score":0.77},{"date":"2026-05-20","value":1993.02,"z_score":0.97},{"date":"2026-05-21","value":1783.037,"z_score":3.59},{"date":"2026-05-22","value":1636.747,"z_score":5.41},{"date":"2026-05-25","value":1914.792,"z_score":1.94},{"date":"2026-05-26","value":1915.027,"z_score":1.94},{"date":"2026-05-27","value":1972.306,"z_score":1.23},{"date":"2026-05-28","value":1998.672,"z_score":0.9},{"date":"2026-05-29","value":2010.248,"z_score":0.75},{"date":"2026-06-01","value":2071.713,"z_score":-0.01},{"date":"2026-06-02","value":1912.227,"z_score":1.98},{"date":"2026-06-03","value":1805.436,"z_score":3.31},{"date":"2026-06-04","value":1821.003,"z_score":3.11},{"date":"2026-06-05","value":1809.688,"z_score":3.25},{"date":"2026-06-08","value":1853.644,"z_score":2.71},{"date":"2026-06-09","value":1856.629,"z_score":2.67},{"date":"2026-06-10","value":1834.177,"z_score":2.95},{"date":"2026-06-11","value":1894.92,"z_score":2.19},{"date":"2026-06-12","value":1907.74,"z_score":2.03},{"date":"2026-06-15","value":1833.74,"z_score":2.95},{"date":"2026-06-16","value":1936.204,"z_score":1.68},{"date":"2026-06-17","value":1994.89,"z_score":0.94},{"date":"2026-06-18","value":1932.119,"z_score":1.73},{"date":"2026-06-19","value":2033.6,"z_score":0.46},{"date":"2026-06-22","value":1956.809,"z_score":1.42},{"date":"2026-06-23","value":1884.667,"z_score":2.32},{"date":"2026-06-24","value":1919.541,"z_score":1.88},{"date":"2026-06-25","value":1832.062,"z_score":2.98},{"date":"2026-06-26","value":1858.078,"z_score":2.65},{"date":"2026-06-29","value":1969.398,"z_score":1.26},{"date":"2026-06-30","value":2014.211,"z_score":0.7},{"date":"2026-07-01","value":1970.545,"z_score":1.25},{"date":"2026-07-02","value":1852.03,"z_score":2.73},{"date":"2026-07-03","value":1926.2,"z_score":1.8},{"date":"2026-07-06","value":1871.702,"z_score":2.48},{"date":"2026-07-07","value":1946.557,"z_score":1.55},{"date":"2026-07-08","value":2005.258,"z_score":0.81},{"date":"2026-07-09","value":2065.412,"z_score":0.06},{"date":"2026-07-10","value":2096.637,"z_score":-0.33},{"date":"2026-07-13","value":2037.465,"z_score":0.41},{"date":"2026-07-14","value":2161.696,"z_score":-1.14},{"date":"2026-07-15","value":2164.751,"z_score":-1.18},{"date":"2026-07-16","value":2145.325,"z_score":-0.93},{"date":"2026-07-17","value":2090.599,"z_score":-0.25},{"date":"2026-07-20","value":2217.55,"z_score":-1.83},{"date":"2026-07-21","value":2237.651,"z_score":-2.08},{"date":"2026-07-22","value":2251.047,"z_score":-2.25},{"date":"2026-07-23","value":2221.307,"z_score":-1.88},{"date":"2026-07-24","value":2118.419,"z_score":-0.6},{"date":"2026-07-25","value":2171.031,"z_score":-1.25},{"date":"2026-07-27","value":2050.892,"z_score":0.25},{"date":"2026-07-28","value":1925.11,"z_score":1.81},{"date":"2026-07-29","value":2115.137,"z_score":-0.56},{"date":"2026-07-30","value":2202.743,"z_score":-1.65},{"date":"2026-07-31","value":2150.206,"z_score":-0.99},{"date":"2026-08-03","value":1961.335,"z_score":1.36},{"date":"2026-08-04","value":1996.01,"z_score":0.93},{"date":"2026-08-05","value":2066.295,"z_score":0.05},{"date":"2026-08-06","value":2149.015,"z_score":-0.98},{"date":"2026-08-07","value":2189.879,"z_score":-1.49},{"date":"2026-08-10","value":2091.85,"z_score":-0.27},{"date":"2026-08-11","value":2023.453,"z_score":0.59},{"date":"2026-08-12","value":1965.799,"z_score":1.31},{"date":"2026-08-17","value":2035.695,"z_score":0.43},{"date":"2026-08-18","value":2075.242,"z_score":-0.06},{"date":"2026-08-19","value":2112.902,"z_score":-0.53},{"date":"2026-08-20","value":2124.415,"z_score":-0.67},{"date":"2026-08-21","value":2068.69,"z_score":0.02},{"date":"2026-08-24","value":2162.086,"z_score":-1.14},{"date":"2026-08-25","value":2184.586,"z_score":-1.42},{"date":"2026-08-26","value":2163.543,"z_score":-1.16},{"date":"2026-08-27","value":1957.142,"z_score":1.41},{"date":"2026-08-28","value":2065.241,"z_score":0.07},{"date":"2026-08-31","value":1947.111,"z_score":1.54},{"date":"2026-09-01","value":1946.714,"z_score":1.54},{"date":"2026-09-02","value":2041.145,"z_score":0.37},{"date":"2026-09-03","value":1931.553,"z_score":1.73},{"date":"2026-09-04","value":1879.593,"z_score":2.38},{"date":"2026-09-07","value":1833.755,"z_score":2.95},{"date":"2026-09-08","value":1817.823,"z_score":3.15},{"date":"2026-09-09","value":1844.346,"z_score":2.82},{"date":"2026-09-10","value":1664.528,"z_score":5.07},{"date":"2026-09-11","value":1649.513,"z_score":5.25},{"date":"2026-09-14","value":1813.206,"z_score":3.21},{"date":"2026-09-15","value":1692.353,"z_score":4.72},{"date":"2026-09-16","value":1568.883,"z_score":6.26},{"date":"2026-09-17","value":1630.259,"z_score":5.49},{"date":"2026-09-18","value":1631.394,"z_score":5.48},{"date":"2026-09-24","value":1574.682,"z_score":6.19},{"date":"2026-09-25","value":1532.318,"z_score":6.72},{"date":"2026-09-28","value":1349.63,"z_score":8.99},{"date":"2026-09-29","value":1813.428,"z_score":3.21},{"date":"2026-09-30","value":1829.408,"z_score":3.01},{"date":"2026-10-01","value":2022.368,"z_score":0.6},{"date":"2026-10-02","value":1836.335,"z_score":2.92},{"date":"2026-10-03","value":1817.63,"z_score":3.16},{"date":"2026-10-05","value":1827.785,"z_score":3.03},{"date":"2026-10-06","value":1951.732,"z_score":1.48},{"date":"2026-10-07","value":1851.942,"z_score":2.73},{"date":"2026-10-08","value":1827.981,"z_score":3.03},{"date":"2026-10-09","value":1842.667,"z_score":2.84},{"date":"2026-10-10","value":1812.22,"z_score":3.22},{"date":"2026-10-12","value":1861.271,"z_score":2.61},{"date":"2026-10-13","value":1849.878,"z_score":2.75},{"date":"2026-10-14","value":1878.875,"z_score":2.39},{"date":"2026-10-15","value":1831.621,"z_score":2.98},{"date":"2026-10-16","value":1885.157,"z_score":2.31},{"date":"2026-10-17","value":1830.622,"z_score":2.99},{"date":"2026-10-19","value":1834.03,"z_score":2.95},{"date":"2026-10-20","value":1800.611,"z_score":3.37},{"date":"2026-10-21","value":1915.923,"z_score":1.93},{"date":"2026-10-22","value":1763.624,"z_score":3.83},{"date":"2026-10-23","value":1712.924,"z_score":4.46},{"date":"2026-10-24","value":1658.617,"z_score":5.14},{"date":"2026-10-26","value":1731.803,"z_score":4.23},{"date":"2026-10-27","value":1780.882,"z_score":3.61},{"date":"2026-10-28","value":1652.983,"z_score":5.21},{"date":"2026-10-29","value":1550.386,"z_score":6.49},{"date":"2026-10-30","value":1611.347,"z_score":5.73},{"date":"2026-10-31","value":1742.663,"z_score":4.09}]}},"rst02_recall_impact":{"recall_lots_count":51,"date_range":"2026-07-08..2026-07-21","false_qc_pass_count":51,"produced_bags":12444,"net_shipped_bags":12372,"normal_agtron_mean":52.07,"recall_agtron_mean":42.56,"retail_value_excl_tax_jpy":22099050,"replacement_mfg_cost_jpy":9001030,"replacement_shipping_ops_jpy":3655600,"repair_cost_jpy":128000,"total_impact_jpy":34883680,"cs_july_aug_taste_complaints":111},"ec_delivery_and_pkg_linkage":{"grd01_direct_delay_window_0618_0624_orders":225,"july_2026_ec_delayed_orders":1311,"july_2026_ec_total_orders":4375,"july_2026_delay_rate_pct":29.97,"july_2026_delayed_orders_gmv_jpy":8047046,"july_2026_cs_delay_complaints_labeled":234,"july_2026_cs_delay_complaints_with_inferred":263,"ec_delays_2026_monthly":{"2026-01":436,"2026-02":239,"2026-03":340,"2026-04":563,"2026-05":529,"2026-06":714,"2026-07":1311,"2026-08":451,"2026-09":781,"2026-10":204},"pkg01_sep_oct_package_complaints":[{"inquiry_id":"INQ20260910-026","received_at":"2026-09-10","subject":"ドリップバッグのフックが外れる","product_id":"P023","lot_no":null},{"inquiry_id":"INQ20260921-003","received_at":"2026-09-21","subject":"ドリップバッグのフックが外れる","product_id":"P025","lot_no":"L260907-D-05"},{"inquiry_id":"INQ20260923-023","received_at":"2026-09-23","subject":"袋がきちんと閉じていなかった","product_id":"P013","lot_no":null},{"inquiry_id":"INQ20260927-002","received_at":"2026-09-27","subject":"袋のチャックが閉まらない","product_id":"P013","lot_no":"L260722-R2-05"},{"inquiry_id":"INQ20260928-010","received_at":"2026-09-28","subject":"ドリップバッグのフックが外れる","product_id":"P004","lot_no":"L260810-R2-02"},{"inquiry_id":"INQ20261001-006","received_at":"2026-10-01","subject":"SNS 投稿","product_id":"P018","lot_no":null},{"inquiry_id":"INQ20261005-001","received_at":"2026-10-05","subject":"袋のチャックが閉まらない","product_id":"P025","lot_no":null},{"inquiry_id":"INQ20261012-006","received_at":"2026-10-12","subject":"袋のチャックが閉まらない","product_id":"P012","lot_no":null},{"inquiry_id":"INQ20261012-010","received_at":"2026-10-12","subject":"ドリップバッグのフックが外れる","product_id":"P020","lot_no":"L260901-D-01"},{"inquiry_id":"INQ20261022-001","received_at":"2026-10-22","subject":"袋のチャックが閉まらない","product_id":"P005","lot_no":"L260909-R1-03"},{"inquiry_id":"INQ20261023-005","received_at":"2026-10-23","subject":"袋がきちんと閉じていなかった","product_id":"P005","lot_no":null}]}},"pillar3_app_json_and_store_ops":{"app_logs_integration":{"raw_events":135723,"duplicate_events_removed":1496,"unique_clean_events":134227,"schema_breakdown":{"4.9.3":7823,"v5":126404},"v5_null_price_events_total":36223,"v5_null_price_add_to_cart_events":4408,"v5_null_price_add_to_cart_restored_excl_jpy":10951900,"android_540_null_price_events":1505,"android_540_payment_timeout_errors":108,"android_540_affected_sessions":57,"android_540_purchases_in_error_sessions":0,"android_540_restored_lost_cart_excl_jpy":277320,"android_540_restored_lost_cart_incl_jpy":315693,"unique_member_hashes_resolved_to_customer_id":1257,"android_540_affected_member_hashes":41,"android_540_reverse_identified_customers_count":30,"android_540_victims_also_in_cs_sept":["INQ20260910-033","INQ20260911-009","INQ20260917-005","INQ20260918-002","INQ20260920-001","INQ20260920-005","INQ20260920-012","INQ20260920-017","INQ20260921-001","INQ20260922-006","INQ20260923-002","INQ20260923-003","INQ20260923-004","INQ20260924-005","INQ20260925-013"],"android_540_identified_victims":[{"customer_id":"C013372","member_id_hash":"m_acc2c8913e8b1e07c6c3","member_rank":"プラチナ","prefecture":"東京都","mail_opt_in":false,"failed_sessions":1,"lost_cart_incl_jpy":15843,"last_error_date":"2026-09-20","items":["P074x1","P003x1","P093x1"]},{"customer_id":"C023118","member_id_hash":"m_618073bc69cfca0a1930","member_rank":"ゴールド","prefecture":"埼玉県","mail_opt_in":true,"failed_sessions":2,"lost_cart_incl_jpy":14364,"last_error_date":"2026-09-20","items":["P080x1","P090x1","P084x1","P084x1"]},{"customer_id":"C026807","member_id_hash":"m_46e90be9733760f2da12","member_rank":"プラチナ","prefecture":"三重県","mail_opt_in":false,"failed_sessions":2,"lost_cart_incl_jpy":13662,"last_error_date":"2026-09-21","items":["P096x1","P011x1","P010x1","P086x1"]},{"customer_id":"C027640","member_id_hash":"m_f6478535ee5636d266e2","member_rank":"プラチナ","prefecture":"宮城県","mail_opt_in":false,"failed_sessions":2,"lost_cart_incl_jpy":13020,"last_error_date":"2026-09-20","items":["P001x1","P005x1","P002x1","P084x1"]},{"customer_id":"C030058","member_id_hash":"m_c4a844b1d0b78f4fbf8f","member_rank":"ゴールド","prefecture":"北海道","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":12420,"last_error_date":"2026-09-16","items":["P082x1","P086x1"]},{"customer_id":"C019766","member_id_hash":"m_4e85b7a27a0a76086f0c","member_rank":"レギュラー","prefecture":"岐阜県","mail_opt_in":false,"failed_sessions":2,"lost_cart_incl_jpy":11901,"last_error_date":"2026-09-17","items":["P012x1","P085x1","P071x1","P019x1","P081x1"]},{"customer_id":"C020400","member_id_hash":"m_6740cb217d308ce61b84","member_rank":"プラチナ","prefecture":"神奈川県","mail_opt_in":true,"failed_sessions":2,"lost_cart_incl_jpy":10659,"last_error_date":"2026-09-18","items":["P015x1","P082x1","P052x1"]},{"customer_id":"C026401","member_id_hash":"m_5d8dc00856495333fdb7","member_rank":"ゴールド","prefecture":"東京都","mail_opt_in":false,"failed_sessions":2,"lost_cart_incl_jpy":9401,"last_error_date":"2026-09-20","items":["P070x1","P024x1","P012x1","P015x1","P052x1"]},{"customer_id":"C020748","member_id_hash":"m_b7c39cc7041424e8ce70","member_rank":"プラチナ","prefecture":"大阪府","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":8802,"last_error_date":"2026-09-16","items":["P005x1","P080x1"]},{"customer_id":"C023899","member_id_hash":"m_2b4e34da769488fb604e","member_rank":"ゴールド","prefecture":"福岡県","mail_opt_in":true,"failed_sessions":2,"lost_cart_incl_jpy":8484,"last_error_date":"2026-09-25","items":["P006x1","P092x1"]},{"customer_id":"C022671","member_id_hash":"m_b57f5558233712a1d57a","member_rank":"ゴールド","prefecture":"東京都","mail_opt_in":false,"failed_sessions":2,"lost_cart_incl_jpy":8062,"last_error_date":"2026-09-18","items":["P090x1","P020x1","P090x1","P013x1"]},{"customer_id":"C015273","member_id_hash":"m_6be4345c517e75837073","member_rank":"ゴールド","prefecture":"兵庫県","mail_opt_in":true,"failed_sessions":2,"lost_cart_incl_jpy":8008,"last_error_date":"2026-09-22","items":["P091x1","P052x1","P073x1","P084x1","P060x1"]},{"customer_id":"C022239","member_id_hash":"m_60cc16f1c68c03a376f4","member_rank":"シルバー","prefecture":"東京都","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":7938,"last_error_date":"2026-09-19","items":["P092x1","P004x1"]},{"customer_id":"C008060","member_id_hash":"m_7aa0ce4eb6305771f527","member_rank":"プラチナ","prefecture":"長野県","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":7365,"last_error_date":"2026-09-17","items":["P023x1","P082x1"]},{"customer_id":"C013042","member_id_hash":"m_5c351c85ee84344e46f5","member_rank":"プラチナ","prefecture":"東京都","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":6804,"last_error_date":"2026-09-24","items":["P018x1","P080x1"]},{"customer_id":"C021664","member_id_hash":"m_e092097f8f317e5d270a","member_rank":"プラチナ","prefecture":"愛知県","mail_opt_in":false,"failed_sessions":2,"lost_cart_incl_jpy":6330,"last_error_date":"2026-09-21","items":["P001x1","P007x1","P011x1"]},{"customer_id":"C029315","member_id_hash":"m_3885e762f69f7e835b10","member_rank":"ゴールド","prefecture":"山口県","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":6264,"last_error_date":"2026-09-21","items":["P092x1"]},{"customer_id":"C011525","member_id_hash":"m_467a8820130c093cd8a9","member_rank":"プラチナ","prefecture":"愛知県","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":6264,"last_error_date":"2026-09-22","items":["P092x1"]},{"customer_id":"C030014","member_id_hash":"m_0559643b8d497e9f3ba8","member_rank":"ゴールド","prefecture":"東京都","mail_opt_in":false,"failed_sessions":1,"lost_cart_incl_jpy":4887,"last_error_date":"2026-09-17","items":["P011x1","P052x1","P090x1"]},{"customer_id":"C027015","member_id_hash":"m_0bc117168532e6188d20","member_rank":"ゴールド","prefecture":"宮城県","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":4449,"last_error_date":"2026-09-22","items":["P014x1","P023x1"]},{"customer_id":"C027543","member_id_hash":"m_0b4d30a431665fd6ffde","member_rank":"ゴールド","prefecture":"東京都","mail_opt_in":false,"failed_sessions":1,"lost_cart_incl_jpy":4341,"last_error_date":"2026-09-22","items":["P095x1","P052x1","P008x1"]},{"customer_id":"C022619","member_id_hash":"m_369273163b98d866c100","member_rank":"プラチナ","prefecture":"東京都","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":3786,"last_error_date":"2026-09-19","items":["P006x1","P003x1"]},{"customer_id":"C011907","member_id_hash":"m_f3e93918d4e96c437e90","member_rank":"プラチナ","prefecture":"岡山県","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":3364,"last_error_date":"2026-09-20","items":["P020x1","P007x1"]},{"customer_id":"C021275","member_id_hash":"m_2ef9df7f64ef9a6936fc","member_rank":"プラチナ","prefecture":"兵庫県","mail_opt_in":false,"failed_sessions":1,"lost_cart_incl_jpy":3300,"last_error_date":"2026-09-16","items":["P014x1"]},{"customer_id":"C013416","member_id_hash":"m_2077feed0bc4bf5cfca6","member_rank":"プラチナ","prefecture":"東京都","mail_opt_in":false,"failed_sessions":1,"lost_cart_incl_jpy":2781,"last_error_date":"2026-09-21","items":["P012x1","P052x1"]},{"customer_id":"C017623","member_id_hash":"m_c808c741e5e111caf325","member_rank":"ゴールド","prefecture":"東京都","mail_opt_in":false,"failed_sessions":1,"lost_cart_incl_jpy":2328,"last_error_date":"2026-09-19","items":["P016x1"]},{"customer_id":"C030943","member_id_hash":"m_ac91e80708309fe73366","member_rank":"シルバー","prefecture":"長野県","mail_opt_in":false,"failed_sessions":1,"lost_cart_incl_jpy":2328,"last_error_date":"2026-09-23","items":["P017x1"]},{"customer_id":"C027639","member_id_hash":"m_398e5c038379dab2f3f0","member_rank":"ゴールド","prefecture":"石川県","mail_opt_in":false,"failed_sessions":1,"lost_cart_incl_jpy":2274,"last_error_date":"2026-09-22","items":["P004x1"]},{"customer_id":"C030348","member_id_hash":"m_eb1b58d7d2c25927b109","member_rank":"シルバー","prefecture":"静岡県","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":2220,"last_error_date":"2026-09-20","items":["P001x1"]},{"customer_id":"C019546","member_id_hash":"m_512da940e05aef7328d4","member_rank":"ゴールド","prefecture":"東京都","mail_opt_in":true,"failed_sessions":1,"lost_cart_incl_jpy":1291,"last_error_date":"2026-09-20","items":["P071x1","P070x1"]}]},"store_anomalies":{"S07_minatomirai":{"store_name":"横浜みなとみらい店","override_timestamp":"2026-06-01 09:29:00","setpoint_c":22.0,"monthly_kwh_2025_jun_sep":{"06":8558.7,"07":9959.8,"08":10308.0,"09":8809.2},"monthly_kwh_2026_jun_sep":{"06":8490.5,"07":11972.6,"08":11966.8,"09":8774.0},"summer_excess_kwh":3671.6,"summer_excess_cost_jpy":113819,"cs_cold_complaints_count":8},"S10_kyoto_shijo":{"store_name":"京都四条店","missing_stop_days_count":24,"date_range":"2026-06-10..2026-07-03","night_kwh_mean_anomaly":68.89,"night_kwh_mean_baseline":39.41,"excess_night_kwh":707.6,"excess_night_cost_jpy":21937},"S04_shinjuku":{"store_name":"新宿店","total_roster":37,"active_staff":15,"resigned_staff":22,"roster_separation_rate_pct":59.5,"annualized_turnover_rate_pct":61.1,"resignation_reasons":{"人間関係":15,"給与・待遇":2,"家庭の事情":2,"学業・就職":1,"健康上の理由":1,"労働時間・業務量":1},"unrequested_overtime_days":1289,"unrequested_overtime_minutes":38726,"unrequested_overtime_hours":645.4,"cs_total_inquiries":18,"cs_slow_service_complaints":5,"estimated_hr_turnover_and_ot_risk_jpy":8621312}}},"pillar4_gold_triage_tickets":[{"ticket_id":"TRG-2026-001","domain":"製造・品質 × CS","severity":"CRITICAL","title":"熊谷工場 RST-02 熱電対ドリフト過焙煎（51ロット・12,444袋回収）とZスコア13日前予兆アラート恒久化","target_entity":"RST-02 (焙煎機 2号機) / L260708-R2-01〜51ロット","owner_department":"品質保証部・製造保全課","detected_lead_time":"故障13日前 (2026-07-08, Z=+123.56) ※静的警報245℃未到達","estimated_impact_jpy":34883680,"impact_type":"品質回収損失・再発防止回避額","impact_formula":"対象12,444袋 売価相当 ¥22,099,050 + 代替製造原価 ¥9,001,030 + 交換配送費 ¥3,655,600 + 修理費 ¥128,000","evidence_summary":"排気温度が正常上限235℃未満(最大231.1℃)で推移したため固定閾値監視をすり抜け、Agtron値が平均42.6(規格51〜59)へ低下。Z>2.5監視なら初日7/8に検知し50ロットを救済可能。","recommended_action":"Eventhouse KQL移動Zスコア監視(Z>2.5)の本番適用＋CS本文ロット正規表現抽出による未入力ロット自動紐付け","status":"OPEN","priority_rank":1},{"ticket_id":"TRG-2026-004","domain":"店舗運営 × 人事 × CS","severity":"HIGH","title":"S04 新宿店の大量離職（退職22名・年間離職率61.1%）・未申請残業645時間と提供遅延苦情の緊急是正","target_entity":"S04 新宿店 (在籍15名 / 退職22名)","owner_department":"店舗運営部・人事労務課","detected_lead_time":"月次労務×CSクロス監視","estimated_impact_jpy":8621312,"impact_type":"採用育成損失＋未申請残業労務リスク","impact_formula":"退職22名×採用育成単価¥320,000 (¥7,040,000) + 未申請残業645.4h相当額 (¥1,581,312)","evidence_summary":"営業中店舗で突出した退職22名（うち人間関係15名）と未申請残業38,726分を記録。CSにも『提供が遅い（20分待ち等）』5件・接客苦情4件が連動発生。","recommended_action":"店舗運営部によるS04マネジメント面談・シフト増員派遣・勤怠打刻/残業申請の労務監査実施","status":"OPEN","priority_rank":2},{"ticket_id":"TRG-2026-003","domain":"CS × 法人営業","severity":"HIGH","title":"CRM未登録（leads未連携）のCS埋没・法人相談 34件（うち未分類AI救出7件・会員特定21件）の掘り起こし","target_entity":"inquiries (34件: オフィスコーヒー18件 / 記念品大口16件)","owner_department":"法人営業部","detected_lead_time":"過去ログ遡及サルベージ（NFKC全角正規化＋TF-IDF分類）","estimated_impact_jpy":5400720,"gross_pipeline_jpy":17564000,"impact_type":"埋没商談サルベージ期待額（案件総額 ¥17,564,000）","impact_formula":"CRM導入前(2024/01〜10)の未連携34件（オフィス導入18件×期待28% + 大口記念品16件×期待45%）","evidence_summary":"CRM運用開始前10ヶ月間のCS法人相談34件がleads.csvに未移行のまま埋没。うち7件はcategory=NoneからTF-IDF分類器が救出、21件はcustomer_idから既存会員として連絡可能。","recommended_action":"会員ID特定済み21社へ優先フォロー案内送付＋SQL Database経由でCRMリード一括起票","status":"OPEN","priority_rank":3},{"ticket_id":"TRG-2026-002","domain":"CS × 法人営業","severity":"HIGH","title":"CRM登録済み・未商談化のCS経由ホットリード 49件（うちCS未分類救出16件）の即時架電トリアージ","target_entity":"leads (49件: MQL 11 / 育成中 36 / 対応中 2)","owner_department":"法人営業部（インサイドセールス）","detected_lead_time":"CS受付直後リアルタイム検知（平均滞留解消）","estimated_impact_jpy":4666124,"gross_pipeline_jpy":21145000,"impact_type":"期待受注回復額（パイプライン総額 ¥21,145,000）","impact_formula":"未商談化 49件の案件規模×リードスコア重み付き期待受注額（CS経由実績平均単価 ¥713,533）","evidence_summary":"2024/11以降のCS経由リード103件のうち商談化は27件(26.2%)のみ。残り49件がMQL/育成中で滞留中。即時アプローチで高確度商談化が可能。","recommended_action":"リードスコア上位案件をPower BIからワンクリックで法人営業課へアサイン・初回訪問タスク起票","status":"OPEN","priority_rank":4},{"ticket_id":"TRG-2026-005","domain":"製造IoT × EC物流 × CS","severity":"CRITICAL","title":"GRD-01 グラインダー軸受焼付き（25h停止→直後出荷遅延225件）と7月EC配送遅延1,311件の複合ボトルネック解消","target_entity":"GRD-01 / PKG-02 / 千葉物流センター (W01)","owner_department":"製造保全課・EC運営（物流）","detected_lead_time":"故障15日前 (2026-06-03, Z=+9.01)","estimated_impact_jpy":2296446,"impact_type":"設備修理＋出荷遅延CS対応・解約リスク額","impact_formula":"修理費¥486,000 + 遅延1,536件対応/送料補填相当 + 7月遅延受注額(¥8,047,046)のLTV毀損リスク12%","evidence_summary":"GRD-01振動は6/03(故障15日前)にZ=+9.01で予兆検知可能だった（固定注意閾値4.5mm/s到達は6/12）。6/18焼付き直後にEC遅延225件が発生し、さらに7月アイスコーヒーフェア繁忙と重なり月間1,311件の配送遅延・CS苦情263件(ラベル済234件)へ拡大。","recommended_action":"GRD-01振動Zスコア15日前予兆での計画保全切替＋夏季セール前のドリップバッグ安全在庫積み増し","status":"OPEN","priority_rank":5},{"ticket_id":"TRG-2026-006","domain":"製造IoT × 製菓ライン","severity":"HIGH","title":"CHL-01 チラー冷媒漏れ終日停止の21日前マルチセンサー予兆検知（冷水温度上昇×高圧冷媒圧力低下）","target_entity":"CHL-01 (チラー) / OVN-01 製菓冷却ライン","owner_department":"製造保全課","detected_lead_time":"故障21日前 (2026-09-07, 水温Z=+5.04 / 圧力Z=+2.95)","estimated_impact_jpy":1532000,"impact_type":"修理費＋製菓ライン終日停止機会損失","impact_formula":"冷媒修理費 ¥352,000 + 9/28製菓ライン終日停止(1,080分・約2,600個生産逸失)粗利損失 ¥1,180,000","evidence_summary":"固定警報(水温10.0℃以上)の発報は故障4日前(9/24)だったが、Zスコア監視なら正常範囲上限(8.0℃)未満の7.89℃(9/07・21日前)で水温・冷媒圧力の双方から冷媒スローリークを捕捉。","recommended_action":"週末計画停止枠での冷媒配管点検・補充ワークオーダー自動起票ルール化","status":"OPEN","priority_rank":6},{"ticket_id":"TRG-2026-008","domain":"製造IoT × 包装品質 × CS","severity":"MEDIUM","title":"PKG-01 シールヒーター断線の定常温度フィルタ9日前予兆検知と『袋が開いていた/チャック不良』CS苦情連動","target_entity":"PKG-01 (充填包装機・豆) / 豆製品パッケージ","owner_department":"製造保全課・品質保証部","detected_lead_time":"故障9日前 (2026-09-15 定常温度Z=+3.47 / 6日前チョコ停Z=+3.6)","estimated_impact_jpy":634000,"impact_type":"修理費＋包装不良交換・3時間停止損失","impact_formula":"ヒーター修理費 ¥214,000 + 豆包装3h停止(175分)およびシール不良ロット交換対応コスト ¥420,000","evidence_summary":"朝の昇温区間を含む単純日次平均では故障当日(9/24)までZ>2.5にならず見逃すが、140℃以上の定常稼働フィルタ＋IDLEチョコ停監視を組み合わせることで9日前(9/15)に劣化を捕捉。9/23〜10月にCS封開き苦情が連動。","recommended_action":"KQL異常検知クエリへの昇温ウォームアップ除外フィルタ(temperature_c>=140)とIDLE分数複合アラート適用","status":"OPEN","priority_rank":7},{"ticket_id":"TRG-2026-007","domain":"アプリJSON × EC会員 × CS","severity":"HIGH","title":"Android 5.4.0 決済タイムアウト108件（57セッション全離脱）のprice:null売上復元と特定済み被害会員30名への救済","target_entity":"Android App v5.4.0 / 特定会員 30名 (全41会員ハッシュ)","owner_department":"情報システム部・CRMマーケ課","detected_lead_time":"9/16リリース当日検知可能（修正版5.4.1まで6日間流出）","estimated_impact_jpy":593193,"impact_type":"直接カゴ落ち復元額＋優良会員離反防止LTV","impact_formula":"57セッション復元カゴ落ち税込額 ¥315,693 (税抜 ¥277,320) + 特定会員30名の年間継続LTV防衛額","evidence_summary":"v5ログの未購入セッションでadd_to_cartのpriceがnull・begin_checkoutのcart_valueが空になる計測欠損をproducts単価結合で100%復元。member_id_hash→過去order_id→customer_id逆引きで30名を特定。","recommended_action":"特定済み被害会員30名（メール許諾者）へお詫び500円クーポン自動配信＋テレメトリprice欠損バリデーション追加","status":"OPEN","priority_rank":8},{"ticket_id":"TRG-2026-009","domain":"施設BEMS × 店舗CS","severity":"MEDIUM","title":"S07 横浜みなとみらい店の冷房22℃固定放置（夏季過剰電力+3,671.6kWh ＆ CS『店内が寒い』苦情8件）","target_entity":"S07 横浜みなとみらい店 (BEMS冷房設定)","owner_department":"店舗運営部・施設管理課","detected_lead_time":"6/01手動変更＋季節切替設定値バグ","estimated_impact_jpy":233819,"impact_type":"過剰電力コスト＋客席快適性毀損リスク","impact_formula":"夏季過剰電力 3,671.6kWh × @¥31 = ¥113,819 + CS『店内が寒い』苦情8件に伴う客席離反リスク","evidence_summary":"2026/6/01の店長手動22.0℃変更後、BEMS自動制御の復帰設定値自体が22.0℃に書き換わり7〜8月で前年比+3,671.6kWhを浪費。CSに『寒くて長居できない』苦情8件が集中。","recommended_action":"BEMS自動復帰設定温度を標準26.0℃へリモートリセット＋店舗手動変更の翌日自動リセットポリシー適用","status":"OPEN","priority_rank":9},{"ticket_id":"TRG-2026-010","domain":"施設BEMS","severity":"LOW","title":"S10 京都四条店の24日間連続・夜間空調停止スケジュール欠落（2026/06/10〜07/03 過剰+707.6kWh）","target_entity":"S10 京都四条店 (BEMS夜間スケジュール)","owner_department":"施設管理課","detected_lead_time":"初日20:30の運転停止イベント欠落で即時検知可能","estimated_impact_jpy":66937,"impact_type":"夜間無駄稼働電力費＋空調機寿命摩耗","impact_formula":"24夜間過剰電力 707.6kWh (平均68.9 vs 平常39.4kWh/夜) × @¥31 = ¥21,937 + 保全負荷","evidence_summary":"hvac_settings_logで6/10〜7/03の24日間のみ『運転停止』イベントが完全欠落し24時間連続稼働。閉店後電力監視で初日夜間に自動停止可能。","recommended_action":"閉店30分後(20:30)に電力>2.0kWh/30minかつ停止ログなしの場合にBEMS強制OFFコマンドを実行","status":"OPEN","priority_rank":10}]};
+
+function fmtJPY(n) {
+  return "¥" + Math.round(n).toLocaleString("ja-JP");
+}
+
+// State
+const tickets = DATA.pillar4_gold_triage_tickets.map(t => ({ ...t }));
+let selectedTicketId = tickets[0].ticket_id;
+let currentFilter = "ALL";
+const auditLogs = [
+  {
+    ts: DATA.generated_at,
+    sql: "-- System Ready: Direct Lake gold_triage_tickets (10 rows) connected to sqldb_contoso_ops.dbo.action_tickets",
+    msg: "初期ロード完了。左リストからチケットを選択し、UDF書き戻しを実行できます。"
+  }
+];
+
+function initKPIs() {
+  const h = DATA.headline_kpis;
+  const p1 = DATA.pillar1_cs_intelligence;
+  const p3 = DATA.pillar3_app_json_and_store_ops;
+
+  document.getElementById("kpiTotalImpact").textContent = fmtJPY(h.total_triage_impact_jpy);
+  document.getElementById("kpiCsRescued").textContent =
+    `${h.unclassified_inquiries_rescued.toLocaleString()} / ${h.total_inquiries_processed.toLocaleString()}件`;
+  document.getElementById("kpiCsAcc").textContent =
+    `Holdout正解率: Ridge ${h.classifier_holdout_accuracy_pct}% / Centroid ${(p1.models_comparison_80_20_holdout.nearest_centroid_cosine.accuracy*100).toFixed(1)}%`;
+
+  document.getElementById("kpiLotRescued").textContent = `+${h.buried_lot_numbers_extracted}件 新規救出`;
+  document.getElementById("kpiLotRate").textContent =
+    `既存155件 → 計${p1.entity_extraction.lot_total_linked_after_pipeline}件 (マスタ突合 ${p1.entity_extraction.lot_master_match_rate_pct}%)`;
+
+  const app = p3.app_logs_integration;
+  document.getElementById("kpiAppVictims").textContent = `${app.android_540_reverse_identified_customers_count}名 VIP特定`;
+  document.getElementById("kpiAppRestored").textContent =
+    `57離脱セッション復元: ${fmtJPY(app.android_540_restored_lost_cart_incl_jpy)} (重複排除 ${app.duplicate_events_removed.toLocaleString()}件)`;
+
+  const b2b = p1.b2b_hot_leads;
+  const totalB2b = b2b.unlinked_pre_crm_buried_count + b2b.crm_stalled_unconverted_cs_leads_count;
+  document.getElementById("kpiB2bCount").textContent = `${totalB2b}件 (未連携${b2b.unlinked_pre_crm_buried_count}+滞留${b2b.crm_stalled_unconverted_cs_leads_count})`;
+  document.getElementById("kpiB2bPipe").textContent =
+    `総パイプライン ${fmtJPY(b2b.unlinked_gross_pipeline_jpy + b2b.crm_stalled_gross_pipeline_jpy)}`;
+
+  updateDispatchedProgress();
+}
+
+function updateDispatchedProgress() {
+  const total = tickets.reduce((acc, t) => acc + t.estimated_impact_jpy, 0);
+  const doneTickets = tickets.filter(t => t.status !== "OPEN");
+  const doneSum = doneTickets.reduce((acc, t) => acc + t.estimated_impact_jpy, 0);
+  const pct = total > 0 ? Math.min(100, (doneSum / total) * 100) : 0;
+  document.getElementById("kpiProgressFill").style.width = pct.toFixed(1) + "%";
+  document.getElementById("kpiDispatchedFoot").textContent =
+    `処置ディスパッチ済: ${fmtJPY(doneSum)} (${doneTickets.length}/${tickets.length}件・${pct.toFixed(0)}%)`;
+}
+
+function matchDomainFilter(t, f) {
+  if (f === "ALL") return true;
+  if (f === "製造") return t.domain.includes("製造");
+  if (f === "法人営業") return t.domain.includes("法人営業");
+  if (f === "アプリ") return t.domain.includes("アプリ");
+  if (f === "店舗") return t.domain.includes("店舗") || t.domain.includes("施設");
+  return true;
+}
+
+function renderTickets() {
+  const listEl = document.getElementById("ticketList");
+  listEl.innerHTML = "";
+  const maxImpact = Math.max(...tickets.map(t => t.estimated_impact_jpy));
+
+  tickets.filter(t => matchDomainFilter(t, currentFilter)).forEach(t => {
+    const div = document.createElement("div");
+    div.className = "ticket-item" + (t.ticket_id === selectedTicketId ? " selected" : "");
+    const barW = Math.max(4, (t.estimated_impact_jpy / maxImpact) * 100);
+    div.innerHTML = `
+      <div class="ticket-top">
+        <div class="ticket-badges">
+          <span class="rank-circle mono">#${t.priority_rank}</span>
+          <span class="sev-badge sev-${t.severity}">${t.severity}</span>
+          <span class="mono" style="font-size:11.5px;color:var(--text-muted);">${t.ticket_id}</span>
+          <span style="font-size:11.5px;font-weight:700;color:var(--fabric-teal);">${t.domain}</span>
+        </div>
+        <span class="status-pill st-${t.status}">${t.status}</span>
+      </div>
+      <div class="ticket-title">${t.title}</div>
+      <div class="ticket-meta">
+        <span>担当: <b>${t.owner_department}</b> ｜ 検知: ${t.detected_lead_time}</span>
+        <span class="impact-num mono">${fmtJPY(t.estimated_impact_jpy)}</span>
+      </div>
+      <div class="impact-bar-bg"><div class="impact-bar-fg" style="width:${barW.toFixed(1)}%;"></div></div>
+    `;
+    div.addEventListener("click", () => {
+      selectedTicketId = t.ticket_id;
+      renderTickets();
+      renderSelectedDrawer();
+    });
+    listEl.appendChild(div);
+  });
+}
+
+function renderSelectedDrawer() {
+  const t = tickets.find(x => x.ticket_id === selectedTicketId) || tickets[0];
+  const box = document.getElementById("selectedTicketDetail");
+  box.innerHTML = `
+    <div class="detail-row">
+      <div class="detail-key">対象チケット / エンティティ</div>
+      <div><b class="mono">${t.ticket_id}</b> — ${t.target_entity}</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-key">推定金額インパクト算出根拠 (${t.impact_type})</div>
+      <div class="mono" style="color:var(--accent);font-weight:700;">${fmtJPY(t.estimated_impact_jpy)}</div>
+      <div style="font-size:11.5px;color:var(--text-secondary);">${t.impact_formula}</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-key">データ横断エビデンス</div>
+      <div>${t.evidence_summary}</div>
+    </div>
+    <div class="detail-row">
+      <div class="detail-key">推奨ネクストアクション</div>
+      <div style="color:var(--fabric-teal);font-weight:600;">${t.recommended_action}</div>
+    </div>
+  `;
+  document.getElementById("inpDept").value = t.owner_department;
+  const actionSel = document.getElementById("inpActionType");
+  if (t.domain.includes("法人営業")) actionSel.value = "B2B_INSIDE_SALES_CALL";
+  else if (t.domain.includes("アプリ")) actionSel.value = "VIP_APOLOGY_COUPON_500";
+  else if (t.domain.includes("施設")) actionSel.value = "BEMS_REMOTE_RESET_26C";
+  else if (t.domain.includes("人事")) actionSel.value = "HR_STORE_AUDIT_DISPATCH";
+  else actionSel.value = "EMERGENCY_MAINT_WO";
+  document.getElementById("inpComment").value = t.recommended_action;
+}
+
+function renderAuditConsole() {
+  const el = document.getElementById("sqlAuditConsole");
+  el.innerHTML = auditLogs.map(l => `
+    <div class="sql-entry">
+      <div style="color:#38bdf8;">[${l.ts}] ${l.msg}</div>
+      <div style="color:#94a3b8;word-break:break-all;">${l.sql}</div>
+    </div>
+  `).join("");
+}
+
+document.getElementById("udfForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const t = tickets.find(x => x.ticket_id === selectedTicketId);
+  if (!t) return;
+  const newStatus = document.getElementById("inpStatus").value;
+  const actionType = document.getElementById("inpActionType").value;
+  const email = document.getElementById("inpEmail").value;
+  const comment = document.getElementById("inpComment").value;
+
+  t.status = newStatus;
+  const now = new Date().toISOString().replace("T", " ").slice(0, 19);
+  auditLogs.unshift({
+    ts: now,
+    msg: `UDF dispatch_triage_ticket("${t.ticket_id}") -> 200 OK (${newStatus})`,
+    sql: `MERGE dbo.action_tickets USING (SELECT '${t.ticket_id}') ON ... SET status='${newStatus}', action_type='${actionType}', assignee='${email}', impact=${t.estimated_impact_jpy}; INSERT INTO dbo.ticket_audit_log ...`
+  });
+
+  updateDispatchedProgress();
+  renderTickets();
+  renderAuditConsole();
+});
+
+document.getElementById("btnResetSim").addEventListener("click", () => {
+  tickets.forEach(t => { t.status = "OPEN"; });
+  auditLogs.splice(0, auditLogs.length - 1);
+  updateDispatchedProgress();
+  renderTickets();
+  renderAuditConsole();
+});
+
+document.getElementById("domainFilters").addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#domainFilters .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  currentFilter = btn.dataset.filter;
+  renderTickets();
+});
+
+// Tabs
+document.querySelectorAll(".tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById(btn.dataset.tab).classList.add("active");
+  });
+});
+
+// Theme Toggle
+document.getElementById("btnThemeToggle").addEventListener("click", () => {
+  const html = document.documentElement;
+  html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+});
+
+// ============================================================================
+// TAB 2: Interactive SVG Chart for IoT Sensor Drift
+// ============================================================================
+function renderIoTChart(seriesKey) {
+  const d = DATA.pillar2_iot_quality_logistics.drift_detections[seriesKey];
+  const svg = document.getElementById("iotSvg");
+  const tooltip = document.getElementById("iotTooltip");
+  const banner = document.getElementById("iotInsightBanner");
+
+  // Filter window around baseline & fault for crisp visualization
+  let pts = d.daily_series;
+  if (seriesKey.startsWith("GRD_01")) pts = pts.filter(p => p.date >= "2026-05-10" && p.date <= "2026-06-26");
+  else if (seriesKey.startsWith("RST_02")) pts = pts.filter(p => p.date >= "2026-06-10" && p.date <= "2026-07-28");
+  else pts = pts.filter(p => p.date >= "2026-08-10" && p.date <= "2026-10-03");
+
+  const W = 960, H = 320, padL = 64, padR = 28, padT = 26, padB = 42;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+
+  const vals = pts.map(p => p.value);
+  let yMin = Math.min(...vals, d.baseline_mean - 3 * d.baseline_std);
+  let yMax = Math.max(...vals, d.baseline_mean + 3 * d.baseline_std);
+  if (d.static_alarm_threshold !== null) {
+    // Include static threshold if within reasonable distance so RST-02 245C gap is visible!
+    if (Math.abs(d.static_alarm_threshold - d.baseline_mean) < 40) {
+      yMax = Math.max(yMax, d.static_alarm_threshold * 1.01);
+      yMin = Math.min(yMin, d.static_alarm_threshold * 0.99);
+    }
+  }
+  const ySpan = Math.max(yMax - yMin, 1e-3);
+  yMin -= ySpan * 0.08;
+  yMax += ySpan * 0.1;
+
+  const xOf = i => padL + (i / Math.max(1, pts.length - 1)) * plotW;
+  const yOf = v => padT + (1 - (v - yMin) / (yMax - yMin)) * plotH;
+
+  let html = "";
+  // Grid lines
+  for (let g = 0; g <= 4; g++) {
+    const gv = yMin + (g / 4) * (yMax - yMin);
+    const gy = yOf(gv);
+    html += `<line x1="${padL}" y1="${gy}" x2="${W - padR}" y2="${gy}" stroke="var(--chart-grid)" stroke-width="1"/>`;
+    html += `<text x="${padL - 8}" y="${gy + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11">${gv.toFixed(2)}</text>`;
+  }
+
+  // Baseline Z=2.5 threshold line
+  const isFalling = seriesKey.includes("PKG_01_seal");
+  const zThreshVal = isFalling ? (d.baseline_mean - 2.5 * d.baseline_std) : (d.baseline_mean + 2.5 * d.baseline_std);
+  const yZ = yOf(zThreshVal);
+  html += `<line x1="${padL}" y1="${yZ}" x2="${W - padR}" y2="${yZ}" stroke="#14b8a6" stroke-dasharray="5,4" stroke-width="1.6"/>`;
+  html += `<text x="${padL + 6}" y="${yZ - 5}" fill="#14b8a6" font-size="11" font-weight="700">統計的ドリフト閾値 (Z=2.5: ${zThreshVal.toFixed(2)})</text>`;
+
+  // Static alarm threshold line if visible
+  if (d.static_alarm_threshold !== null && d.static_alarm_threshold >= yMin && d.static_alarm_threshold <= yMax) {
+    const ySt = yOf(d.static_alarm_threshold);
+    html += `<line x1="${padL}" y1="${ySt}" x2="${W - padR}" y2="${ySt}" stroke="#f43f5e" stroke-dasharray="3,3" stroke-width="1.5"/>`;
+    html += `<text x="${W - padR - 6}" y="${ySt - 5}" text-anchor="end" fill="#f43f5e" font-size="11" font-weight="700">従来の固定警報閾値 (${d.static_alarm_threshold})</text>`;
+  }
+
+  // Vertical markers for First Z>2.5 date & Fault date
+  const alertIdx = pts.findIndex(p => p.date === d.first_z25_date);
+  if (alertIdx >= 0) {
+    const ax = xOf(alertIdx);
+    html += `<line x1="${ax}" y1="${padT}" x2="${ax}" y2="${H - padB}" stroke="#f59e0b" stroke-width="2"/>`;
+    html += `<text x="${ax + 5}" y="${padT + 13}" fill="#f59e0b" font-size="11" font-weight="800">予兆検知 ${d.first_z25_date} (${d.lead_time_days_z25}日前)</text>`;
+  }
+  const faultIdx = pts.findIndex(p => p.date === d.fault_date);
+  if (faultIdx >= 0) {
+    const fx = xOf(faultIdx);
+    html += `<line x1="${fx}" y1="${padT}" x2="${fx}" y2="${H - padB}" stroke="#f43f5e" stroke-width="2.2"/>`;
+    html += `<text x="${fx - 5}" y="${padT + 28}" text-anchor="end" fill="#f43f5e" font-size="11" font-weight="800">故障停止 ${d.fault_date}</text>`;
+  }
+
+  // Line path
+  const pathD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(p.value).toFixed(1)}`).join(" ");
+  html += `<path d="${pathD}" fill="none" stroke="#38bdf8" stroke-width="2.4"/>`;
+
+  // X-axis labels & interactive points
+  const step = Math.max(1, Math.floor(pts.length / 8));
+  pts.forEach((p, i) => {
+    const cx = xOf(i), cy = yOf(p.value);
+    if (i % step === 0 || i === pts.length - 1) {
+      html += `<text x="${cx}" y="${H - 14}" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">${p.date.slice(5)}</text>`;
+    }
+    const isAnom = p.z_score > 2.5 && p.date <= d.fault_date;
+    const col = p.date === d.fault_date ? "#f43f5e" : (isAnom ? "#f59e0b" : "#38bdf8");
+    const rad = isAnom ? 4.2 : 2.8;
+    html += `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${rad}" fill="${col}" class="iot-pt" data-idx="${i}"/>`;
+  });
+
+  svg.innerHTML = html;
+
+  svg.querySelectorAll(".iot-pt").forEach(c => {
+    c.addEventListener("mouseenter", (ev) => {
+      const p = pts[Number(c.dataset.idx)];
+      tooltip.style.display = "block";
+      tooltip.innerHTML = `${p.date} ｜ 実測: <b>${p.value}</b> ｜ Z=${p.z_score >= 0 ? "+" : ""}${p.z_score}`;
+      const rect = document.getElementById("iotChartWrap").getBoundingClientRect();
+      tooltip.style.left = Math.min(rect.width - 240, Math.max(10, ev.clientX - rect.left + 12)) + "px";
+      tooltip.style.top = Math.max(10, ev.clientY - rect.top - 36) + "px";
+    });
+    c.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+  });
+
+  const staticTxt = d.static_alarm_first_date
+    ? `固定閾値(${d.static_alarm_threshold})発報: ${d.static_alarm_first_date} (${d.lead_time_days_static_alarm}日前)`
+    : `固定閾値(${d.static_alarm_threshold ?? "なし"})は故障当日まで一度も発報せず見逃し`;
+  banner.innerHTML = `
+    <b>${d.equipment_id} (${d.equipment_name}) — ${d.metric}</b><br>
+    ベースライン平均: <span class="mono">${d.baseline_mean} ± ${d.baseline_std}</span> ｜
+    <b>Z&gt;2.5 初回検知: <span class="mono" style="color:var(--high);">${d.first_z25_date} (${d.lead_time_days_z25}日前, 値=${d.first_z25_value}, Z=+${d.first_z25_score})</span></b> ｜
+    ${staticTxt}
+  `;
+}
+
+document.getElementById("iotSeriesSelector").addEventListener("click", (e) => {
+  const btn = e.target.closest(".chip");
+  if (!btn) return;
+  document.querySelectorAll("#iotSeriesSelector .chip").forEach(c => c.classList.remove("active"));
+  btn.classList.add("active");
+  renderIoTChart(btn.dataset.series);
+});
+
+function renderIoTTablesAndDelayChart() {
+  const det = DATA.pillar2_iot_quality_logistics.drift_detections;
+  const rows = [
+    det.CHL_01_chilled_water_temp,
+    det.GRD_01_vibration,
+    det.RST_02_exhaust_temp,
+    det.PKG_01_seal_temp_steady_state,
+    det.PKG_01_seal_temp_naive
+  ];
+  document.getElementById("iotSummaryTable").innerHTML = `
+    <thead>
+      <tr><th>設備 / 指標</th><th>故障日</th><th>Z&gt;2.5 初回検知</th><th>先行日数</th><th>固定警報先行</th></tr>
+    </thead>
+    <tbody>
+      ${rows.map(r => `
+        <tr>
+          <td><b>${r.equipment_id}</b><br><span style="color:var(--text-secondary);font-size:11px;">${r.metric}</span></td>
+          <td class="mono">${r.fault_date}</td>
+          <td class="mono">${r.first_z25_date} (Z=+${r.first_z25_score})</td>
+          <td><b style="color:var(--accent);">${r.lead_time_days_z25}日前</b></td>
+          <td class="mono">${r.lead_time_days_static_alarm !== null ? r.lead_time_days_static_alarm + "日前" : "未発報(見逃し)"}</td>
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+
+  // EC Monthly Delay Bar Chart
+  const delays = Object.entries(DATA.pillar2_iot_quality_logistics.ec_delivery_and_pkg_linkage.ec_delays_2026_monthly);
+  const maxD = Math.max(...delays.map(x => x[1]));
+  const W = 520, H = 235, padL = 42, padB = 34, padT = 22, padR = 16;
+  const bw = (W - padL - padR) / delays.length;
+  let svg = "";
+  delays.forEach(([ym, cnt], idx) => {
+    const bh = (cnt / maxD) * (H - padT - padB);
+    const x = padL + idx * bw + 6;
+    const y = H - padB - bh;
+    const col = ym === "2026-07" ? "#f43f5e" : (ym === "2026-06" ? "#f59e0b" : "#38bdf8");
+    svg += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 12).toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${col}"/>`;
+    svg += `<text x="${(x + (bw - 12)/2).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="var(--text-primary)" font-size="10.5" font-weight="700">${cnt}</text>`;
+    svg += `<text x="${(x + (bw - 12)/2).toFixed(1)}" y="${H - 14}" text-anchor="middle" fill="var(--text-muted)" font-size="10.5">${ym.slice(5)}月</text>`;
+  });
+  document.getElementById("ecDelaySvg").innerHTML = svg;
+}
+
+// ============================================================================
+// TAB 3: CS NLP & B2B Salvage
+// ============================================================================
+function renderCSTab() {
+  const p1 = DATA.pillar1_cs_intelligence;
+  const dist = Object.entries(p1.unlabeled_1271_inferred_distribution);
+  const maxC = Math.max(...dist.map(x => x[1]));
+  let svg = "";
+  dist.forEach(([cat, cnt], i) => {
+    const y = 14 + i * 23;
+    const w = (cnt / maxC) * 300;
+    const col = (cat === "法人・大口" || cat === "商品品質" || cat === "アプリ・会員") ? "#14b8a6" : "#38bdf8";
+    svg += `<text x="118" y="${y + 12}" text-anchor="end" fill="var(--text-primary)" font-size="11.5" font-weight="600">${cat}</text>`;
+    svg += `<rect x="126" y="${y}" width="${w.toFixed(1)}" height="16" rx="4" fill="${col}"/>`;
+    svg += `<text x="${(132 + w).toFixed(1)}" y="${y + 12}" fill="var(--text-secondary)" font-size="11" font-weight="700">${cnt}件</text>`;
+  });
+  document.getElementById("csCatSvg").innerHTML = svg;
+
+  document.getElementById("lotRescueTable").innerHTML = `
+    <thead><tr><th>問い合わせID</th><th>本文中の生表記</th><th>正規化ロットID</th><th>照合方式</th><th>件名</th></tr></thead>
+    <tbody>
+      ${p1.entity_extraction.lot_newly_extracted_examples.map(e => `
+        <tr>
+          <td class="mono">${e.inquiry_id}</td>
+          <td class="mono" style="color:var(--high);">${e.raw_mention}</td>
+          <td class="mono" style="color:var(--accent);font-weight:700;">${e.normalized_lot_id}</td>
+          <td><span class="tag-ai">${e.match_type}</span></td>
+          <td>${e.subject}</td>
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+
+  document.getElementById("b2bUnlinkedTable").innerHTML = `
+    <thead><tr><th>ID / 受付日</th><th>区分</th><th>規模</th><th>会員ID</th><th>期待回復額</th></tr></thead>
+    <tbody>
+      ${p1.b2b_hot_leads.unlinked_leads_sample.map(x => `
+        <tr>
+          <td class="mono">${x.inquiry_id}<br><span style="color:var(--text-muted);">${x.received_at.slice(0,10)}</span></td>
+          <td>${x.inquiry_subtype} ${x.was_unclassified ? '<span class="tag-ai">未分類救出</span>' : ''}</td>
+          <td class="mono">${x.scale_extracted}</td>
+          <td class="mono">${x.customer_id ? `${x.customer_id} (${x.member_rank})` : '-'}</td>
+          <td class="mono" style="font-weight:700;color:var(--accent);">${fmtJPY(x.expected_recovery_jpy)}</td>
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+
+  document.getElementById("b2bStalledTable").innerHTML = `
+    <thead><tr><th>リードID</th><th>企業名 (規模)</th><th>状態</th><th>スコア</th><th>期待受注額</th></tr></thead>
+    <tbody>
+      ${p1.b2b_hot_leads.stalled_crm_leads_sample.map(x => `
+        <tr>
+          <td class="mono">${x.lead_id}<br><span style="color:var(--text-muted);">${x.inquiry_id}</span></td>
+          <td><b>${x.company_name}</b> (${x.employee_band}) ${x.was_unclassified_in_cs ? '<span class="tag-ai">CS未分類</span>' : ''}</td>
+          <td>${x.status}</td>
+          <td class="mono"><b>${x.lead_score}</b></td>
+          <td class="mono" style="font-weight:700;color:var(--accent);">${fmtJPY(x.expected_recovery_jpy)}</td>
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+}
+
+// ============================================================================
+// TAB 4: App Victims & Store Anomalies
+// ============================================================================
+function renderAppAndStoreTab() {
+  const app = DATA.pillar3_app_json_and_store_ops.app_logs_integration;
+  document.getElementById("appVictimsTable").innerHTML = `
+    <thead><tr><th>顧客ID</th><th>ランク</th><th>都道府県</th><th>失敗回数</th><th>復元カゴ落ち額</th><th>メール許諾</th></tr></thead>
+    <tbody>
+      ${app.android_540_identified_victims.map(v => `
+        <tr>
+          <td class="mono"><b>${v.customer_id}</b></td>
+          <td><span class="sev-badge ${v.member_rank==='プラチナ'?'sev-CRITICAL':'sev-HIGH'}">${v.member_rank}</span></td>
+          <td>${v.prefecture}</td>
+          <td class="mono">${v.failed_sessions}回</td>
+          <td class="mono" style="font-weight:700;color:var(--accent);">${fmtJPY(v.lost_cart_incl_jpy)}</td>
+          <td>${v.mail_opt_in ? '<span class="tag-ai">配信可</span>' : '<span style="color:var(--text-muted);">不可(アプリPush)</span>'}</td>
+        </tr>
+      `).join("")}
+    </tbody>
+  `;
+
+  const st = DATA.pillar3_app_json_and_store_ops.store_anomalies;
+  document.getElementById("storeCardsContainer").innerHTML = `
+    <div class="detail-box" style="margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b>S04 ${st.S04_shinjuku.store_name} — 大量離職×未申請残業×提供遅延の複合危機</b>
+        <span class="sev-badge sev-HIGH">リスク額 ${fmtJPY(st.S04_shinjuku.estimated_hr_turnover_and_ot_risk_jpy)}</span>
+      </div>
+      <div style="margin-top:6px;color:var(--text-secondary);">
+        ・累計退職 <b>${st.S04_shinjuku.resigned_staff}名 / 総在籍${st.S04_shinjuku.total_roster}名（年間換算離職率 ${st.S04_shinjuku.annualized_turnover_rate_pct}%）</b>、退職理由の68%（15名）が「人間関係」。<br>
+        ・正社員/契約社員の未申請残業が <b>${st.S04_shinjuku.unrequested_overtime_minutes.toLocaleString()}分（${st.S04_shinjuku.unrequested_overtime_hours}時間）</b> 発生し、CSに「提供が遅い（20分待ち）」等の苦情 <b>${st.S04_shinjuku.cs_slow_service_complaints}件</b> が直結。
+      </div>
+    </div>
+
+    <div class="detail-box" style="margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b>S07 ${st.S07_minatomirai.store_name} — 冷房22.0℃固定放置による電力浪費＆「寒い」苦情</b>
+        <span class="sev-badge sev-MEDIUM">過剰電力費 ${fmtJPY(st.S07_minatomirai.summer_excess_cost_jpy)} (+客席離反)</span>
+      </div>
+      <div style="margin-top:6px;color:var(--text-secondary);">
+        ・<span class="mono">${st.S07_minatomirai.override_timestamp}</span> 店長手動変更後、BEMS自動復帰値自体が22.0℃に固定化。<br>
+        ・7〜8月合計で前年比 <b>+${st.S07_minatomirai.summer_excess_kwh.toLocaleString()} kWh</b> を超過消費し、CSに「店内が寒い」苦情が <b>${st.S07_minatomirai.cs_cold_complaints_count}件</b> 集中。
+      </div>
+    </div>
+
+    <div class="detail-box" style="margin-bottom:0;">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <b>S10 ${st.S10_kyoto_shijo.store_name} — 24日間連続・夜間空調「運転停止」スケジュール欠落</b>
+        <span class="sev-badge sev-LOW">過剰電力費 ${fmtJPY(st.S10_kyoto_shijo.excess_night_cost_jpy)}</span>
+      </div>
+      <div style="margin-top:6px;color:var(--text-secondary);">
+        ・<span class="mono">${st.S10_kyoto_shijo.date_range}</span> の <b>${st.S10_kyoto_shijo.missing_stop_days_count}日間</b>、閉店後の空調停止ログが完全欠落。<br>
+        ・夜間電力が平常 <b>${st.S10_kyoto_shijo.night_kwh_mean_baseline} kWh/夜 → ${st.S10_kyoto_shijo.night_kwh_mean_anomaly} kWh/夜</b> へ跳ね上がり、計 <b>+${st.S10_kyoto_shijo.excess_night_kwh} kWh</b> を浪費。
+      </div>
+    </div>
+  `;
+}
+
+// Boot
+initKPIs();
+renderTickets();
+renderSelectedDrawer();
+renderAuditConsole();
+renderIoTChart("RST_02_exhaust_temp");
+renderIoTTablesAndDelayChart();
+renderCSTab();
+renderAppAndStoreTab();
+</script>
+</body>
+</html>
