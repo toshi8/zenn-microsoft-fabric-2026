@@ -176,7 +176,7 @@ silver_app_events_df = (
 ただし、初期割当が低残業でも「同じ担当者へ1日に何十件も連続でチケットを切る」ことや、「Power BI 側で複数行が選択された状態で数値列が合算されて渡ってくる」リスクがあります。そこで **User Data Functions (`udf_contoso_actions`)** のトランザクション内で、以下の2段ガードレールを実装しました。
 
 1. **単一行選択チェック**：`selectedRowCount != 1` または空キーの場合は起票を拒否（Power BI 側の `SELECTEDVALUE` メジャーと対になる防御）
-2. **SQL DB 側での残業台帳＋未完了チケット負荷の合算検証**：引数値をそのまま鵜呑みにせず、`sqldb_contoso_ops` 上の残業台帳（`dbo.employee_overtime_balances`）と、現在その担当者が抱えている未完了チケット件数（`dbo.action_tickets` を `SELECT COUNT(*)` し1件あたり `0.5h` 換算）を合算し、**予測残業負荷が `25.0時間` を超える場合は `UserThrownError` で DB 書き込みをブロック**
+2. **OneLake 月次実績 ＋ SQL DB 未完了チケット負荷の合算検証**：月次の確定残業実績（OneLake Gold マート値）に加え、Operational DB（`sqldb_contoso_ops.dbo.action_tickets`）上で現在その担当者が抱えている未完了チケット件数をトランザクション内で `SELECT COUNT(*)` 実測して加算（1件あたり `0.5h` 換算）し、**予測残業負荷が `25.0時間` を超える場合は `UserThrownError` で DB 書き込みをブロック**（※勤怠マスタを SQL DB 側へ二重持ちせず、バッチ真実は OneLake・リアルタイム起票負荷は SQL DB で分担する構成です）
 
 ![過重労働を防ぐ労務ガードレール付きTranslytical UDF書き戻しフロー](/images/microsoft-fabric-2026-revenue-rescue/fig04_udf_hr_guardrail_flow.jpg)
 *Power BI ボタンから呼び出された Python UDF が SQL DB 内の当月残業と未完了チケット件数を検証し、25.0時間超ならロールバックする*
@@ -200,20 +200,11 @@ def dispatch_rescue_ticket(
     if selectedRowCount != 1 or not actionId.strip():
         raise fn.UserThrownError("単一行選択ガード: テーブルから起票対象を1行だけ選択してください。")
 
+    base_ot = round(float(assigneeOctOtHours), 1)
     conn = sqlDB.connect()
     cursor = conn.cursor()
     try:
-        # 1. SQL DB 側の勤怠残業台帳（同期済みの場合）から権威ある実績残業時間を取得
-        cursor.execute(
-            "IF OBJECT_ID('dbo.employee_overtime_balances', 'U') IS NOT NULL "
-            "SELECT CAST(recorded_ot_hours AS FLOAT) FROM dbo.employee_overtime_balances WHERE employee_id = ? "
-            "ELSE SELECT CAST(NULL AS FLOAT);",
-            (assigneeEmployeeId,),
-        )
-        ot_row = cursor.fetchone()
-        base_ot = float(ot_row[0]) if (ot_row and ot_row[0] is not None) else float(assigneeOctOtHours)
-
-        # 2. 既にアサイン済みの未完了チケット件数を DB から数え、予測負荷（+0.5h/件）を算出
+        # 同一担当者へ既に起票されている未完了チケット件数を SQL DB から実測し、日中負荷増分（+0.5h/件）を加算
         cursor.execute(
             "SELECT COUNT(*) FROM dbo.action_tickets "
             "WHERE assignee_employee_id = ? AND action_id <> ? "
@@ -226,7 +217,7 @@ def dispatch_rescue_ticket(
         if projected_ot > MAX_MONTHLY_OVERTIME_GUARDRAIL_HOURS:
             raise fn.UserThrownError(
                 f"労務ガードレール警告: 担当者 {assigneeName} ({assigneeEmployeeId}) の予測残業負荷が "
-                f"{projected_ot:.1f}h（実績 {base_ot:.1f}h ＋ 未完了 {active_cnt}件×0.5h）となり上限 25.0h を超過しています。"
+                f"{projected_ot:.1f}h（当月実績 {base_ot:.1f}h ＋ 未完了 {active_cnt}件×0.5h）となり上限 25.0h を超過しています。"
             )
         # 以下、dbo.action_tickets への MERGE 冪等起票と dbo.action_audit_log 記録
 ```
@@ -341,15 +332,6 @@ CREATE TABLE dbo.action_audit_log (
     operator_upn  NVARCHAR(128)  NOT NULL,
     payload_json  NVARCHAR(MAX)  NOT NULL,
     logged_at_jst DATETIME2(0)   NOT NULL DEFAULT DATEADD(HOUR, 9, SYSUTCDATETIME())
-);
-
-CREATE TABLE dbo.employee_overtime_balances (
-    employee_id       NVARCHAR(16) NOT NULL PRIMARY KEY,
-    employee_name     NVARCHAR(64) NOT NULL,
-    department_name   NVARCHAR(64) NOT NULL,
-    year_month        CHAR(7)      NOT NULL,
-    recorded_ot_hours DECIMAL(5,1) NOT NULL,
-    synced_at_jst     DATETIME2(0) NOT NULL DEFAULT DATEADD(HOUR, 9, SYSUTCDATETIME())
 );
 GO
 

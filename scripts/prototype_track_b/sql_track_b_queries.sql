@@ -232,21 +232,6 @@ BEGIN
 END;
 GO
 
-/* 労務ガードレール用：人事勤怠マスタから同期される当月残業時間台帳テーブル
- * クライアント引数だけに依存せず、UDF トランザクション内でサーバーサイド参照するために使用する */
-IF OBJECT_ID('dbo.employee_overtime_balances', 'U') IS NULL
-BEGIN
-    CREATE TABLE dbo.employee_overtime_balances (
-        employee_id               NVARCHAR(16)   NOT NULL PRIMARY KEY,
-        employee_name             NVARCHAR(64)   NOT NULL,
-        department_name           NVARCHAR(64)   NOT NULL,
-        year_month                CHAR(7)        NOT NULL,
-        recorded_ot_hours         DECIMAL(5,1)   NOT NULL,
-        synced_at_jst             DATETIME2(0)   NOT NULL DEFAULT DATEADD(HOUR, 9, SYSUTCDATETIME())
-    );
-END;
-GO
-
 
 /* ----------------------------------------------------------------------------
  * PART 4: OneLake ゼロETL 双方向閉ループ還流 View (`lh_contoso_revops` SQL 分析エンドポイント)
