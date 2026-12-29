@@ -395,10 +395,15 @@ monthly_sla_df.write.mode("overwrite").saveAsTable("gold_hr_sla_monthly")
 # ## 6. Gold 層③: `gold_revenue_rescue_actions`（CS埋没法人・赤字広告・退職放置案件・アプリVIP統合救出キュー ＆ 低残業担当者オートアサイン）
 
 # %%
-# 2026-10 直近残業時間から、在籍中かつ負荷の低い担当者を部門別にランク付け
+# データセット内の最新勤怠年月（Contoso データでは 2026-10）を動的に取得し、在籍中かつ低負荷の担当者を部門別にランク付け
+latest_att_ym = (
+    attendance_df
+    .select(F.max(F.substring(F.col("work_date").cast("string"), 1, 7)).alias("ym"))
+    .collect()[0]["ym"]
+)
 oct_ot_df = (
     attendance_df
-    .where(F.substring(F.col("work_date").cast("string"), 1, 7) == "2026-10")
+    .where(F.substring(F.col("work_date").cast("string"), 1, 7) == F.lit(latest_att_ym))
     .groupBy("employee_id")
     .agg(F.round(F.sum(F.coalesce(F.col("overtime_minutes").cast("double"), F.lit(0.0))) / 60.0, 1).alias("oct_ot_hours"))
 )
