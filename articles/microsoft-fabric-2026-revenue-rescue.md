@@ -19,6 +19,7 @@ published: false
 ところが、これら5領域のデータ（営業・マーケ、人事・勤怠、CS問い合わせ、アプリ操作ログ、EC注文・価格マスタ）を Microsoft Fabric の OneLake に集めて横串で結合してみると、まったく違う景色が見えてきます。部署と部署の「つなぎ目」だけで、合計3,000万円を超える売上が静かにこぼれ落ちていました。
 
 ![部署別サイロの死角とMicrosoft Fabricによる売上救出の全体像](/images/microsoft-fabric-2026-revenue-rescue/fig01_concept_silo_blindspot.jpg)
+*各部署の管理画面では「正常」に見えるKPIの裏で起きていた売上漏出と、OneLake横断結合から現場書き戻しまでの全体像*
 
 さらに今回こだわったのは、ダッシュボードで原因を可視化して終わりにしないことです。異常を見つけても「じゃあ誰が対応するのか」を別ツールへ転記しているうちに現場は動かなくなりますし、特定の営業メンバーにタスクを集中させれば残業が増えてまた対応遅れが起きます。
 
@@ -58,6 +59,7 @@ published: false
 コンテストのメイン記事で Microsoft Fabric CVP の Bogdan Crivat 氏が「AIの課題はモデルの賢さではなく文脈（Context）にある」と語っていましたが、今回の設計でも「複数部署の文脈を OneLake で揃えるレイヤー」と「意思決定を業務トランザクションへ戻すレイヤー」を明確に分けました。
 
 ![Microsoft Fabric 双方向 RevOps アーキテクチャ構成図](/images/microsoft-fabric-2026-revenue-rescue/fig02_architecture_closed_loop.jpg)
+*上段で5領域データを統合・可視化し、下段の Translytical UDF（残業25hガードレール付き）から Fabric SQL Database へ書き戻して還流する2レーン構成*
 
 上段が「見つけるレーン（左→右）」、下段が「現場へ書き戻すレーン（右→左）」のコの字ループになっています。
 
@@ -197,6 +199,7 @@ def normalize_company_key_udf(raw_name: str) -> str:
 ログしか持っていない開発チームなら「金額不明・連絡先不明」で詰むところですが、OneLake 上には EC 側のマスタが揃っています。以下の3テーブル結合で復元しました。
 
 ![OneLake 3テーブル結合によるprice:null復元と匿名ハッシュ逆引き](/images/microsoft-fabric-2026-revenue-rescue/fig03_onelake_price_null_join.jpg)
+*アプリログ単体では `params.price = null` のため0円に見えるカゴ落ち被害を、価格改定履歴マスタと過去注文の `order_id` ブリッジで復元・会員特定する流れ*
 
 1. **価格の復元**：`01_retail_ec/product_price_history.csv`（価格改定履歴マスタ）と `product_id` およびイベント発生日（`valid_from <= event_date < valid_to`）で期間結合し、当時の正確な単価を補完
 2. **匿名ハッシュからの会員特定**：同じ `member_id_hash` が過去に正常購入したイベントの `params.order_id` と、EC注文テーブル `orders.customer_id` をブリッジ結合して実会員IDを逆引き（1,257会員を特定）
@@ -248,6 +251,7 @@ silver_app_events_df = (
 さらに書き戻しを実行する **Fabric User Data Functions (`udf_contoso_actions`)** 側にも、**当月残業が `25.0時間` を超えている担当者への起票をトランザクション層で拒否するガードレール** を入れました。
 
 ![過重労働を防ぐ労務ガードレール付きTranslytical UDF書き戻しフロー](/images/microsoft-fabric-2026-revenue-rescue/fig04_udf_hr_guardrail_flow.jpg)
+*Power BI ボタンから渡された担当者の当月残業時間を Python UDF 内で検証し、25.0時間を超える場合は DB 書き込みをブロックする*
 
 ```python
 # scripts/prototype_track_b/udf_track_b_writeback.py より抜粋
@@ -304,6 +308,7 @@ def dispatch_rescue_ticket(
 同じ流れで起票した退職者放置商談 `OP2609-1491 北斗不動産株式会社`（期待救出価値 664,960円）を `sqldb_contoso_ops` 側で `SELECT` すると、`dbo.action_tickets` と `dbo.action_audit_log` にレコードが入っています。`MERGE` 文で組んでいるので、誤ってボタンを2回押しても重複起票にはなりません。
 
 ![Fabric SQL Database に書き戻された救出チケットの実機確認](/images/microsoft-fabric-2026-revenue-rescue/04_sqldb_action_tickets_persisted.png)
+*`sqldb_contoso_ops` 上で `SELECT * FROM dbo.action_tickets;` を実行した結果。`TKT-0001-1892D6`（北斗不動産株式会社・期待救出価値 664,960円）が記録されている*
 
 #### 2. 残業 30.0h の担当者を渡した場合（上限 25.0h 超過 → ブロック）
 テスト実行で `assigneeOctOtHours` に `30.0` を渡すと、`UserThrownError` が発火して書き込みがブロックされます。
@@ -325,6 +330,7 @@ def dispatch_rescue_ticket(
 書き戻し先の `sqldb_contoso_ops` に **API for GraphQL (`gql_contoso_ops`)** を繋ぐと、コードを書かずにスキーマとリゾルバが自動生成されます。実機でクエリを叩いたところ、データソース実行時間 **3 ms**（全体 152 ms）で起票済みチケットが JSON で返ってきました。Slack 通知ボットや現場用の軽量フロントエンドを繋ぐ場合もここを叩くだけで済みます。
 
 ![Fabric API for GraphQL による 3ms クエリ応答](/images/microsoft-fabric-2026-revenue-rescue/05_graphql_api_3ms_response.jpg)
+*`gql_contoso_ops` のクエリ実行画面。書き戻されたチケット情報がデータソース実行 3 ms（合計 152 ms）で返却されている*
 
 ---
 
@@ -344,6 +350,7 @@ CSV に入っている日時文字列はタイムゾーン表記なしの日本�
 これが一番地味に迷ったポイントです。SQL Database を `sqldb_contoso_ops` という名前で作ったあと、UDF 画面の「接続の管理」からその DB を追加すると、発行されるエイリアス名からアンダースコアが自動除去されて **`sqldbcontosoops`** になります。コード側に `@udf.connection(alias="sqldb_contoso_ops")` と書いていると接続先が見つからずエラーになるため、必ず接続管理パネルの「エイリアス」列を確認する必要があります。
 
 ![UDF接続管理でアンダースコアが自動除去されたエイリアス](/images/microsoft-fabric-2026-revenue-rescue/03_udf_sqldb_connection_alias.png)
+*ソース名 `sqldb_contoso_ops` に対し、UDF 側で発行されたエイリアス列はアンダースコアなしの `sqldbcontosoops` になっている*
 
 ### ④ UDF の関数引数に `snake_case` を使うと赤波線エラーになる
 同じく UDF の Python エディタで、引数を `action_id: str` のようにアンダースコア区切りで書いたところ、エディタ上でバリデーションエラーが出て発行（Publish）できませんでした。Fabric UDF の公開パラメーターは `actionId`, `assigneeOctOtHours` のように **`camelCase` で統一** する必要があります。
@@ -356,6 +363,7 @@ Translytical Task Flows（ボタンからの UDF 呼び出し）の解説記事�
 書き戻した `sqldb_contoso_ops.dbo.action_tickets` を、最初に Lakehouse 側の `Tables` へ OneLake ショートカットとしてマウントしようとしたところ、ショートカット作成ウィザード上で `action_tickets` のチェックボックスがグレーアウトして押せなくなっていました。
 
 ![OneLake ショートカット画面で見える SQL DB ミラー内部の Deletion Vector](/images/microsoft-fabric-2026-revenue-rescue/06_onelake_sqldb_deletion_vector.jpg)
+*OneLake ショートカット作成画面で `sqldb_contoso_ops` のテーブル内部を展開したところ。`MERGE` 実行後に `deletion_vector_*.bin` と `_index_bin` が生成されている*
 
 ウィザード内でフォルダを展開して納得したのですが、`Fabric SQL Database` で `MERGE` や `UPDATE` を実行すると、OneLake ミラー側の Delta テーブルに **`deletion_vector_*.bin`（Deletion Vectors）** と `_index_bin` が出力されます。現時点の Lakehouse テーブルショートカットはこのフラグを持つテーブルの直接マウントを制限しているためでした。
 

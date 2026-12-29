@@ -34,9 +34,7 @@ zenn-microsoft-fabric-2026/
 │   └── track_a/                                # Track A 実測メトリクスJSON・検証報告書・HTMLプレビュー
 └── docs/
     ├── phase3-track-b-runbook.md               # Fabric 無料試用版での構築・再現手順書
-    ├── fabric-trial-feasibility.md             # 試用版機能制約まとめ
-    ├── contest-overview-and-cost.md            # コンテスト要項・0円運用調査
-    └── handoff.md                              # プロジェクト進行メモ
+    └── fabric-trial-feasibility.md             # 試用版機能制約まとめ
 ```
 
 ## データセット出典・ライセンス

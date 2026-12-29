@@ -19,3 +19,6 @@ data/
 *.parquet
 *.csv
 !samples/*.csv
+
+# Zennデプロイ専用リポジトリ作業フォルダ（別Gitリポジトリとして管理）
+zenn-content/
